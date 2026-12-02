@@ -1,0 +1,660 @@
+@font-face {
+  font-family: 'Jakarta';
+  src: url('../../2026-nov-dec-v4/assets/Jakarta-Medium.ttf') format('truetype');
+  font-weight: 500;
+}
+@font-face {
+  font-family: 'Jakarta';
+  src: url('../../2026-nov-dec-v4/assets/Jakarta-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+}
+@font-face {
+  font-family: 'Jakarta';
+  src: url('../../2026-nov-dec-v4/assets/Jakarta-Bold.ttf') format('truetype');
+  font-weight: 700;
+}
+@font-face {
+  font-family: 'Jakarta';
+  src: url('../../2026-nov-dec-v4/assets/Jakarta-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #111; font-family: 'Jakarta', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1350px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #111;
+  color: #fff;
+}
+
+/* Film grain overlay halus untuk nuansa cetak/editorial analog */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.065;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.f-cond { font-family: 'DIN Condensed', 'Impact', 'Arial Narrow', sans-serif; text-transform: uppercase; }
+.f-serif { font-family: 'Georgia', 'Baskerville', serif; }
+.f-mono { font-family: 'Courier New', 'Menlo', monospace; }
+.f-hand { font-family: 'Chalkboard SE', 'Marker Felt', 'Jakarta', sans-serif; }
+.f-futura { font-family: 'Futura', 'DIN Alternate', 'Jakarta', sans-serif; }
+
+/* Watermark brand super elegan & non-intrusif di sampul */
+.mini-watermark {
+  position: absolute;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.mini-watermark img { width: 22px; height: 22px; border-radius: 5px; background: #125cff; padding: 3px; }
+.wm-tl { top: 42px; left: 48px; }
+.wm-tr { top: 42px; right: 48px; }
+.wm-bl { bottom: 38px; left: 48px; }
+.wm-br { bottom: 38px; right: 48px; }
+
+.photo-full {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* =========================================================
+   14 DESAIN SAMPUL UNIK (TIDAK ADA 2 YANG SAMA!)
+   ========================================================= */
+
+/* 1. W1-01 · 433 / BROADCAST FOOTBALL MATCHDAY */
+.c-football-433 .photo-full { filter: contrast(1.1) saturate(1.12); }
+.c-football-433 .scrim {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.12) 38%, rgba(4,16,11,0.92) 82%, #04100b 100%);
+}
+.scorebug {
+  position: relative; z-index: 10;
+  margin: 46px 48px 0;
+  display: inline-flex; align-self: flex-start; align-items: stretch;
+  border-radius: 6px; overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  font-family: 'DIN Alternate', 'Jakarta', sans-serif;
+}
+.sb-league { background: #00e676; color: #04100b; font-weight: 900; padding: 10px 18px; font-size: 18px; letter-spacing: 0.08em; }
+.sb-time { background: #111827; color: #fff; font-weight: 800; padding: 10px 16px; font-size: 20px; border-right: 1px solid rgba(255,255,255,0.15); }
+.sb-score { background: #ffffff; color: #0a0f18; font-weight: 900; padding: 10px 20px; font-size: 20px; letter-spacing: 0.04em; }
+.sb-score em { font-style: normal; color: #dc2626; margin: 0 6px; }
+.c433-bottom {
+  position: relative; z-index: 10; margin-top: auto; padding: 0 54px 86px; text-align: center;
+}
+.c433-tag {
+  display: inline-block; background: #ffe600; color: #05140d;
+  font-size: 18px; font-weight: 900; padding: 6px 18px; letter-spacing: 0.12em;
+  margin-bottom: 16px;
+}
+.c433-h1 {
+  font-size: 104px; line-height: 0.92; letter-spacing: 0.01em; color: #fff;
+  text-shadow: 0 8px 30px rgba(0,0,0,0.65);
+}
+.c433-sub {
+  margin: 20px auto 0; max-width: 820px; font-size: 25px; font-weight: 600; color: #d1fae5; line-height: 1.38;
+}
+
+/* 2. W1-02 · FORMULA 1 GRAND PRIX POSTER */
+.c-f1-gp { background: #101114; }
+.c-f1-gp .photo-full { filter: grayscale(100%) contrast(1.28) brightness(0.75); }
+.c-f1-gp .red-stripe {
+  position: absolute; top: 0; right: 0; width: 22px; height: 100%; z-index: 15;
+  background: repeating-linear-gradient(180deg, #e10600 0 80px, #101114 80px 100px);
+}
+.c-f1-gp .scrim {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(180deg, rgba(16,17,20,0.88) 0%, rgba(16,17,20,0.22) 45%, rgba(16,17,20,0.95) 84%, #101114 100%);
+}
+.f1gp-wrap {
+  position: relative; z-index: 10; flex: 1; display: flex; flex-direction: column;
+  justify-content: space-between; padding: 92px 60px 84px;
+}
+.f1gp-stat {
+  display: flex; align-items: baseline; gap: 18px;
+}
+.f1gp-num { font-size: 210px; line-height: 0.82; color: #e10600; letter-spacing: -0.02em; }
+.f1gp-unit { font-size: 38px; line-height: 1.05; color: #fff; max-width: 340px; }
+.f1gp-h1 { font-size: 92px; line-height: 0.94; color: #fff; border-left: 10px solid #e10600; padding-left: 24px; }
+.f1gp-foot { margin-top: 18px; font-size: 23px; color: #e2e8f0; font-weight: 600; padding-left: 34px; }
+
+/* 3. W1-03 · KORAN OLAHRAGA GAZZETTA (MOTOGP) */
+.c-gazzetta { background: #f6dfd0; color: #161412; padding: 40px 48px 54px; }
+.gaz-mast {
+  border-top: 6px solid #161412; border-bottom: 2px solid #161412;
+  padding: 12px 0; display: flex; justify-content: space-between; align-items: baseline;
+}
+.gaz-title { font-size: 56px; font-weight: 900; letter-spacing: -0.03em; color: #c8102e; font-style: italic; }
+.gaz-meta { font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.gaz-subbar {
+  display: flex; justify-content: space-between; padding: 8px 0;
+  border-bottom: 4px solid #161412; font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.gaz-h1 {
+  margin-top: 22px; font-size: 74px; line-height: 1.0; font-weight: 900; letter-spacing: -0.025em;
+}
+.gaz-photo {
+  margin-top: 22px; width: 100%; flex: 1; min-height: 0; border: 4px solid #161412;
+  position: relative; overflow: hidden; background: #111;
+}
+.gaz-photo img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.12) saturate(0.95); display: block; }
+.gaz-stamp {
+  position: absolute; bottom: 18px; right: 18px; background: #c8102e; color: #fff;
+  padding: 10px 20px; font-size: 22px; font-weight: 900; letter-spacing: 0.06em;
+}
+.gaz-deck {
+  margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  border-top: 3px solid #161412; padding-top: 14px; font-size: 20px; line-height: 1.38; font-weight: 600;
+}
+
+/* 4. W1-04 · KOMIK 4-PANEL FLAT INDIE (TAHILALATS / FAKTAP) */
+.c-comic-indie { background: #fffdf5; color: #111; padding: 44px 44px 72px; gap: 18px; }
+.ci-top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 5px solid #111; padding-bottom: 14px; }
+.ci-h1 { font-size: 56px; line-height: 1.02; font-weight: 900; letter-spacing: -0.02em; }
+.ci-ep { background: #ffe600; border: 4px solid #111; padding: 8px 16px; font-size: 18px; font-weight: 900; transform: rotate(2deg); white-space: nowrap; }
+.comic-4grid {
+  flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; min-height: 0;
+}
+.c-panel {
+  position: relative; border: 5px solid #111; overflow: hidden; display: flex; flex-direction: column;
+}
+.c-svg { width: 100%; height: 100%; display: block; }
+.c-sfx {
+  position: absolute; z-index: 5; padding: 4px 12px; border: 3px solid #111;
+  font-family: 'Impact', sans-serif; font-size: 20px; letter-spacing: 0.06em; transform: rotate(-4deg);
+}
+.c-bubble {
+  position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 6;
+  background: #fff; border: 3.5px solid #111; border-radius: 12px;
+  padding: 8px 12px; font-size: 17px; font-weight: 800; line-height: 1.25; text-align: center;
+  box-shadow: 4px 4px 0 #111;
+}
+
+/* 5. W1-05 · CRETIVOX / BRUTALIST STICKER COLLAGE (BILLING) */
+.c-collage {
+  background:
+    linear-gradient(#e5e7eb 1.5px, transparent 1.5px),
+    linear-gradient(90deg, #e5e7eb 1.5px, transparent 1.5px),
+    #f8fafc;
+  background-size: 36px 36px;
+  color: #111; padding: 54px 50px 76px;
+}
+.col-top { display: flex; justify-content: space-between; align-items: center; }
+.col-chip { background: #111; color: #fff; padding: 8px 18px; font-size: 18px; font-weight: 800; letter-spacing: 0.08em; }
+.col-led {
+  background: #111; color: #ff3b30; font-family: 'Courier New', monospace; font-weight: 900;
+  font-size: 28px; padding: 8px 18px; border: 3px solid #111; letter-spacing: 0.1em;
+}
+.col-h1 {
+  margin-top: 22px; font-size: 82px; line-height: 0.94; font-weight: 900; letter-spacing: -0.03em; color: #0f172a;
+}
+.col-h1 span { background: #2563eb; color: #fff; padding: 0 12px; display: inline-block; }
+.col-stage {
+  position: relative; flex: 1; min-height: 0; margin: 24px 0 16px; display: flex; align-items: center; justify-content: center;
+}
+.col-polaroid {
+  width: 86%; height: 92%; max-height: 640px; background: #fff; padding: 18px 18px 50px;
+  border: 4px solid #111; box-shadow: 14px 14px 0 #111; transform: rotate(-2deg);
+  position: relative; overflow: hidden;
+}
+.col-polaroid img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.15); }
+.tape {
+  position: absolute; width: 170px; height: 42px; background: rgba(250, 204, 21, 0.82);
+  border: 2px solid rgba(0,0,0,0.15); z-index: 10;
+}
+.tape.t1 { top: -20px; left: 50%; transform: translateX(-50%) rotate(3deg); }
+.sticker-oval {
+  position: absolute; right: 18px; bottom: 24px; z-index: 12;
+  background: #ffe600; color: #111; border: 4px solid #111; border-radius: 999px;
+  padding: 18px 30px; font-size: 24px; font-weight: 900; transform: rotate(6deg);
+  box-shadow: 6px 6px 0 #111;
+}
+.col-sub { font-size: 24px; font-weight: 700; color: #1e293b; max-width: 760px; }
+
+/* 6. W1-06 · STRUK KASIR THERMAL RAKSASA (ORGANIK) */
+.c-receipt .photo-full { filter: brightness(0.42) contrast(1.1); }
+.receipt-paper {
+  position: relative; z-index: 10; margin: 78px auto 78px; width: 820px; flex: 1;
+  background: #faf9f5; color: #1a1a1a; padding: 42px 52px;
+  box-shadow: 0 28px 70px rgba(0,0,0,0.65);
+  display: flex; flex-direction: column; justify-content: space-between;
+  border-top: 8px dashed #d4d4d8; border-bottom: 8px dashed #d4d4d8;
+}
+.rcp-head { text-align: center; border-bottom: 3px dashed #1a1a1a; padding-bottom: 18px; }
+.rcp-head b { font-size: 32px; letter-spacing: 0.12em; display: block; }
+.rcp-head span { font-size: 18px; color: #52525b; }
+.rcp-lines { display: flex; flex-direction: column; gap: 14px; font-size: 22px; font-weight: 700; margin: 18px 0; }
+.rcp-line { display: flex; justify-content: space-between; }
+.rcp-hl {
+  background: #fef08a; padding: 18px 22px; border-left: 8px solid #111;
+  font-family: 'Jakarta', sans-serif; font-size: 52px; font-weight: 900; line-height: 1.04; letter-spacing: -0.025em;
+}
+.rcp-stamp {
+  align-self: flex-end; border: 6px solid #dc2626; color: #dc2626; padding: 8px 20px;
+  font-family: 'Impact', sans-serif; font-size: 34px; letter-spacing: 0.08em; transform: rotate(-6deg);
+}
+.rcp-foot { border-top: 3px dashed #1a1a1a; padding-top: 16px; font-size: 21px; font-weight: 700; text-align: center; }
+
+/* 7. W1-07 · SWISS EDITORIAL × FLAT INDIE (STOCKBIT / DUOLINGO) */
+.c-swiss-indie { background: #f5f2eb; color: #141414; padding: 48px 54px 76px; gap: 22px; }
+.sw-bar { display: flex; justify-content: space-between; border-top: 4px solid #141414; border-bottom: 2px solid #141414; padding: 10px 0; font-size: 16px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.sw-h1 { font-size: 72px; line-height: 1.02; font-weight: 900; letter-spacing: -0.03em; }
+.sw-h1 em { font-style: italic; font-family: 'Georgia', serif; font-weight: 700; color: #16a34a; }
+.sw-art { flex: 1; min-height: 0; }
+.indie-art-frame { width: 100%; height: 100%; overflow: hidden; border-radius: 14px; }
+.sw-foot { font-size: 24px; font-weight: 600; color: #334155; line-height: 1.38; border-left: 6px solid #141414; padding-left: 20px; }
+
+/* 8. W1-08 · VAR CHECK TV BROADCAST (SEPAK BOLA) */
+.c-var-tv .photo-full { filter: contrast(1.12) saturate(1.08); }
+.c-var-tv .scrim {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(180deg, rgba(8,10,18,0.82) 0%, rgba(8,10,18,0.18) 42%, rgba(8,10,18,0.94) 80%, #080a12 100%);
+}
+.var-box {
+  position: relative; z-index: 10; margin: 52px 48px 0;
+  border: 4px solid #ffe600; background: rgba(8, 10, 18, 0.88);
+  padding: 20px 28px; display: flex; justify-content: space-between; align-items: center;
+}
+.var-badge { background: #ffe600; color: #080a12; font-size: 38px; font-weight: 900; padding: 6px 20px; letter-spacing: 0.08em; }
+.var-status { font-size: 26px; font-weight: 800; letter-spacing: 0.1em; color: #fff; }
+.var-bottom {
+  position: relative; z-index: 10; margin-top: auto; padding: 0 48px 82px; display: flex; flex-direction: column; gap: 18px;
+}
+.var-compare {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px;
+  background: rgba(15, 23, 42, 0.92); border: 3px solid rgba(255,255,255,0.22); padding: 18px 24px;
+}
+.vc-col b { display: block; font-size: 16px; letter-spacing: 0.1em; color: #94a3b8; }
+.vc-col span { font-size: 56px; font-weight: 900; color: #fff; }
+.vc-col.red span { color: #f87171; }
+.vc-vs { background: #dc2626; color: #fff; font-size: 24px; font-weight: 900; padding: 8px 16px; }
+.var-h1 { font-size: 74px; line-height: 0.98; color: #fff; }
+
+/* 9. W1-09 · FOLKATIVE × CHAT WA REALISTIS (BILLING) */
+.c-wa-folk { background: #111215; color: #fff; padding: 54px 52px 76px; gap: 24px; }
+.fk-kicker { color: #ffe600; font-size: 18px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.fk-h1 { font-size: 70px; line-height: 1.02; font-weight: 900; letter-spacing: -0.03em; }
+.wa-phone {
+  flex: 1; background: #0b141a; border: 4px solid #2a3942; border-radius: 28px; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.wa-bar {
+  background: #202c33; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 20px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.wa-chat {
+  flex: 1; padding: 26px; display: flex; flex-direction: column; gap: 16px; justify-content: center;
+  background-image: radial-gradient(rgba(255,255,255,0.04) 1.5px, transparent 1.5px); background-size: 20px 20px;
+}
+.wa-msg {
+  max-width: 82%; padding: 16px 20px; border-radius: 16px; font-size: 23px; line-height: 1.35; font-weight: 600;
+}
+.wa-msg.in { align-self: flex-start; background: #202c33; color: #e9edef; border-top-left-radius: 4px; }
+.wa-msg.out { align-self: flex-end; background: #005c4b; color: #e9edef; border-top-right-radius: 4px; }
+.wa-msg small { display: block; font-size: 13px; color: #8696a0; margin-top: 6px; text-align: right; }
+.wa-sender { font-size: 15px; font-weight: 800; color: #53bdeb; margin-bottom: 4px; }
+
+/* 10. W1-10 · KINFOLK × PRICE TAG COLLAGE (HAMPERS) */
+.c-pricetag { background: #f3e8da; color: #1c1917; }
+.c-pricetag .photo-full { object-position: center bottom; }
+.pt-top {
+  position: relative; z-index: 10; padding: 52px 54px 0;
+}
+.pt-h1 { font-size: 72px; line-height: 1.02; font-weight: 900; letter-spacing: -0.025em; max-width: 900px; }
+.pt-sub { margin-top: 12px; font-size: 24px; font-weight: 600; color: #44403c; }
+.price-tag {
+  position: absolute; z-index: 15; background: #fffdf7; color: #111;
+  border: 3.5px solid #111; padding: 12px 20px; box-shadow: 6px 6px 0 rgba(0,0,0,0.85);
+}
+.price-tag b { display: block; font-size: 15px; letter-spacing: 0.08em; color: #b91c1c; text-transform: uppercase; }
+.price-tag span { font-size: 28px; font-weight: 900; }
+
+/* 11. W1-11 · SLAM MAGAZINE BASKETBALL COVER */
+.c-slam { background: #141414; }
+.c-slam .photo-full { filter: contrast(1.18) saturate(0.92); object-position: center 20%; }
+.c-slam .scrim {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(180deg, rgba(15,15,15,0.72) 0%, rgba(15,15,15,0.08) 42%, rgba(15,15,15,0.92) 82%, #0e0e0e 100%);
+}
+.slam-bg-type {
+  position: absolute; top: 44px; left: 42px; z-index: 5;
+  font-size: 240px; line-height: 0.8; color: rgba(249, 115, 22, 0.92); letter-spacing: -0.02em;
+}
+.slam-clock {
+  position: absolute; top: 54px; right: 48px; z-index: 10;
+  background: #0a0a0a; border: 4px solid #f97316; padding: 12px 24px; text-align: center;
+}
+.slam-clock b { display: block; font-size: 62px; line-height: 0.9; color: #ff3b30; }
+.slam-clock span { font-size: 14px; font-weight: 800; letter-spacing: 0.14em; color: #fbbf24; }
+.slam-bottom { position: relative; z-index: 10; margin-top: auto; padding: 0 54px 86px; }
+.slam-h1 { font-size: 92px; line-height: 0.93; color: #fff; }
+.slam-sub { margin-top: 14px; font-size: 24px; font-weight: 600; color: #fed7aa; max-width: 820px; }
+
+/* 12. W1-12 · F1 TEAM RADIO BROADCAST */
+.c-f1-radio { background: #0c0d10; }
+.c-f1-radio .photo-full { filter: contrast(1.14) brightness(0.72); }
+.c-f1-radio .scrim {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(180deg, rgba(12,13,16,0.72) 0%, rgba(12,13,16,0.12) 40%, rgba(12,13,16,0.94) 74%, #0c0d10 100%);
+}
+.radio-card {
+  position: relative; z-index: 10; margin: auto 54px 86px;
+  background: rgba(14, 16, 22, 0.94); border-top: 8px solid #e10600;
+  border-left: 2px solid rgba(255,255,255,0.16); border-right: 2px solid rgba(255,255,255,0.16); border-bottom: 2px solid rgba(255,255,255,0.16);
+  padding: 30px 36px; display: flex; flex-direction: column; gap: 20px;
+}
+.radio-head { display: flex; justify-content: space-between; align-items: center; }
+.radio-team { font-size: 44px; letter-spacing: 0.04em; color: #fff; }
+.radio-tag { background: #e10600; color: #fff; padding: 6px 16px; font-size: 22px; font-weight: 900; letter-spacing: 0.1em; }
+.radio-wave {
+  display: flex; align-items: center; gap: 8px; height: 42px;
+}
+.radio-wave span {
+  flex: 1; background: #e10600; border-radius: 3px;
+}
+.radio-q { font-size: 32px; font-weight: 800; line-height: 1.25; color: #f8fafc; font-style: italic; }
+.radio-a { font-size: 30px; font-weight: 800; line-height: 1.25; color: #fde047; }
+
+/* 13. W1-13 · MANILA FOLDER AUDIT + KOMIK SALING TUNJUK */
+.c-audit-folder { background: #e7d3b0; color: #18181b; padding: 48px 48px 74px; gap: 20px; }
+.af-tab-row { display: flex; justify-content: space-between; align-items: center; }
+.af-tab {
+  background: #18181b; color: #fde047; padding: 10px 22px; font-size: 18px; font-weight: 800; letter-spacing: 0.1em;
+}
+.af-stamp {
+  border: 5px solid #dc2626; color: #dc2626; padding: 4px 16px; font-size: 24px; font-weight: 900; transform: rotate(3deg);
+}
+.af-h1 { font-size: 66px; line-height: 1.02; font-weight: 900; letter-spacing: -0.025em; }
+.af-art { flex: 1; min-height: 0; border: 5px solid #18181b; box-shadow: 10px 10px 0 #18181b; overflow: hidden; }
+.af-foot { font-size: 23px; font-weight: 700; color: #27272a; }
+
+/* 14. W1-14 · MOTOGP LIVE TIMING TOWER */
+.c-motogp-tower { background: #0d0e12; }
+.c-motogp-tower .photo-full { filter: contrast(1.12) brightness(0.78); }
+.c-motogp-tower .scrim {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(90deg, rgba(13,14,18,0.92) 0%, rgba(13,14,18,0.45) 48%, rgba(13,14,18,0.2) 100%),
+              linear-gradient(180deg, transparent 55%, rgba(13,14,18,0.95) 86%, #0d0e12 100%);
+}
+.mgp-tower {
+  position: relative; z-index: 10; margin: 54px 0 0 48px; width: 410px;
+  background: rgba(15, 17, 23, 0.92); border-left: 8px solid #ff2d20;
+}
+.mgp-th { background: #ff2d20; color: #fff; padding: 12px 20px; font-size: 26px; font-weight: 900; letter-spacing: 0.08em; }
+.mgp-row {
+  display: flex; align-items: center; gap: 14px; padding: 14px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 22px; font-weight: 800;
+}
+.mgp-pos { width: 38px; text-align: center; background: #fff; color: #111; padding: 2px 0; font-size: 20px; }
+.mgp-pos.p1 { background: #fde047; }
+.mgp-bottom { position: relative; z-index: 10; margin-top: auto; padding: 0 54px 86px; }
+.mgp-h1 { font-size: 92px; line-height: 0.93; color: #fff; }
+.mgp-sub { margin-top: 14px; font-size: 24px; font-weight: 600; color: #e2e8f0; max-width: 820px; }
+
+/* =========================================================
+   SLIDE ISI (2, 3, 4) — BERSIH, EDITORIAL, ANTI-AI SLOP
+   ========================================================= */
+.inner-light { background: #f8f6f1; color: #141414; }
+.inner-dark { background: #111318; color: #f8fafc; }
+.inner-paper { background: #f6dfd0; color: #161412; }
+.inner-comic { background: #fffdf5; color: #111; }
+
+.in-head {
+  padding: 44px 56px 18px; display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 2px solid currentColor; margin: 0 56px; padding-left: 0; padding-right: 0;
+  opacity: 0.92;
+}
+.in-head-l { font-size: 17px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
+.in-head-r { font-size: 17px; font-weight: 800; font-family: 'Courier New', monospace; }
+
+.in-stage {
+  flex: 1; padding: 28px 56px 24px; display: flex; flex-direction: column; gap: 22px; min-height: 0;
+}
+.in-h2 { font-size: 48px; font-weight: 900; line-height: 1.08; letter-spacing: -0.025em; }
+.in-photo {
+  flex: 1; min-height: 360px; border-radius: 10px; overflow: hidden; border: 3px solid currentColor; position: relative;
+}
+.in-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.in-quote {
+  padding: 20px 26px; font-size: 25px; font-weight: 800; line-height: 1.3;
+  border-left: 8px solid var(--acc, #e10600);
+  background: rgba(128,128,128,0.12);
+}
+.in-body { font-size: 23px; font-weight: 500; line-height: 1.45; opacity: 0.88; }
+
+.in-points { display: flex; flex-direction: column; gap: 22px; flex: 1; justify-content: space-between; }
+.in-pt {
+  display: flex; gap: 28px; align-items: center; padding: 30px 32px;
+  border: 3px solid currentColor; border-radius: 14px; flex: 1;
+  background: rgba(128, 128, 128, 0.06);
+}
+.in-pt-n {
+  font-family: 'DIN Condensed', 'Impact', sans-serif; font-size: 92px; line-height: 0.8;
+  color: var(--acc, #e10600); flex-shrink: 0; width: 82px; text-align: center;
+}
+.in-pt-t { font-size: 32px; font-weight: 900; margin-bottom: 8px; line-height: 1.15; }
+.in-pt-d { font-size: 24px; font-weight: 500; line-height: 1.4; opacity: 0.88; }
+
+.in-shot-box {
+  flex: 1; min-height: 460px; background: #fff; border: 3px solid currentColor; border-radius: 14px;
+  padding: 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.in-shot-img { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 8px; background: #f1f5f9; }
+.in-shot-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.in-shot-cap { text-align: center; font-size: 16px; font-weight: 700; color: #475569; }
+
+.in-cta {
+  padding: 22px 28px; background: var(--acc, #125cff); color: #fff;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 24px; font-weight: 800; border-radius: 10px;
+}
+.in-cta.dark-ink { color: #111; }
+
+.in-foot {
+  padding: 0 56px 38px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 17px; font-weight: 700; opacity: 0.78;
+}
+
+
+/* ===========================
+   4 GAYA BARU MINGGU 2–4
+   =========================== */
+
+/* 15. APPLE NOTES / CATATAN HP ASLI */
+.c-notes { background: #fbfaf5; color: #1c1917; padding: 54px 56px 76px; gap: 22px; }
+.nt-top { display: flex; justify-content: space-between; align-items: center; color: #d97706; font-size: 22px; font-weight: 800; border-bottom: 2px solid #e7e5e4; padding-bottom: 14px; }
+.nt-date { text-align: center; font-size: 18px; font-weight: 600; color: #78716c; }
+.nt-h1 { font-size: 58px; font-weight: 900; line-height: 1.06; letter-spacing: -0.025em; color: #111827; }
+.nt-list { flex: 1; display: flex; flex-direction: column; gap: 18px; justify-content: center; }
+.nt-item { display: flex; align-items: flex-start; gap: 18px; font-size: 27px; font-weight: 600; line-height: 1.35; padding: 14px 0; border-bottom: 1.5px solid #e7e5e4; }
+.nt-check { width: 34px; height: 34px; border-radius: 50%; border: 3.5px solid #d97706; flex-shrink: 0; margin-top: 3px; }
+
+/* 16. POSTER TINJU RETRO CHAMPIONSHIP */
+.c-boxing { background: #140c0c; color: #fef3c7; }
+.c-boxing .photo-full { filter: grayscale(100%) contrast(1.25) brightness(0.45); }
+.c-boxing .scrim { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(153,27,27,0.72) 0%, rgba(20,12,12,0.5) 45%, rgba(20,12,12,0.95) 85%); }
+.bx-wrap { position: relative; z-index: 10; flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 62px 54px 86px; text-align: center; }
+.bx-top { border-top: 5px solid #facc15; border-bottom: 5px solid #facc15; padding: 10px 0; font-size: 24px; font-weight: 900; letter-spacing: 0.16em; color: #facc15; }
+.bx-match { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 18px 0; }
+.bx-f { background: #dc2626; color: #fff; padding: 14px 28px; font-size: 50px; border: 4px solid #fef3c7; }
+.bx-f.r { background: #111; color: #facc15; }
+.bx-vs { font-size: 54px; color: #facc15; }
+.bx-h1 { font-size: 92px; line-height: 0.94; color: #fff; }
+.bx-sub { margin: 16px auto 0; max-width: 820px; font-size: 24px; font-weight: 600; color: #fde68a; line-height: 1.38; }
+
+/* 17. MEME STARTER PACK 2x2 GRID */
+.c-starter { background: #f8fafc; color: #0f172a; padding: 48px 48px 76px; gap: 22px; }
+.sp-tag { align-self: flex-start; background: #111827; color: #fde047; padding: 8px 18px; font-size: 17px; font-weight: 900; letter-spacing: 0.1em; }
+.sp-h1 { font-size: 66px; line-height: 0.98; font-weight: 900; letter-spacing: -0.025em; }
+.sp-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; }
+.sp-card { border: 5px solid #111827; box-shadow: 8px 8px 0 #111827; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; background: #fff; }
+.sp-card:nth-child(1) { background: #fef08a; }
+.sp-card:nth-child(2) { background: #dbeafe; }
+.sp-card:nth-child(3) { background: #dcfce7; }
+.sp-card:nth-child(4) { background: #fee2e2; }
+.sp-card b { font-family: 'DIN Condensed', 'Impact', sans-serif; font-size: 36px; letter-spacing: 0.04em; color: #111827; }
+.sp-card span { font-size: 27px; font-weight: 800; line-height: 1.25; color: #111827; }
+
+/* 18. EDITORIAL HANGAT 35MM (HARI IBU / NATAL / TAHUN BARU) */
+.c-holiday .photo-full { filter: contrast(1.04) brightness(0.72); }
+.c-holiday .scrim { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(24,18,14,0.68) 0%, rgba(24,18,14,0.22) 45%, rgba(24,18,14,0.92) 82%, #18120e 100%); }
+.hol-wrap { position: relative; z-index: 10; flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 72px 64px 92px; }
+.hol-kicker { font-size: 19px; font-weight: 800; letter-spacing: 0.16em; color: #fde68a; text-transform: uppercase; border-bottom: 2px solid rgba(253,230,138,0.45); padding-bottom: 14px; align-self: flex-start; }
+.hol-h1 { font-size: 76px; line-height: 1.06; font-weight: 700; color: #fffbf2; letter-spacing: -0.02em; }
+.hol-sub { margin-top: 20px; font-size: 26px; line-height: 1.45; color: #fef3c7; font-weight: 500; max-width: 840px; }
+.warm-quote-box {
+  flex: 1; display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 48px; border: 3px solid currentColor; border-radius: 16px;
+  font-family: 'Georgia', serif; font-size: 42px; font-style: italic; line-height: 1.35;
+  background: rgba(253, 230, 138, 0.12);
+}
+
+
+/* =========================================================
+   7 FORMAT STORYTELLING SLIDE ISI BARU (ANTI-TEMPLATE v3)
+   ========================================================= */
+
+/* A. VERSUS (Kiri vs Kanan / Ekspektasi vs Realita) */
+.v3-versus {
+  flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; min-height: 0;
+}
+.v3-col {
+  border: 3.5px solid currentColor; border-radius: 16px; padding: 34px 30px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+  background: rgba(128,128,128,0.06);
+}
+.v3-col.right {
+  border-color: var(--acc, #e10600);
+  background: rgba(255,255,255,0.04);
+}
+.v3-col-tag {
+  display: inline-block; align-self: flex-start; padding: 8px 18px;
+  font-size: 18px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
+  background: currentColor;
+}
+.v3-col-tag span { color: #111; }
+.inner-light .v3-col-tag span, .inner-paper .v3-col-tag span, .inner-comic .v3-col-tag span { color: #fff; }
+.v3-col.right .v3-col-tag { background: var(--acc, #e10600); }
+.v3-col.right .v3-col-tag span { color: #fff; }
+.v3-col-h { font-size: 40px; font-weight: 900; line-height: 1.08; letter-spacing: -0.02em; }
+.v3-col-list { display: flex; flex-direction: column; gap: 16px; font-size: 25px; font-weight: 600; line-height: 1.35; }
+.v3-col-list div { padding-top: 14px; border-top: 2px dashed rgba(128,128,128,0.35); }
+.v3-col-list div:first-child { border-top: none; padding-top: 0; }
+
+/* B. BIG STAT (Angka Raksasa + Fakta Nyata) */
+.v3-bigstat {
+  flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 26px;
+  padding: 20px 10px;
+}
+.v3-stat-num {
+  font-family: 'DIN Condensed', 'Impact', sans-serif;
+  font-size: 196px; line-height: 0.85; color: var(--acc, #e10600); letter-spacing: -0.02em;
+}
+.v3-stat-kicker {
+  font-size: 26px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.78;
+}
+.v3-stat-body {
+  font-size: 34px; font-weight: 700; line-height: 1.32; max-width: 900px;
+}
+.v3-stat-note {
+  font-size: 22px; font-weight: 600; opacity: 0.75; border-left: 6px solid var(--acc, #e10600); padding-left: 20px; line-height: 1.4;
+}
+
+/* C. MANIFESTO (1 Kalimat Tajam Full-Slide / Opini) */
+.v3-manifesto {
+  flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 34px;
+  padding: 28px 12px;
+}
+.v3-man-big {
+  font-size: 62px; font-weight: 900; line-height: 1.08; letter-spacing: -0.03em;
+}
+.v3-man-big mark {
+  background: var(--acc, #ffe600); color: #fff; padding: 2px 14px;
+}
+.v3-man-big.dark-mark mark { color: #111; }
+.v3-man-sub {
+  font-size: 28px; font-weight: 600; line-height: 1.42; opacity: 0.85; max-width: 860px;
+}
+
+/* D. DIALOGUE (Skit / Percakapan Nyata 3-4 Balon) */
+.v3-dialogue {
+  flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px;
+}
+.v3-msg {
+  max-width: 84%; padding: 24px 28px; border-radius: 20px; border: 3.5px solid currentColor;
+  font-size: 27px; font-weight: 700; line-height: 1.35;
+}
+.v3-msg.left { align-self: flex-start; border-bottom-left-radius: 4px; background: rgba(128,128,128,0.1); }
+.v3-msg.right { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--acc, #2563eb); color: #fff; border-color: var(--acc, #2563eb); }
+.v3-msg.right.dark-ink { color: #111; }
+.v3-msg b { display: block; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.78; margin-bottom: 8px; }
+
+/* E. BREAKDOWN (Tabel Hitungan / Log Nyata) */
+.v3-breakdown {
+  flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  border: 3.5px solid currentColor; border-radius: 14px; padding: 34px 36px;
+  font-family: 'Courier New', monospace; background: rgba(128,128,128,0.06);
+}
+.v3-bd-title {
+  font-size: 21px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+  border-bottom: 3px solid currentColor; padding-bottom: 14px; margin-bottom: 8px;
+}
+.v3-bd-row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 20px;
+  font-size: 26px; font-weight: 700; padding: 12px 0; border-bottom: 1.5px dashed rgba(128,128,128,0.4);
+}
+.v3-bd-row.hl {
+  border-bottom: none; margin-top: 10px; padding: 18px 20px;
+  background: var(--acc, #e10600); color: #fff; font-size: 30px; font-weight: 900; border-radius: 8px;
+}
+.v3-bd-row.hl.dark-ink { color: #111; }
+.v3-bd-foot { margin-top: 10px; font-family: 'Jakarta', sans-serif; font-size: 20px; font-weight: 600; opacity: 0.78; }
+
+/* F. CHECKLIST RINGKAS (4-5 baris cepat) */
+.v3-check {
+  flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px;
+}
+.v3-chk-row {
+  display: flex; align-items: center; gap: 22px; padding: 22px 26px;
+  border: 3px solid currentColor; border-radius: 12px; font-size: 27px; font-weight: 800; line-height: 1.28;
+}
+.v3-chk-box {
+  width: 36px; height: 36px; border-radius: 8px; border: 3.5px solid var(--acc, #16a34a);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--acc, #16a34a); font-size: 24px; font-weight: 900;
+}
+
+/* G. PUNCHLINE END (Slide 4 Non-Hard-Sell / Editorial Penutup) */
+.v3-end {
+  flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 14px 0;
+}
+.v3-end-box {
+  flex: 1; border: 4px solid currentColor; border-radius: 18px; padding: 48px 44px;
+  display: flex; flex-direction: column; justify-content: center; gap: 24px;
+  background: rgba(128,128,128,0.06);
+}
+.v3-end-h { font-size: 56px; font-weight: 900; line-height: 1.08; letter-spacing: -0.025em; }
+.v3-end-p { font-size: 28px; font-weight: 600; line-height: 1.42; opacity: 0.85; }
+.v3-end-note {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 26px; border-top: 3px solid currentColor; font-size: 22px; font-weight: 800;
+}

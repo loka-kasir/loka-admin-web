@@ -1,0 +1,16 @@
+{
+  "code": "REL-160-164",
+  "title": "Rilis Loka Kasir v1.60 - v1.64 (Editorial v2)",
+  "scheduled_at": "2026-12-02T19:45:00+07:00",
+  "caption": "Minggu ini tim Loka Kasir kebut 5 update dalam 6 hari (v1.60 sampai v1.64), hampir semuanya berangkat dari chat dan keluhan pemilik toko sendiri.\n\nYang paling sering diminta akhirnya masuk di v1.64 hari ini: toko retail sekarang bisa pasang harga lain di satu barang (misal harga Utama, Ecer, sampai Reseller, maks. 5 harga) dan namanya langsung tercetak di struk kayak \"Gula 1kg (Ecer)\". Plus bidang usaha baru Rental Mobil lengkap sama papan unit, cek bentrok harian, uang jaminan, dan denda telat otomatis.\n\nSebelumnya di v1.60 sampai v1.63 juga ikut masuk:\n- Metode bayar buatan sendiri (Shopee, EDC BCA, dll.) yang dirinci terpisah di Tutup Kasir & laporan shift (v1.63)\n- Modul Kolam & Kursus Renang dengan kuota pertemuan & Rekap Coach, plus 1 akun bisa kelola banyak bisnis dan subtotal PO ketik langsung (v1.62)\n- Bayar langganan lewat QRIS & e-wallet (DANA, OVO, ShopeePay, LinkAja) langsung di aplikasi, tinggal Simpan QR (v1.61)\n- Kartu Member siap cetak PDF A4 dengan QR cek saldo pelanggan, kasir HP 3 kolom, tampilan tablet/PC lebih lega, Happy Hour tepat jam, dan printer LAN lebih stabil (v1.60)\n\nSudah bisa di-update ke v1.64 di Google Play Store dan Microsoft Store. Cara pakai tiap fitur juga langsung ada di menu Riwayat Pembaruan dalam aplikasi.\n\n#LokaKasir #UpdateLokaKasir #AplikasiKasir #UMKMIndonesia",
+  "threads_text": "6 hari, 5 update Loka Kasir (v1.60 sampai v1.64), hampir semuanya dari chat pemilik toko: harga Ecer & Reseller untuk retail, Rental Mobil & Kursus Renang, metode bayar sendiri (Shopee/EDC) yang dirinci di Tutup Kasir, 1 akun banyak bisnis, QRIS langganan langsung di aplikasi, sampai Kartu Member cetak PDF A4. Sudah bisa update ke v1.64 di Play Store & Microsoft Store.",
+  "threads_enabled": true,
+  "files": [
+    "media/s1.jpg",
+    "media/s2.jpg",
+    "media/s3.jpg",
+    "media/s4.jpg",
+    "media/s5.jpg",
+    "media/s6.jpg"
+  ]
+}

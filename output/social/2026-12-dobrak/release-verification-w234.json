@@ -1,0 +1,588 @@
+{
+  "account": "@lokakasir.id",
+  "verified_at": "2026-12-01T22:45:46.408369+07:00",
+  "updated_posts": 48,
+  "new_slides": 192,
+  "media_reachable": 192,
+  "other_posts_unchanged": 47,
+  "total_in_calendar": 95,
+  "skipped": [],
+  "posts": [
+    {
+      "id": "493f8219-9c67-4201-b19a-ecd73bac2c2a",
+      "code": "W2-01",
+      "title": "Kelihatannya cuma “bentar lagi, Bang.” Sebulan bisa tembus Rp1,6 juta.",
+      "scheduled_at": "2026-12-09T12:00:00+07:00",
+      "media_ids": [
+        "f76c877f-7287-4a43-85be-6dcf60a1f6c4",
+        "3d86fffb-3e15-40b5-9dab-616b94d814e3",
+        "6a5ff84e-4e70-4529-9ad2-c1a245127de7",
+        "4269be8e-f38a-4e9b-8e3b-c2505084f2b5"
+      ]
+    },
+    {
+      "id": "e748e2d9-c36c-42f9-ae1c-fb169f585873",
+      "code": "W2-02",
+      "title": "Jangan sampai timmu baru tahu ada promo dari pelanggan sendiri.",
+      "scheduled_at": "2026-12-09T20:00:00+07:00",
+      "media_ids": [
+        "ce8b8974-2c06-4358-a7c8-64d954785253",
+        "91182b65-8737-4ea1-a001-d66eb2a25aa1",
+        "bda5fd6a-c194-42f3-9451-c2f0d721deef",
+        "5052ff65-c6fa-4092-a2ac-23f6aef6eae4"
+      ]
+    },
+    {
+      "id": "df124001-e91e-47ed-a654-c798511d8783",
+      "code": "W2-03",
+      "title": "Tanpa catatan biaya yang rapi, pajak bisa kerasa jauh lebih berat.",
+      "scheduled_at": "2026-12-10T12:00:00+07:00",
+      "media_ids": [
+        "b655dcac-d0ef-44b4-89d0-723cd67ecc0c",
+        "b569772f-38f1-48eb-b17a-ddf9b2236c7e",
+        "1e2e160e-75bf-4f60-99ad-16f117340177",
+        "5894596c-10bd-4db8-aaf0-9342a315d1aa"
+      ]
+    },
+    {
+      "id": "fe0a0b12-7d59-4179-acce-1035520570af",
+      "code": "W2-04",
+      "title": "Kecewa karena promo kosong jauh lebih nyesek daripada nggak ada promo.",
+      "scheduled_at": "2026-12-10T20:00:00+07:00",
+      "media_ids": [
+        "69a5774a-20f7-4763-b695-5116945d8d70",
+        "3b2aded7-10e0-497a-8e69-efdf2973d65b",
+        "1b5acd0e-9733-40c6-8e40-0f49de2dda63",
+        "15128240-546f-42b9-a531-31703e0a3362"
+      ]
+    },
+    {
+      "id": "40a55a5e-7d34-4535-b30d-0ac53f569fe5",
+      "code": "W2-05",
+      "title": "Sesi main belum selesai, tapi kasirnya sudah ganti orang.",
+      "scheduled_at": "2026-12-11T12:00:00+07:00",
+      "media_ids": [
+        "7a9ccae0-4157-42d2-822b-0ff3f42a7bdf",
+        "b647de4a-377b-49e3-85bb-0e233e25605a",
+        "e5b7ed21-f272-44f2-a67b-976fe6cb517d",
+        "777560c3-eff4-45d9-927a-27d526b3491d"
+      ]
+    },
+    {
+      "id": "1ba88aee-c43f-4047-bd91-d26cf107a96e",
+      "code": "W2-06",
+      "title": "Keluar dari belakang meja kasir—lihat tokomu dari mata pembeli.",
+      "scheduled_at": "2026-12-11T20:00:00+07:00",
+      "media_ids": [
+        "35403c14-ca6d-4ac9-a5aa-a840de21a466",
+        "ca9685a2-5257-4ed9-91c8-d68dea425160",
+        "609b4489-b01f-4cf4-8a4c-a42ba6e10bde",
+        "6ec9e7d1-d2a5-4d06-b6eb-646fdbd639c9"
+      ]
+    },
+    {
+      "id": "b582c469-85c7-4323-a68a-2777fc544a1e",
+      "code": "W2-07",
+      "title": "Untung kelihatan gede karena nilai alat kerja dianggap awet selamanya.",
+      "scheduled_at": "2026-12-12T12:00:00+07:00",
+      "media_ids": [
+        "8135dfdc-597b-436a-b94e-1ab59a3db7ce",
+        "ade5ead1-9922-4d07-beca-4ac11cfb87fb",
+        "5dd0e825-f006-4ea4-bcee-eddbfc8aa5d8",
+        "23d18fc2-89b2-48f2-be5b-f23a5b0a98ce"
+      ]
+    },
+    {
+      "id": "9f0189d8-1cce-4875-b041-ec9449a5dc4c",
+      "code": "W2-08",
+      "title": "Jangan tunggu tutup toko jam 10 malam baru sadar diskonnya dobel.",
+      "scheduled_at": "2026-12-12T20:00:00+07:00",
+      "media_ids": [
+        "30851777-dba6-4cce-a196-ea136d9be5a0",
+        "aab7a91a-332b-435d-a7b8-a58da65fd852",
+        "a98eae7f-6c9f-4270-a066-40f4a90f3520",
+        "01a9e695-d01c-445c-9226-bdddf261d3b1"
+      ]
+    },
+    {
+      "id": "e1a763f2-525b-4a0f-98b5-0a607ef07735",
+      "code": "W2-09",
+      "title": "Banyak pemain batal jajan cuma gara-gara mager berdiri ke meja kasir.",
+      "scheduled_at": "2026-12-13T12:00:00+07:00",
+      "media_ids": [
+        "b97f3ebf-e262-4d82-9bf5-f69fa0c31c49",
+        "f5e757c1-9e6f-4eec-b12e-b237aa976207",
+        "7f530240-e3d6-4c8a-ad35-c3b4389d398d",
+        "0822d2c9-7a0b-41a0-b593-b6c8d1e7d6dc"
+      ]
+    },
+    {
+      "id": "edc4cc81-30f5-42c6-a127-a75c9a142b44",
+      "code": "W2-10",
+      "title": "Belanja 2x lipat karena terbawa semangat kemarin, besoknya malah numpuk di gudang.",
+      "scheduled_at": "2026-12-13T20:00:00+07:00",
+      "media_ids": [
+        "fa50e8a2-e057-412a-b26f-345d6c544ef6",
+        "46d91e44-d3b3-4275-a144-5cbc38e8f9e8",
+        "37f753fa-dec7-4993-b8a5-174a53928295",
+        "e4129c49-a762-4c82-b5f2-d37b9a61ca1b"
+      ]
+    },
+    {
+      "id": "f64a6dbe-2be5-40ae-b991-4e8ff25ce336",
+      "code": "W2-11",
+      "title": "Anggaran dibuat buat dipantau di tengah jalan, bukan cuma dilihat pas sudah jebol.",
+      "scheduled_at": "2026-12-14T12:00:00+07:00",
+      "media_ids": [
+        "f1436ad6-3e8d-49b2-a02b-241c06f52c26",
+        "dc248274-248e-4b92-8835-a78e06f225ea",
+        "ae9ab7e4-b3ff-4714-834e-c0b8df79402b",
+        "eb04b29b-f34a-4d1a-8243-475771adf55b"
+      ]
+    },
+    {
+      "id": "20f72a65-00fa-469e-8abb-b1587b389d80",
+      "code": "W2-12",
+      "title": "Begitu kurir sudah jalan, salah satu detail jadi mahal ongkos perbaikannya.",
+      "scheduled_at": "2026-12-14T20:00:00+07:00",
+      "media_ids": [
+        "9d028e2e-a33b-4a36-9a11-59d0ca820ac7",
+        "cbc0012b-20b4-4e5c-b2fc-2ea0d897e1ec",
+        "3c13e4a4-d76e-4c41-a000-65532b1b5e37",
+        "9e59d0fe-7661-4c79-8121-d2ab436e92f7"
+      ]
+    },
+    {
+      "id": "dc63cab7-b4d8-4ad2-80e7-dbfc1b29d739",
+      "code": "W2-13",
+      "title": "Rental yang awet menang karena langganan rutin, bukan cuma pemain lewat.",
+      "scheduled_at": "2026-12-15T12:00:00+07:00",
+      "media_ids": [
+        "094e54bc-5aad-4235-b477-300c3cf3b797",
+        "03e1addb-3405-462c-b99a-d8f2c80f62cd",
+        "9247d4e2-d13d-40ec-841a-2673e52cd36d",
+        "001dc384-e430-4542-b0d7-7e92a7d46ec2"
+      ]
+    },
+    {
+      "id": "ba9dc31b-78e4-4159-9907-c24e6b9da035",
+      "code": "W2-14",
+      "title": "Kalau uang deposit langsung dipakai belanja pribadi, bulan depan kamu tekor bahan.",
+      "scheduled_at": "2026-12-15T20:00:00+07:00",
+      "media_ids": [
+        "34760dfe-91a6-4b38-b104-bb42e90b2738",
+        "a1a31e91-a5ca-4c8f-9928-19ab0bf5483d",
+        "66a01925-b90f-4d09-a9e6-3a00bf6b1bac",
+        "ff1e6f03-0638-4377-b845-0fd7e8be6bfd"
+      ]
+    },
+    {
+      "id": "efe680f8-3427-4569-9afc-7285812ea396",
+      "code": "W3-01",
+      "title": "Salah tulis NPWP, kode transaksi, atau nominal DPP bikin faktur harus dibatalkan.",
+      "scheduled_at": "2026-12-16T12:00:00+07:00",
+      "media_ids": [
+        "1cb44008-b9f5-4a73-a782-8f75de77036b",
+        "0d0833a5-7767-43db-9309-33f8844d6bc1",
+        "e5361596-30c3-491d-bb93-6c2360e4d544",
+        "2a3f6336-42a6-4b2d-bb15-7133b20a054a"
+      ]
+    },
+    {
+      "id": "af3aa3b0-2900-4850-a410-0f0490d34e8f",
+      "code": "W3-02",
+      "title": "Bedah hasil 12.12 sekarang mumpung ingatan masih segar.",
+      "scheduled_at": "2026-12-16T20:00:00+07:00",
+      "media_ids": [
+        "f3725b42-bcdd-4fa3-8e7e-a42f362a4ec4",
+        "d206b489-c268-489e-a410-018fd8035161",
+        "8f22ed15-7a18-456e-9115-64548c2d3364",
+        "26fc5e2d-f026-42df-bc37-b4c13059637b"
+      ]
+    },
+    {
+      "id": "e558b182-cda9-4581-8f77-968765cf7882",
+      "code": "W3-03",
+      "title": "Jangan sampai gara-gara WiFi mati 15 menit, semua TV jadi susah dihitung.",
+      "scheduled_at": "2026-12-17T12:00:00+07:00",
+      "media_ids": [
+        "06227642-2585-4f7b-a5ce-7e52b50d8aaa",
+        "eebf84be-5dba-4cfa-8b2b-267df7274b87",
+        "f4661b77-1131-4435-8559-c0d03c20ec3b",
+        "2a572b37-656e-4cd7-9366-4e0cb1dd23ea"
+      ]
+    },
+    {
+      "id": "dbb5d1b7-5e61-4618-bfb7-bbc697f5286b",
+      "code": "W3-04",
+      "title": "Telat 2 hari tanya jadwal pemasok = toko buka, menu utama kosong.",
+      "scheduled_at": "2026-12-17T20:00:00+07:00",
+      "media_ids": [
+        "6c57ef71-3235-43a7-8a9a-f8a5ec258e84",
+        "89fdb7c2-f281-4dd8-bd02-4094ad7a6cf1",
+        "96ad8821-8d8f-4062-a87d-ba58ce750a09",
+        "f7f3d5b2-2170-4cd4-92ce-f77e1445ef71"
+      ]
+    },
+    {
+      "id": "9a441c3e-d030-471f-a770-8550d381dd41",
+      "code": "W3-05",
+      "title": "Tutup buku tahunan bukan kerjaan 1 malam di tanggal 31 Desember.",
+      "scheduled_at": "2026-12-18T12:00:00+07:00",
+      "media_ids": [
+        "40e2f021-ce7f-4537-b4f3-2c2c6c02be57",
+        "73196baa-d524-4826-8786-b7087caffa6f",
+        "719b5738-a8c7-4cb8-ab0e-1b64444ed66a",
+        "9c91b1e6-2417-4c9e-ba0e-381d0e01ba21"
+      ]
+    },
+    {
+      "id": "156d2c70-9856-437b-8b32-1f2669997631",
+      "code": "W3-06",
+      "title": "Tiap pembeli nanya 3 harga = antrean nambah 2 menit per orang.",
+      "scheduled_at": "2026-12-18T20:00:00+07:00",
+      "media_ids": [
+        "ce1751a6-010e-4ae6-a84b-a6bde7cde1aa",
+        "ba690a64-6797-4e2e-bb5f-aced06677380",
+        "1e300b48-16a4-4fbf-8892-49d59f37d50e",
+        "074671f0-0c62-4878-8d7b-50af5137fffa"
+      ]
+    },
+    {
+      "id": "e2e477c5-8def-4074-bdad-297f05f86c0a",
+      "code": "W3-07",
+      "title": "TV nganggur siang hari tetap bayar listrik & sewa tempat.",
+      "scheduled_at": "2026-12-19T12:00:00+07:00",
+      "media_ids": [
+        "349fb5bd-7732-42ae-b902-74605e09d207",
+        "b78e57f6-0507-4d52-990b-76c80c5fa9b7",
+        "7f03887e-7267-4283-a5f8-62d55fc05961",
+        "f98f55a3-0384-4499-8d6d-20522e7087c5"
+      ]
+    },
+    {
+      "id": "86ce7104-96f0-40b0-a7a1-d3fc196d66c4",
+      "code": "W3-08",
+      "title": "Menjelaskan denda keterlambatan pas orang mau bayar selalu terasa kayak jebakan.",
+      "scheduled_at": "2026-12-19T20:00:00+07:00",
+      "media_ids": [
+        "9cdd6415-1a21-4794-9a4d-b30d87e7de0a",
+        "ddec0fd1-077f-4598-a45c-753c27e9f46d",
+        "6323575f-1024-41b7-8aed-072a3c4b8e11",
+        "adbfb1b9-7625-4533-8f68-62d5cfbd728a"
+      ]
+    },
+    {
+      "id": "a0f9ac46-9830-4ad0-b10e-ce6487d468db",
+      "code": "W3-09",
+      "title": "Nggak ada yang lebih bikin kesal daripada udah macet-macetan, eh tokonya tutup.",
+      "scheduled_at": "2026-12-20T12:00:00+07:00",
+      "media_ids": [
+        "46fbffb6-c9b5-4b97-843f-fd7b0662b99d",
+        "1bc6fb0d-11a8-408c-b0c2-0220866a9df7",
+        "41db6a47-87f6-42b0-acf7-19bb0801c9ab",
+        "63de762b-dc04-4fc4-a10c-61db03d9c89b"
+      ]
+    },
+    {
+      "id": "a6d8b1aa-6bf4-4c64-a5a5-058fe80dd775",
+      "code": "W3-10",
+      "title": "Laci kasir terasa penuh, pas pemilik titipan datang nagih langsung kaget.",
+      "scheduled_at": "2026-12-20T20:00:00+07:00",
+      "media_ids": [
+        "75da84fc-e847-4cba-bf09-f9e41ffcb0e1",
+        "e75687b7-c43b-4e9a-ab1f-93c8a5f896e6",
+        "12083d9b-ed94-4d5d-8cff-fdab7f09172e",
+        "b1e50bed-c963-491c-adef-bccec637b9fc"
+      ]
+    },
+    {
+      "id": "b0fbad0f-5a70-49a6-b973-fdc993a416f3",
+      "code": "W3-11",
+      "title": "Stok kemasan dan pelengkap sering luput dari daftar opname.",
+      "scheduled_at": "2026-12-21T12:00:00+07:00",
+      "media_ids": [
+        "61ae5671-e713-4885-95a2-e615fcb9e0bf",
+        "95836341-4e9a-4090-811c-6471e9e501c2",
+        "53f5c847-b69a-4c3b-a543-0c044124127e",
+        "cb223581-f8b5-438a-a98f-87d9e8aa9aca"
+      ]
+    },
+    {
+      "id": "0cbeb356-6550-4bd8-95e8-2140d148c269",
+      "code": "W3-12",
+      "title": "Pembeli yang mau nambah pesanan itu pelanggan paling gampang dilayani—kalau alurnya nggak ribet.",
+      "scheduled_at": "2026-12-21T20:00:00+07:00",
+      "media_ids": [
+        "f2558bf0-0e6d-4d69-9fe4-48a0502cb3d4",
+        "95c43d6d-0961-423a-b077-f9eaa86a0651",
+        "2a3c8db5-ea93-49fd-b467-6d05fe08b278",
+        "b822af76-8763-439e-9ac3-36fb3af9ca3a"
+      ]
+    },
+    {
+      "id": "563640ec-1d8e-4a8a-ae30-307a4b0f33b6",
+      "code": "W3-13",
+      "title": "Sering jadi orang pertama yang buka toko, dan terakhir yang duduk istirahat.",
+      "scheduled_at": "2026-12-22T12:00:00+07:00",
+      "media_ids": [
+        "ebae7ea3-5092-4f2f-addd-9b9b646e04ae",
+        "10e04056-ae48-47c3-ba89-885b0385f454",
+        "5c87ab9d-31af-481c-ac49-edfc4c898fca",
+        "33efbdb7-ef4a-4fbe-bc84-fe6360f3e1bc"
+      ]
+    },
+    {
+      "id": "3e5521db-02d0-48e0-b3e4-4e05dedc6fca",
+      "code": "W3-14",
+      "title": "Nggak enak menegur jam datang, nggak enak tanya uang laci—ujungnya dipendam sendiri.",
+      "scheduled_at": "2026-12-22T20:00:00+07:00",
+      "media_ids": [
+        "f0c212d5-6f98-4bcd-bf34-f96f8d597058",
+        "f369f5ac-f9bb-4fed-a04a-be96ce0239ce",
+        "824e6921-69e0-4bef-b803-165245986bd3",
+        "f5aa200b-d083-40fb-96f7-00a709ed8b7c"
+      ]
+    },
+    {
+      "id": "29685963-affe-4312-9020-cd7a4ffa10e2",
+      "code": "W4-01",
+      "title": "Begitu kotak A dibawa kurir B, pesanan B ikut jadi salah.",
+      "scheduled_at": "2026-12-23T12:00:00+07:00",
+      "media_ids": [
+        "8ac262c3-38d4-48cc-8a78-f7d07829e3e0",
+        "42c922b4-6527-42e6-b05f-3f1b334a42a5",
+        "5312d9d6-15cc-434b-86a1-e3d602322e3e",
+        "e745279a-5dc4-455e-99fd-33c27a9d866c"
+      ]
+    },
+    {
+      "id": "9b3d41e2-d997-4e9b-96d2-04fa74da4079",
+      "code": "W4-02",
+      "title": "Transaksi QRIS & EDC tetap lancar pas libur—tapi jadwal cairnya kadang geser!",
+      "scheduled_at": "2026-12-23T20:00:00+07:00",
+      "media_ids": [
+        "039648ce-1d9f-4dda-b056-c72166e42ed6",
+        "a2dcaa22-0770-4674-914c-0118fdf0d70e",
+        "811e131e-1330-4bd1-9924-e21d784a1124",
+        "0996b110-b666-4223-b5ac-0611ca395425"
+      ]
+    },
+    {
+      "id": "6f2768c0-3477-41f1-9344-3ed2288565ac",
+      "code": "W4-03",
+      "title": "Satu pesanan ekstra yang dipaksakan bisa merusak kualitas 10 pesanan sebelumnya.",
+      "scheduled_at": "2026-12-24T12:00:00+07:00",
+      "media_ids": [
+        "85697359-83a0-4453-9cdc-badd17973800",
+        "a16407ef-f10b-4bf5-981b-8b5bb92fc4fe",
+        "bd5793a0-eb9b-47d1-9c11-84501241e778",
+        "8c1040eb-6664-4d42-a8e9-6328d45c75f7"
+      ]
+    },
+    {
+      "id": "3e79e5e4-0062-4770-bf8e-974ce33c6eac",
+      "code": "W4-04",
+      "title": "Tutup toko terburu-buru = PR menumpuk pas buka lagi tanggal 26.",
+      "scheduled_at": "2026-12-24T20:00:00+07:00",
+      "media_ids": [
+        "34fea462-7186-4acd-a151-2c8d4f0a5048",
+        "05c2638a-16f2-40ca-b19f-364d69bd47c6",
+        "7f955f01-6917-484b-b0c7-252b9b5faa04",
+        "f0754e8f-3b60-41ea-a1fb-c95b53a4b8fa"
+      ]
+    },
+    {
+      "id": "dac490f7-ad91-4c16-befc-b0eb5bc79d7e",
+      "code": "W4-05",
+      "title": "Usaha dibangun untuk menghidupi hari-hari hangat seperti ini.",
+      "scheduled_at": "2026-12-25T12:00:00+07:00",
+      "media_ids": [
+        "a7b6f050-b317-4c33-b9d3-dffff871f79d",
+        "2979f752-b121-48a8-8841-f3a5ad3c1355",
+        "ebe27889-53b0-4dcc-9b2a-ec1fe815bc5b",
+        "98b381da-3170-4eb2-97fe-5e6d2dda86a9"
+      ]
+    },
+    {
+      "id": "629c3b00-9774-482f-8947-dc951dac1c89",
+      "code": "W4-06",
+      "title": "Pelanggan biasanya nggak marah karena habisnya—tapi karena nada jawabannya.",
+      "scheduled_at": "2026-12-25T20:00:00+07:00",
+      "media_ids": [
+        "dd5b3b48-5309-45de-9562-1126adb328ac",
+        "2e2b7a01-1e5f-4382-91b9-e1e193c53a71",
+        "d08a8185-4bed-497b-a1ce-175968bec93e",
+        "61612fe4-a140-4167-88ee-d5e00b9f6326"
+      ]
+    },
+    {
+      "id": "ccd1c722-e237-416c-bfa4-0e89095f7237",
+      "code": "W4-07",
+      "title": "Angka di layar mungkin bilang 15—tapi di kulkas 4 di antaranya sudah lewat tanggal aman.",
+      "scheduled_at": "2026-12-26T12:00:00+07:00",
+      "media_ids": [
+        "5beda5a8-def4-4f6c-b8e7-2f8e10274c49",
+        "57c01db8-f35c-4841-900a-2f3852a3a3de",
+        "2094be07-386c-4220-8847-0ea3c2ce8e30",
+        "81fbb1b4-83c2-4fea-8242-2c79e8146abd"
+      ]
+    },
+    {
+      "id": "5a8ee9ea-16ac-401f-9769-ca2dfbf7bdcf",
+      "code": "W4-08",
+      "title": "Pertanyaan terlalu umum bikin otak pelanggan refleks menolak.",
+      "scheduled_at": "2026-12-26T20:00:00+07:00",
+      "media_ids": [
+        "4346806b-f841-4c15-81a1-c990685c1e72",
+        "dab8979d-caad-4d8c-a618-2a46dcd34591",
+        "fc91167d-d734-4d2b-a48b-3fe87edfe8fb",
+        "c94aea01-984a-4683-a58b-1b8ad31d480d"
+      ]
+    },
+    {
+      "id": "067ed91e-eeec-4c54-85b7-703e025ddbab",
+      "code": "W4-09",
+      "title": "Antrean paling bikin emosi bukan antrean panjang—tapi antrean yang disalip!",
+      "scheduled_at": "2026-12-27T12:00:00+07:00",
+      "media_ids": [
+        "c6b0396c-523a-407b-be0d-fecb65438607",
+        "5c8b23f3-a4e3-4052-844a-686b2cdb2f5f",
+        "d2cb8f49-c1f6-4b61-a57e-bf51b9b31e31",
+        "85657147-f648-4de8-be70-0157371982e9"
+      ]
+    },
+    {
+      "id": "6100b2b3-23bc-4ed7-933d-d1777d8ed98e",
+      "code": "W4-10",
+      "title": "Sering kali uangnya nggak hilang—cuma salah pos pencatatan.",
+      "scheduled_at": "2026-12-27T20:00:00+07:00",
+      "media_ids": [
+        "592be659-7413-436c-b781-cde0858097c5",
+        "55c53f5b-8726-422a-ad03-d9eabe12d47a",
+        "e7063ce9-0a6c-4b71-84a4-e2127687b80a",
+        "c8d03562-27ce-4d45-b567-e814e60de4ae"
+      ]
+    },
+    {
+      "id": "458fb4de-ed1d-447d-878c-e3f407b7df4b",
+      "code": "W4-11",
+      "title": "Jangan sampai tahun depan kamu kerja dua kali lebih capek buat jual menu yang marginnya paling tipis.",
+      "scheduled_at": "2026-12-28T12:00:00+07:00",
+      "media_ids": [
+        "c70d983d-39e1-4a0a-9806-05ea765dfbed",
+        "36774aa8-989b-418f-8481-ac5cbd9bf453",
+        "594ee8ee-275a-44c4-8e73-29c44fa90752",
+        "fe92aa45-3f04-4bdc-a6d7-743e2bbe92e3"
+      ]
+    },
+    {
+      "id": "cfed12d2-2af1-45fd-9225-a80c4b09d3ab",
+      "code": "W4-12",
+      "title": "Alasan orang balik lagi sering beda jauh dari yang kita kira.",
+      "scheduled_at": "2026-12-28T20:00:00+07:00",
+      "media_ids": [
+        "61573c18-35ce-473a-8fcd-16cffb29d18d",
+        "afdbf6b2-8039-4d66-a841-ae989e1a53aa",
+        "15555cc1-a5da-455f-abd9-44ab0dd7da34",
+        "d1e75e76-b8d5-4343-920a-f31eecafa437"
+      ]
+    },
+    {
+      "id": "e3ac4a51-3bbb-43e2-babc-4f847a384a1a",
+      "code": "W4-13",
+      "title": "Sisa stok musiman & barang lambat laku perlu diubah jadi kas segar sebelum Januari.",
+      "scheduled_at": "2026-12-29T12:00:00+07:00",
+      "media_ids": [
+        "1457dc19-ac13-428f-a9ce-f569d9b50953",
+        "fd4d0581-c6f3-4819-a995-3f97e66ea804",
+        "e0dbaabf-bedc-4e5f-b78d-402523710356",
+        "602f87c4-2bb2-48d1-8bdb-9e094bf8d02f"
+      ]
+    },
+    {
+      "id": "5baa10c6-f321-4698-a6ca-6e0192613879",
+      "code": "W4-14",
+      "title": "Ganti buku tulis baru tiap 1 Januari = catatan lama sering nggak pernah dibuka lagi.",
+      "scheduled_at": "2026-12-29T20:00:00+07:00",
+      "media_ids": [
+        "bf10af3f-0cc4-4265-94e8-ce226c0967c7",
+        "9e06f0f6-bdad-4269-b08f-ce886da187df",
+        "d2104206-7176-46c3-8b6c-c3615686db38",
+        "c0f63fb5-a067-4c6b-bd49-565c702f68a6"
+      ]
+    },
+    {
+      "id": "1ea8e7b9-fc46-4212-a1f3-1bd19a84adf2",
+      "code": "W4-15",
+      "title": "Garis merah di kertas struk selalu muncul tepat saat antrean paling panjang.",
+      "scheduled_at": "2026-12-30T12:00:00+07:00",
+      "media_ids": [
+        "0f66f903-f039-4602-a5b7-e51fd92ff3e1",
+        "19704b8a-3e2d-4e54-b7e3-0598c20040b6",
+        "f057a8aa-9a57-4f4c-b987-f080b40017c4",
+        "18598c6e-7cef-4591-b2a2-7f652d9aa9f0"
+      ]
+    },
+    {
+      "id": "d4e2b204-b86f-4ee1-9187-1f79b0574837",
+      "code": "W4-16",
+      "title": "Terlalu banyak target sekaligus bikin kamu bingung mulai dari mana.",
+      "scheduled_at": "2026-12-30T20:00:00+07:00",
+      "media_ids": [
+        "17e5f8c1-2633-4b8b-bcbe-e081e68040ba",
+        "be592ec6-0847-4abf-9229-e23a0d17e4a4",
+        "fb677e05-40e5-428a-b291-503f6dfa03d1",
+        "fe804a3d-4403-4d0f-86b4-c98f4eb1c915"
+      ]
+    },
+    {
+      "id": "999a259e-eb41-4f11-8be1-781e34b8ca95",
+      "code": "W4-17",
+      "title": "Kalau 25 pesanan dijanjikan jam 18.00 semua, dapur dan parkiran langsung macet total.",
+      "scheduled_at": "2026-12-31T12:00:00+07:00",
+      "media_ids": [
+        "daff3c23-0a9a-4b45-9c44-59e2ea2fa01e",
+        "442cb972-3d3e-4166-a61a-4c00142bf4ca",
+        "ed508ff4-43ac-4f1e-a531-08fc1480d416",
+        "e5db1314-faf9-4a84-a9e5-5bc2904f0311"
+      ]
+    },
+    {
+      "id": "2ec825f3-70e7-458f-a8d8-ddcb9943c9aa",
+      "code": "W4-18",
+      "title": "Nggak semua hari di 2026 berakhir dengan rekor omzet—dan itu sangat wajar.",
+      "scheduled_at": "2026-12-31T20:00:00+07:00",
+      "media_ids": [
+        "5c851c39-31a8-4719-9b9a-53590701d709",
+        "6b42bed9-1d2a-44d9-924c-e77a66037469",
+        "f368b473-b34c-4102-a8fa-64e9a1386414",
+        "3985cf13-b4c3-46fb-9a17-44da0b782a1e"
+      ]
+    },
+    {
+      "id": "d513324d-9bbc-4612-a2b1-4dd0b7037229",
+      "code": "W4-19",
+      "title": "Di mata pembeli itu “gratis”. Di kasir, bahan & gelasnya tetap keluar uang.",
+      "scheduled_at": "2027-01-01T12:00:00+07:00",
+      "media_ids": [
+        "d8ad02a4-fdad-47e1-b377-c12c0b6015c0",
+        "be87bae9-ee88-4653-8819-a40136f18c7c",
+        "6af00554-50b5-4d40-bebb-5cee9f0685c0",
+        "9a7a760d-b8be-4db3-8dc1-acd264ef54d6"
+      ]
+    },
+    {
+      "id": "e18f945f-849e-4c13-893e-dc94057a1663",
+      "code": "W4-20",
+      "title": "Usaha susah membesar kalau setiap keputusan kecil harus nunggu kamu hadir.",
+      "scheduled_at": "2027-01-01T20:00:00+07:00",
+      "media_ids": [
+        "d02de5a2-a7aa-4d74-9816-7d6097ddd985",
+        "2948f7ee-3d15-496d-b18b-0c9ea5dea19c",
+        "e9cc4481-1650-41d6-8fe4-a89d2d9fd957",
+        "a5651659-2312-46df-ba83-e0fcd9d72fd8"
+      ]
+    }
+  ]
+}

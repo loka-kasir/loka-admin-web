@@ -1,0 +1,13 @@
+Minggu ini tim Loka Kasir kebut 5 update dalam 6 hari (v1.60 sampai v1.64), hampir semuanya berangkat dari chat dan keluhan pemilik toko sendiri.
+
+Yang paling sering diminta akhirnya masuk di v1.64 hari ini: toko retail sekarang bisa pasang harga lain di satu barang (misal harga Utama, Ecer, sampai Reseller, maks. 5 harga) dan namanya langsung tercetak di struk kayak "Gula 1kg (Ecer)". Plus bidang usaha baru Rental Mobil lengkap sama papan unit, cek bentrok harian, uang jaminan, dan denda telat otomatis.
+
+Sebelumnya di v1.60 sampai v1.63 juga ikut masuk:
+- Metode bayar buatan sendiri (Shopee, EDC BCA, dll.) yang dirinci terpisah di Tutup Kasir & laporan shift (v1.63)
+- Modul Kolam & Kursus Renang dengan kuota pertemuan & Rekap Coach, plus 1 akun bisa kelola banyak bisnis dan subtotal PO ketik langsung (v1.62)
+- Bayar langganan lewat QRIS & e-wallet (DANA, OVO, ShopeePay, LinkAja) langsung di aplikasi, tinggal Simpan QR (v1.61)
+- Kartu Member siap cetak PDF A4 dengan QR cek saldo pelanggan, kasir HP 3 kolom, tampilan tablet/PC lebih lega, Happy Hour tepat jam, dan printer LAN lebih stabil (v1.60)
+
+Sudah bisa di-update ke v1.64 di Google Play Store dan Microsoft Store. Cara pakai tiap fitur juga langsung ada di menu Riwayat Pembaruan dalam aplikasi.
+
+#LokaKasir #UpdateLokaKasir #AplikasiKasir #UMKMIndonesia

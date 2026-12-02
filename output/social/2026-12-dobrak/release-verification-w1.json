@@ -1,0 +1,180 @@
+{
+  "account": "@lokakasir.id",
+  "verified_at": "2026-12-01T22:20:26.393280+07:00",
+  "updated_posts": 14,
+  "new_slides": 56,
+  "media_reachable": 56,
+  "other_posts_unchanged": 81,
+  "total_in_calendar": 95,
+  "skipped": [],
+  "posts": [
+    {
+      "id": "1091761c-f457-4ba0-912d-1df54d54e715",
+      "code": "W1-01",
+      "title": "Skuad tanpa cadangan? Siap kedodoran di babak kedua.",
+      "scheduled_at": "2026-12-02T12:00:00+07:00",
+      "media_ids": [
+        "5f27dd43-9b11-4fb5-8a95-5c2b6f91c0f0",
+        "b5dfaac0-474a-4ef9-8c6b-328cb9063a3b",
+        "826efa8a-cbe5-4a09-898c-54ff769677b4",
+        "16103616-d959-4e35-bc19-89c73d06e778"
+      ]
+    },
+    {
+      "id": "0b2c46a6-6e22-408a-ad70-c9de7bbb99a4",
+      "code": "W1-02",
+      "title": "Pit stop F1: 1,9 detik. Antrean kasirmu berapa menit?",
+      "scheduled_at": "2026-12-02T20:00:00+07:00",
+      "media_ids": [
+        "383b8fa6-e4cc-4583-841e-8022040058ad",
+        "957f3193-7a74-4a6a-82a5-e2b61a80354d",
+        "9a6c120c-6bed-422b-b5e9-9fdab887b6b1",
+        "c397a037-d81b-419f-8908-3796da28c14f"
+      ]
+    },
+    {
+      "id": "e84d3735-a9b0-49d8-b784-f4a30e753ceb",
+      "code": "W1-03",
+      "title": "Miring 60° di tikungan biaya: salah hitung, langsung jatuh.",
+      "scheduled_at": "2026-12-03T12:00:00+07:00",
+      "media_ids": [
+        "0f411448-e359-4220-bd78-1d9449d4b4bd",
+        "3a5503c3-2e48-4f8a-85b4-3bcf6e5c39b9",
+        "789f6e05-471f-4da5-a756-6de155f8f571",
+        "425e5df6-6966-400b-9990-7decd7ba10d6"
+      ]
+    },
+    {
+      "id": "b404bdb0-0d0e-4cf1-8cec-dd86c2b1b5d3",
+      "code": "W1-04",
+      "title": "“Diskonnya buat semua, kan?!” — Drama Promo Geng Loka",
+      "scheduled_at": "2026-12-03T20:00:00+07:00",
+      "media_ids": [
+        "9bc4696e-f3dc-4043-9c46-1a09f7fb63e8",
+        "3a018d38-1439-4557-93cc-ad41773bb2ee",
+        "346f880d-e65d-41fe-9228-88519ffdca99",
+        "bc1f4d4d-1be1-4e77-b052-1aee07430b1b"
+      ]
+    },
+    {
+      "id": "14534f6d-ec02-40c4-a481-8f0dbb5fb221",
+      "code": "W1-05",
+      "title": "Rental PS naik level: timer jalan sendiri di tiap TV!",
+      "scheduled_at": "2026-12-04T12:00:00+07:00",
+      "media_ids": [
+        "8eb22946-b7f4-4b68-8998-e7d0e969d8e7",
+        "7a006b02-d793-4ec5-a84e-085e0f0a6f5d",
+        "11d6a1f6-729f-425b-82ea-387660250478",
+        "fdcc68f1-12a9-4615-a534-54a4e5ff7511"
+      ]
+    },
+    {
+      "id": "a1e58882-855e-4a03-a172-0241b505b467",
+      "code": "W1-06",
+      "title": "“Bisa jadi sejam lagi?!” — Boss Fight Dapur Jam Ramai!",
+      "scheduled_at": "2026-12-04T20:00:00+07:00",
+      "media_ids": [
+        "fecc9dc4-5bd3-47c0-a39d-7b04c99d1210",
+        "489bb34c-b9ad-4409-8c42-ea7957a465cb",
+        "f5271ca3-cedb-4bd7-b79f-baef5d27f2e5",
+        "9d551a93-92b9-4b36-ba6e-93f01b3e2063"
+      ]
+    },
+    {
+      "id": "9852cbdc-672c-4415-9298-01758ce627c4",
+      "code": "W1-07",
+      "title": "Data upah rapi, tim kerja pakai hati.",
+      "scheduled_at": "2026-12-05T12:00:00+07:00",
+      "media_ids": [
+        "1afff618-cb7f-4442-84a6-b5ffa5a884ab",
+        "9a41817a-5787-4b79-bdf9-a110e9f5f3a9",
+        "274f9714-55be-4c20-a426-2a3db18d845f",
+        "d93d58d8-e19a-4e30-b4a4-7ef3f67961fe"
+      ]
+    },
+    {
+      "id": "3cdfc2a8-db02-4c4e-b5bf-7b70588ba4f2",
+      "code": "W1-08",
+      "title": "Cek VAR! Poster Rp18 ribu, di kasir kok Rp20 ribu?!",
+      "scheduled_at": "2026-12-05T20:00:00+07:00",
+      "media_ids": [
+        "d276f1ec-6a29-438c-a60b-f344f2910b58",
+        "af76f264-1d8d-40ea-a47e-b22d1f6381e3",
+        "7eabda24-a0e1-4728-b4a0-123bdbe5a093",
+        "3e930485-8efe-46c4-a78f-defe3b5a5c4a"
+      ]
+    },
+    {
+      "id": "5b51cbab-0247-42b0-a407-048747150523",
+      "code": "W1-09",
+      "title": "Weekend full-house rental PS! Booking jangan sampai nyasar.",
+      "scheduled_at": "2026-12-06T12:00:00+07:00",
+      "media_ids": [
+        "affc2f31-86ae-4516-aaed-54059b7433c8",
+        "4c418a44-c6da-46bc-860f-1910bf6598d0",
+        "308781b8-fd7e-4260-9836-17c150a83ed5",
+        "f712defd-daff-40f9-9524-d7c69ef37ae3"
+      ]
+    },
+    {
+      "id": "ee6118d2-befb-4a60-a101-b6dc1e0fa5d1",
+      "code": "W1-10",
+      "title": "Hampers cantik! Kotak, pita, & kartunya sudah masuk hitungan?",
+      "scheduled_at": "2026-12-06T20:00:00+07:00",
+      "media_ids": [
+        "b852d69c-5f1f-490f-8123-3c61f515391d",
+        "5c1a65da-2e55-434b-b631-bc218fa1eb23",
+        "899ec703-837d-4213-a96c-e9e56334eeef",
+        "dd97b35a-e09a-4ad5-b163-58a2cb3c8339"
+      ]
+    },
+    {
+      "id": "e8bfea43-092a-4b9d-b635-92038e29b36a",
+      "code": "W1-11",
+      "title": "Kuarter 4 Desember: siapkan game plan payroll 2027 sebelum buzzer!",
+      "scheduled_at": "2026-12-07T12:00:00+07:00",
+      "media_ids": [
+        "f5467ad3-e712-4544-ba0d-1a5821b2691e",
+        "061da790-122f-41d3-8f6a-945446b32352",
+        "68942e09-0366-402f-a24b-22102f199dff",
+        "6edece79-6cd3-408f-8a49-1ae97beaf9fa"
+      ]
+    },
+    {
+      "id": "97df5ce5-e0bd-479e-a4fb-9678df0fe83d",
+      "code": "W1-12",
+      "title": "Minggu pertama sepi? Baca telemetri, bukan panik ganti mobil!",
+      "scheduled_at": "2026-12-07T20:00:00+07:00",
+      "media_ids": [
+        "affb50c6-5b6d-4710-9dbb-5703687fcbe6",
+        "e5a61db4-59c4-4228-9e69-8b21bf962a54",
+        "1b502258-06aa-4b11-b7cd-c416eba79347",
+        "86606093-011e-49f0-a6c0-811b292f62c9"
+      ]
+    },
+    {
+      "id": "cabd960e-f9c2-4fc5-8311-09c0ba8b89d3",
+      "code": "W1-13",
+      "title": "Angka berubah sendiri? Jejak audit tahu siapa & kapan.",
+      "scheduled_at": "2026-12-08T12:00:00+07:00",
+      "media_ids": [
+        "66ad17c4-9ea7-488c-b227-8716ea7c86fc",
+        "c8a03f0a-789c-4879-a454-1c626c3ac576",
+        "0c1a1576-ad8f-46fe-bcf8-4e930ba28712",
+        "76ee9701-d366-40e4-baa2-2b93399c735c"
+      ]
+    },
+    {
+      "id": "7ad08f48-0f85-4164-951e-74f2f5743088",
+      "code": "W1-14",
+      "title": "MotoGP aja ada Free Practice. Masa kasir baru langsung race?!",
+      "scheduled_at": "2026-12-08T20:00:00+07:00",
+      "media_ids": [
+        "c5d75038-dc47-4e9e-8d29-241e30cee490",
+        "ea08c55e-9de1-41ed-b912-350920d2dc37",
+        "8379cd90-1121-4eeb-9b3c-e20937695dec",
+        "ca1d943f-327c-4a03-9913-db851ec8f299"
+      ]
+    }
+  ]
+}
