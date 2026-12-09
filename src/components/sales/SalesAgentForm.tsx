@@ -42,33 +42,28 @@ export default function SalesAgentForm({ agent, onSaved, onCancel }: {
   const [password, setPassword] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
-  const [identityReviewed, setIdentityReviewed] = useState(false)
 
   const set = <K extends keyof SalesAgentInput>(key: K, value: SalesAgentInput[K]) => {
     setForm((f) => ({ ...f, [key]: value }))
     setError('')
-    setIdentityReviewed(false)
   }
-  const text = (key: Exclude<keyof SalesAgentInput, 'identity_verified'>) => ({
+  const text = (key: keyof SalesAgentInput) => ({
     value: form[key],
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => set(key, e.target.value as never),
     disabled: saving,
     className: input,
   })
 
-  const willActivate = form.status === 'active' && !kycComplete(form)
-  const needsReview = form.status === 'active' && agent?.status !== 'active'
+  const payoutReady = kycComplete(form)
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (saving) return
     const invalid = validateSalesInput(form, agent ? undefined : password)
     if (invalid) { setError(invalid); return }
-    if (willActivate) { setError('Lengkapi bank, nomor rekening, dan nama rekening yang sama dengan nama lengkap mitra.'); return }
-    if (needsReview && !identityReviewed) { setError('Konfirmasi pemeriksaan kepemilikan rekening sebelum aktivasi.'); return }
     setSaving(true)
     setError('')
-    const payload = { ...form, code: form.code.trim().toUpperCase(), identity_verified: identityReviewed }
+    const payload = { ...form, code: form.code.trim().toUpperCase() }
     try {
       const res = agent ? await updateSalesAgent(agent.id, payload) : await createSalesAgent({ ...payload, password })
       onSaved(res.data)
@@ -121,7 +116,7 @@ export default function SalesAgentForm({ agent, onSaved, onCancel }: {
       <div className="space-y-3 pt-4 border-t border-slate-100">
         <div>
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Rekening pencairan</p>
-          <p className="text-xs text-slate-500 mt-1">Periksa bukti kepemilikan rekening sebelum mengaktifkan sales. Nama lengkap harus sama dengan nama rekening. Referral ke toko sendiri atau memakai rekening pinjaman dilarang. NIK dan NPWP tidak dikumpulkan.</p>
+          <p className="text-xs text-slate-500 mt-1">Mitra aktif sejak mendaftar; rekening hanya dibutuhkan untuk pencairan komisi. Nama lengkap harus sama dengan nama rekening. Referral ke toko sendiri atau memakai rekening pinjaman dilarang. NIK dan NPWP tidak dikumpulkan.</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Bank"><input {...text('bank_name')} placeholder="mis. BCA" /></Field>
@@ -135,12 +130,11 @@ export default function SalesAgentForm({ agent, onSaved, onCancel }: {
           Data {cleared.join(', ')} yang sebelumnya tersimpan akan dihapus saat disimpan.
         </p>
       )}
-      {willActivate && (
+      {!payoutReady && (
         <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-          Aktivasi diblokir sampai rekening lengkap dengan nama yang sama. Kepemilikan rekening tetap perlu diperiksa admin.
+          Mitra tetap bisa aktif, tapi komisinya belum bisa dicairkan sampai rekening lengkap atas nama yang sama.
         </p>
       )}
-      {needsReview && <label className="flex items-start gap-2 rounded-lg border border-indigo-200 bg-indigo-50 p-3 text-sm text-indigo-900"><input type="checkbox" checked={identityReviewed} onChange={(e) => setIdentityReviewed(e.target.checked)} className="mt-1" /><span>Saya sudah memeriksa kepemilikan rekening, serta mengonfirmasi mitra tidak memakai kode untuk toko sendiri atau rekening pinjaman.</span></label>}
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
 
       <div className="flex gap-3">
