@@ -16,8 +16,6 @@ export interface SalesAgentInput {
   email: string
   phone: string
   status: SalesAgentStatus
-  nik: string
-  npwp: string
   bank_name: string
   bank_account_no: string
   bank_account_name: string
@@ -25,7 +23,7 @@ export interface SalesAgentInput {
   identity_verified?: boolean
 }
 
-/** Tampilan admin: NIK dan nomor rekening sudah didekripsi server. */
+/** Tampilan admin: nomor rekening sudah didekripsi server. NIK/NPWP tidak dikumpulkan. */
 export interface SalesAgent extends SalesAgentInput {
   id: string
   terms_version: string

@@ -147,7 +147,7 @@ export default function SalesAgentsPage() {
                     <td className="px-4 py-3">
                       <div className="flex flex-wrap gap-1">
                         <Badge variant={st.variant}>{st.label}</Badge>
-                        {!kycComplete(a) && <Badge variant="neutral">KYC belum lengkap</Badge>}
+                        {!kycComplete(a) && <Badge variant="neutral">Rekening belum lengkap</Badge>}
                       </div>
                     </td>
                     <td className="px-4 py-3 text-right tabular-nums text-slate-700">

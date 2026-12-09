@@ -140,13 +140,11 @@ export default function SalesAgentDetailPage({ recordId, onDismiss, onChanged }:
             <h3 className="font-semibold text-slate-700">Data & KYC</h3>
             <p className="text-xs text-slate-400 mt-0.5">{st.hint}</p>
           </div>
-          <Badge variant={kyc ? 'success' : 'warning'}>{kyc ? 'KYC lengkap' : 'KYC belum lengkap'}</Badge>
+          <Badge variant={kyc ? 'success' : 'warning'}>{kyc ? 'Rekening lengkap' : 'Rekening belum lengkap'}</Badge>
         </div>
         <div className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
           <Info label="Email" value={agent.email} />
           <Info label="No. HP" value={agent.phone} />
-          <Info label="NIK" value={agent.nik} mono />
-          <Info label="NPWP" value={agent.npwp} mono />
           <Info label="Bank" value={agent.bank_name} />
           <Info label="No. rekening" value={agent.bank_account_no} mono />
           <Info label="Nama rekening" value={agent.bank_account_name} />

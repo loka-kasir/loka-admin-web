@@ -21,8 +21,6 @@ const fromAgent = (a?: SalesAgent): SalesAgentInput => ({
   email: a?.email ?? '',
   phone: a?.phone ?? '',
   status: a?.status ?? 'pending',
-  nik: a?.nik ?? '',
-  npwp: a?.npwp ?? '',
   bank_name: a?.bank_name ?? '',
   bank_account_no: a?.bank_account_no ?? '',
   bank_account_name: a?.bank_account_name ?? '',
@@ -66,8 +64,8 @@ export default function SalesAgentForm({ agent, onSaved, onCancel }: {
     if (saving) return
     const invalid = validateSalesInput(form, agent ? undefined : password)
     if (invalid) { setError(invalid); return }
-    if (willActivate) { setError('Lengkapi NIK 16 digit, bank, nomor rekening, dan nama rekening yang sama dengan nama lengkap pada KTP.'); return }
-    if (needsReview && !identityReviewed) { setError('Konfirmasi pemeriksaan identitas dan kepemilikan rekening sebelum aktivasi.'); return }
+    if (willActivate) { setError('Lengkapi bank, nomor rekening, dan nama rekening yang sama dengan nama lengkap mitra.'); return }
+    if (needsReview && !identityReviewed) { setError('Konfirmasi pemeriksaan kepemilikan rekening sebelum aktivasi.'); return }
     setSaving(true)
     setError('')
     const payload = { ...form, code: form.code.trim().toUpperCase(), identity_verified: identityReviewed }
@@ -81,7 +79,7 @@ export default function SalesAgentForm({ agent, onSaved, onCancel }: {
     }
   }
 
-  const KYC_FIELDS = { nik: 'NIK', npwp: 'NPWP', bank_name: 'bank', bank_account_no: 'nomor rekening', bank_account_name: 'nama rekening' } as const
+  const KYC_FIELDS = { bank_name: 'bank', bank_account_no: 'nomor rekening', bank_account_name: 'nama rekening' } as const
   const cleared = agent
     ? (Object.keys(KYC_FIELDS) as (keyof typeof KYC_FIELDS)[]).filter((k) => agent[k] && !form[k].trim()).map((k) => KYC_FIELDS[k])
     : []
@@ -122,12 +120,8 @@ export default function SalesAgentForm({ agent, onSaved, onCancel }: {
 
       <div className="space-y-3 pt-4 border-t border-slate-100">
         <div>
-          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">KYC & rekening pencairan</p>
-          <p className="text-xs text-slate-500 mt-1">Periksa KTP dan bukti kepemilikan rekening sebelum mengaktifkan sales. Nama lengkap harus mengikuti KTP dan sama dengan nama rekening. Referral ke toko sendiri atau milik identitas pinjaman dilarang.</p>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="NIK (KTP)"><input inputMode="numeric" {...text('nik')} /></Field>
-          <Field label="NPWP"><input {...text('npwp')} /></Field>
+          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Rekening pencairan</p>
+          <p className="text-xs text-slate-500 mt-1">Periksa bukti kepemilikan rekening sebelum mengaktifkan sales. Nama lengkap harus sama dengan nama rekening. Referral ke toko sendiri atau memakai rekening pinjaman dilarang. NIK dan NPWP tidak dikumpulkan.</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Bank"><input {...text('bank_name')} placeholder="mis. BCA" /></Field>
@@ -143,10 +137,10 @@ export default function SalesAgentForm({ agent, onSaved, onCancel }: {
       )}
       {willActivate && (
         <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-          Aktivasi diblokir sampai NIK 16 digit dan rekening lengkap dengan nama yang sama. Data identitas ini tetap perlu diperiksa admin.
+          Aktivasi diblokir sampai rekening lengkap dengan nama yang sama. Kepemilikan rekening tetap perlu diperiksa admin.
         </p>
       )}
-      {needsReview && <label className="flex items-start gap-2 rounded-lg border border-indigo-200 bg-indigo-50 p-3 text-sm text-indigo-900"><input type="checkbox" checked={identityReviewed} onChange={(e) => setIdentityReviewed(e.target.checked)} className="mt-1" /><span>Saya sudah memeriksa KTP dan kepemilikan rekening, serta mengonfirmasi mitra tidak memakai kode untuk toko sendiri atau identitas pinjaman.</span></label>}
+      {needsReview && <label className="flex items-start gap-2 rounded-lg border border-indigo-200 bg-indigo-50 p-3 text-sm text-indigo-900"><input type="checkbox" checked={identityReviewed} onChange={(e) => setIdentityReviewed(e.target.checked)} className="mt-1" /><span>Saya sudah memeriksa kepemilikan rekening, serta mengonfirmasi mitra tidak memakai kode untuk toko sendiri atau rekening pinjaman.</span></label>}
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
 
       <div className="flex gap-3">
