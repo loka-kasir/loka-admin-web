@@ -11,6 +11,14 @@ export interface ProductInfo {
   tenantNoun: string
 }
 
+/**
+ * Saklar produk lain (Billing, Accounting, HRIS). `false` = produk dimatikan
+ * (subdomain dilepas sejak 2026-12-12): menu sidebar, bagian Dashboard, dan
+ * halaman /monitor/:product disembunyikan, dan Dashboard tidak memanggil
+ * /admin/product-monitor. Ubah ke `true` untuk menampilkan lagi.
+ */
+export const PRODUCT_MONITOR_LIVE = false
+
 export const PRODUCTS: ProductInfo[] = [
   { key: 'billing', label: 'Billing', description: 'Billing rental PlayStation & warnet · billing.lokakasir.id', adminUrl: 'https://billing.lokakasir.id/admin', tenantNoun: 'rental' },
   { key: 'accounting', label: 'Accounting', description: 'Akuntansi · accounting.lokakasir.id', adminUrl: 'https://accounting.lokakasir.id/admin', tenantNoun: 'organisasi' },

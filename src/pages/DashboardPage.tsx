@@ -4,6 +4,7 @@ import { getSales } from '../api/adminData'
 import { getMerchantHealth } from '../api/merchantHealth'
 import { getProductOverview } from '../api/productMonitor'
 import ProductOverview from '../components/products/ProductOverview'
+import { PRODUCT_MONITOR_LIVE } from '../lib/productMonitor'
 import type { RegionCount } from '../types'
 import {
   AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -34,7 +35,8 @@ const REGION_PREVIEW = 8
 const fetchHealth = () => getMerchantHealth({})
 const fetchSalesThisMonth = () => getSales({ ...monthToDateRanges().current, limit: 1 })
 const fetchSalesLastMonth = () => getSales({ ...monthToDateRanges().previous, limit: 1 })
-const fetchProducts = () => getProductOverview()
+// Produk lain dimatikan: jangan panggil proxy monitor (sumbernya sudah tidak ada).
+const fetchProducts = () => (PRODUCT_MONITOR_LIVE ? getProductOverview() : Promise.resolve({ status: true, message: '', data: [] }))
 
 /** Teks pengganti saat service belum mengirim angka baru. */
 const NEEDS_SERVICE = 'Menunggu pembaruan service'
@@ -233,7 +235,7 @@ export default function DashboardPage() {
       </div>
 
       {/* 3b. Produk lain: Billing, Accounting, HRIS */}
-      <ProductOverview items={productsQuery.data} error={productsQuery.error} />
+      {PRODUCT_MONITOR_LIVE && <ProductOverview items={productsQuery.data} error={productsQuery.error} />}
 
       <Modal title="Pro tidak diperpanjang · 30 hari terakhir" open={showNotRenewed} onClose={() => setShowNotRenewed(false)}>
         {growth?.pro_not_renewed_businesses?.length ? (

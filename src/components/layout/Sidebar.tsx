@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
+import { PRODUCT_MONITOR_LIVE } from '../../lib/productMonitor'
 import {
   Activity,
   CalendarClock,
@@ -63,14 +64,14 @@ const navGroups: { title: string; items: NavItem[] }[] = [
       { to: '/sales-payouts', label: 'Pencairan Sales', icon: Landmark },
     ],
   },
-  {
+  ...(PRODUCT_MONITOR_LIVE ? [{
     title: 'Produk Lain',
     items: [
       { to: '/monitor/billing', label: 'Billing', icon: Gamepad2 },
       { to: '/monitor/accounting', label: 'Accounting', icon: Calculator },
       { to: '/monitor/hris', label: 'HRIS', icon: IdCard },
     ],
-  },
+  }] : []),
   {
     title: 'Komunikasi',
     items: [

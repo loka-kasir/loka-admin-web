@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom'
+import { PRODUCT_MONITOR_LIVE } from './lib/productMonitor'
 import { lazy, Suspense } from 'react'
 import AppLayout from './components/layout/AppLayout'
 import LoginPage from './pages/LoginPage'
@@ -62,7 +63,7 @@ export default function App() {
             <Route path="/sales-agents/:id" element={<SalesAgentDetailPage />} />
             <Route path="/sales-payouts" element={<SalesPayoutsPage />} />
             <Route path="/payment-fees" element={<PaymentFeesPage />} />
-            <Route path="/monitor/:product" element={<ProductMonitorPage />} />
+            <Route path="/monitor/:product" element={PRODUCT_MONITOR_LIVE ? <ProductMonitorPage /> : <Navigate to="/" replace />} />
             <Route path="/social" element={<SocialPage />} />
             <Route path="/social/new" element={<SocialPostPage />} />
             <Route path="/social/:id" element={<SocialPostPage />} />
