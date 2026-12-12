@@ -1,3 +1,4 @@
+import type { PaymentOrderStatus, PaymentOrderType } from '../lib/paymentOrders'
 import axios from '../lib/axios'
 import type { AdminBusiness, AdminBusinessType, AdminBusinessVertical, AdminMembership, AdminPasswordReset, AdminStats, AdminTransactionResetPreview, AdminTransactionResetResult, PaginatedResponse, SingleResponse } from '../types'
 
@@ -251,10 +252,10 @@ export const saveBusinessSubscriptionPrices = (id: string, prices: Record<Busine
 
 export interface AdminPaymentOrder {
   id: string
-  type: 'membership_upgrade' | 'outlet_addon'
+  type: PaymentOrderType
   plan: string | null
   amount: number
-  status: 'pending' | 'paid' | 'expired' | 'cancelled'
+  status: PaymentOrderStatus
   is_prorata: boolean
   expired_at: string
   paid_at: string | null

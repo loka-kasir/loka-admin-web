@@ -4,15 +4,9 @@ import { id as localeId } from 'date-fns/locale'
 import { getBusinessPaymentOrders, reconcilePaymentOrder } from '../api/admin'
 import type { AdminPaymentOrder } from '../api/admin'
 import Badge from './ui/Badge'
+import { paymentOrderPlanLabel, paymentOrderStatus, paymentOrderTypeLabel } from '../lib/paymentOrders'
 
 const money = (amount: number) => `Rp${amount.toLocaleString('id-ID')}`
-const planLabel: Record<string, string> = { pro: 'Pro bulanan', 'pro-yearly': 'Pro tahunan', 'pro-3year': 'Pro 3 tahun', monthly: 'Outlet bulanan', yearly: 'Outlet tahunan' }
-const statusBadge: Record<AdminPaymentOrder['status'], { variant: 'success' | 'warning' | 'neutral' | 'danger'; label: string }> = {
-  paid: { variant: 'success', label: 'Lunas' },
-  pending: { variant: 'warning', label: 'Menunggu' },
-  expired: { variant: 'neutral', label: 'Kedaluwarsa' },
-  cancelled: { variant: 'danger', label: 'Dibatalkan' },
-}
 // Kode statusCode dari API transactionStatus Duitku.
 const duitkuStatus: Record<string, string> = {
   '00': 'Duitku: sudah dibayar — langganan diaktifkan.',
@@ -63,21 +57,22 @@ export default function BusinessPaymentOrders({ businessId, onSettled }: { busin
 
   return (
     <section className="card p-4 sm:p-6">
-      <h3 className="font-semibold text-slate-700">Pembayaran Langganan</h3>
-      <p className="text-sm text-slate-500 mt-1">Tagihan Duitku terbaru. Bila pelanggan sudah membayar tapi status masih menunggu, gunakan "Cek ke Duitku".</p>
+      <h3 className="font-semibold text-slate-700">Pembayaran Langganan & Add-on</h3>
+      <p className="text-sm text-slate-500 mt-1">Tagihan Duitku terbaru: langganan Pro, tambah outlet, kuota karyawan, dan kuota member gym. Bila pelanggan sudah membayar tapi status masih menunggu, gunakan "Cek ke Duitku".</p>
       {error ? <p role="alert" className="text-sm text-red-600 mt-4">{error}</p>
         : !orders ? <p className="text-sm text-slate-400 mt-4">Memuat tagihan…</p>
         : orders.length === 0 ? <p className="text-sm text-slate-400 mt-4">Belum ada tagihan langganan.</p>
         : (
           <ul className="mt-4 divide-y divide-slate-100">
             {orders.map((o) => {
-              const badge = statusBadge[o.status] ?? { variant: 'neutral' as const, label: o.status }
+              const badge = paymentOrderStatus(o.status)
               const result = results[o.id]
               return (
                 <li key={o.id} className="py-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-medium text-slate-800">{(o.plan && planLabel[o.plan]) || o.plan || o.type}</span>
+                      <span className="text-sm font-medium text-slate-800">{paymentOrderTypeLabel(o.type)}</span>
+                      <span className="text-sm text-slate-500">{paymentOrderPlanLabel(o.type, o.plan)}</span>
                       <span className="text-sm text-slate-600">{money(o.amount)}</span>
                       <Badge variant={badge.variant}>{badge.label}</Badge>
                       {o.is_prorata && <Badge variant="info">Prorata</Badge>}

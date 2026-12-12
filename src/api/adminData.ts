@@ -103,3 +103,46 @@ export interface StoreProduct {
 }
 export const getStoreProducts = (params: DataParams): Promise<PaginatedResponse<StoreProduct>> =>
   axios.get('/admin/products', { params }).then(r => r.data)
+
+// ── Tagihan langganan & add-on seluruh bisnis ───────────────────────────────
+
+export interface PaymentOrderParams {
+  page?: number
+  limit?: number
+  search?: string
+  business_id?: string
+  type?: string
+  status?: string
+  start_date?: string
+  end_date?: string
+}
+export interface PaymentOrderRow {
+  id: string
+  business_id: string
+  business_name: string
+  type: string
+  plan: string | null
+  amount: number
+  status: string
+  provider: string
+  is_prorata: boolean
+  referral_discount: number
+  outlet_name: string | null
+  employee_name: string | null
+  expired_at: string
+  paid_at: string | null
+  created_at: string
+}
+export interface PaymentOrderSummary {
+  type: string
+  paid_count: number
+  paid_amount: number
+  pending_count: number
+}
+export interface PaymentOrderData {
+  orders: PaymentOrderRow[]
+  summary: PaymentOrderSummary[]
+  pagination: { page: number; limit: number; total: number }
+}
+export const getPaymentOrders = (params: PaymentOrderParams): Promise<SingleResponse<PaymentOrderData>> =>
+  axios.get('/admin/payment-orders', { params }).then((r) => r.data)

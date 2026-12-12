@@ -4,6 +4,7 @@ import { PRODUCT_MONITOR_LIVE } from '../../lib/productMonitor'
 import {
   Activity,
   CalendarClock,
+  CreditCard,
   Bot,
   Boxes,
   Calculator,
@@ -52,6 +53,7 @@ const navGroups: { title: string; items: NavItem[] }[] = [
       { to: '/businesses', label: 'Bisnis', icon: Store },
       { to: '/users', label: 'Pengguna', icon: Users },
       { to: '/sales', label: 'Penjualan', icon: TrendingUp },
+      { to: '/payments', label: 'Pembayaran', icon: CreditCard },
       { to: '/products', label: 'Produk Toko', icon: Boxes },
       { to: '/master-products', label: 'Katalog Produk', icon: Package },
     ],
