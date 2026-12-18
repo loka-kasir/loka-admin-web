@@ -20,6 +20,7 @@ import {
   ReceiptText,
   Send,
   ShieldCheck,
+  Smartphone,
   Store,
   Target,
   TrendingUp,
@@ -86,6 +87,7 @@ const navGroups: { title: string; items: NavItem[] }[] = [
     title: 'Sistem',
     items: [
       { to: '/payment-fees', label: 'Tarif Pembayaran', icon: ReceiptText },
+      { to: '/ppob-prices', label: 'Harga PPOB', icon: Smartphone },
       { to: '/reset-transactions', label: 'Reset Transaksi', icon: Eraser },
       { to: '/security-logs', label: 'Security Log', icon: ShieldCheck },
     ],
