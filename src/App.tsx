@@ -25,6 +25,8 @@ const SalesAgentDetailPage = lazy(() => import('./pages/SalesAgentDetailPage'))
 const SalesPayoutsPage = lazy(() => import('./pages/SalesPayoutsPage'))
 const PaymentFeesPage = lazy(() => import('./pages/PaymentFeesPage'))
 const PpobPricesPage = lazy(() => import('./pages/PpobPricesPage'))
+const PpobMarginsPage = lazy(() => import('./pages/PpobMarginsPage'))
+const PpobOrdersPage = lazy(() => import('./pages/PpobOrdersPage'))
 const SocialPage = lazy(() => import('./pages/SocialPage'))
 const SocialPostPage = lazy(() => import('./pages/SocialPostPage'))
 const ProductMonitorPage = lazy(() => import('./pages/ProductMonitorPage'))
@@ -67,6 +69,8 @@ export default function App() {
             <Route path="/sales-payouts" element={<SalesPayoutsPage />} />
             <Route path="/payment-fees" element={<PaymentFeesPage />} />
             <Route path="/ppob-prices" element={<PpobPricesPage />} />
+            <Route path="/ppob-margins" element={<PpobMarginsPage />} />
+            <Route path="/ppob-orders" element={<PpobOrdersPage />} />
             <Route path="/monitor/:product" element={PRODUCT_MONITOR_LIVE ? <ProductMonitorPage /> : <Navigate to="/" replace />} />
             <Route path="/social" element={<SocialPage />} />
             <Route path="/social/new" element={<SocialPostPage />} />

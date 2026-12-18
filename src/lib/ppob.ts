@@ -1,4 +1,4 @@
-import { COMPETITOR_PRICES, COMPETITOR_SOURCES } from './ppobCompetitors.ts'
+import type { CompetitorSnapshot } from './ppobCompetitors.ts'
 
 // Perbandingan harga PPOB Loka dengan kompetitor. Semua harga di sini adalah
 // harga yang dibayar toko/agen, jadi "margin maks" = selisih harga agen
@@ -9,6 +9,13 @@ export type PpobGroup = 'PULSA' | 'DATA' | 'PLN' | 'EMONEY' | 'LAIN'
 export const PPOB_GROUP_LABEL: Record<PpobGroup, string> = {
   PULSA: 'Pulsa', DATA: 'Paket Data', PLN: 'Token PLN', EMONEY: 'E-Wallet', LAIN: 'Lainnya',
 }
+
+export const BRAND_LABEL: Record<string, string> = {
+  TELKOMSEL: 'Telkomsel', INDOSAT: 'Indosat', XL: 'XL', AXIS: 'Axis', TRI: 'Tri', SMARTFREN: 'Smartfren', BYU: 'by.U',
+  PLN: 'PLN', DANA: 'DANA', GOPAY: 'GoPay', OVO: 'OVO', SHOPEEPAY: 'ShopeePay', LINKAJA: 'LinkAja', ISAKU: 'i.saku',
+  GRAB: 'Grab', MAXIM: 'Maxim',
+}
+export const brandLabel = (b: string) => BRAND_LABEL[b] ?? b
 
 export function ppobGroup(category: string): PpobGroup {
   const c = category.toLowerCase()
@@ -24,6 +31,7 @@ export function ppobBrand(brand: string): string {
   const b = brand.toUpperCase().replace(/[^A-Z0-9]/g, '')
   if (b === 'THREE' || b === '3') return 'TRI'
   if (b === 'GOPAYCUSTOMER') return 'GOPAY'
+  if (b === 'SHOPEE') return 'SHOPEEPAY'
   if (b === 'IM3' || b === 'INDOSATOOREDOO') return 'INDOSAT'
   return b
 }
@@ -43,24 +51,68 @@ export function ppobNominal(name: string): number | null {
   return last
 }
 
-export const ppobKey = (group: PpobGroup, brand: string, nominal: number) => `${group}|${ppobBrand(brand)}|${nominal}`
+/**
+ * Kuota (GB) dan masa aktif (hari) paket data dari namanya. Kuota pertama
+ * dianggap kuota utama; "Unlimited" → quota null, unlimited true.
+ */
+export function dataSpec(name: string): { quotaGb: number | null; days: number | null; unlimited: boolean } {
+  const n = name.toLowerCase().replace(/(\d),(\d)/g, '$1.$2')
+  const q = n.match(/(\d+(?:\.\d+)?)\s*(gb|mb)\b/)
+  let quotaGb = q ? Number(q[1]) / (q[2] === 'mb' ? 1000 : 1) : null
+  if (quotaGb != null) quotaGb = Math.round(quotaGb * 100) / 100
+  const d = n.match(/(\d+)\s*(?:h|hr|hri|hari|d|day|days)\b/)
+  const days = d ? Number(d[1]) : null
+  return { quotaGb, days: days && days > 0 && days <= 365 ? days : null, unlimited: /unlimited|unlimit|\bunl\b/.test(n) }
+}
 
-export interface CompetitorQuote { sourceId: string; name: string; price: number }
+/** Kunci pencocokan produk antar-penjual. null = tidak bisa dicocokkan. */
+export function productKey(group: PpobGroup, brand: string, name: string): string | null {
+  const b = ppobBrand(brand)
+  if (group === 'DATA') {
+    const s = dataSpec(name)
+    if (s.days == null || (s.quotaGb == null && !s.unlimited)) return null
+    return `DATA|${b}|${s.unlimited ? 'UNL' : `${s.quotaGb}GB`}|${s.days}D`
+  }
+  const nominal = ppobNominal(name)
+  return nominal != null ? `${group}|${b}|${nominal}` : null
+}
 
-/** Semua harga kompetitor, dikelompokkan per kunci produk. */
-export function competitorIndex(): Map<string, CompetitorQuote[]> {
-  const names = new Map(COMPETITOR_SOURCES.map((s) => [s.id, s.name]))
+export function keyLabel(key: string): string {
+  const [group, brand, a, b] = key.split('|')
+  if (group === 'DATA') return `${brandLabel(brand)} ${a === 'UNL' ? 'Unlimited' : a.replace('.', ',')} ${b.replace('D', '')} hari`
+  return `${brandLabel(brand)} ${Number(a).toLocaleString('id-ID')}`
+}
+
+export interface CompetitorQuote {
+  sourceId: string
+  source: string
+  product: string
+  price: number
+  retail: number | null
+  url?: string
+}
+
+/**
+ * Harga kompetitor per kunci produk; satu sumber diwakili produk termurahnya.
+ * Produk yang tidak bisa dicocokkan tetap disimpan di `unmatched`.
+ */
+export function competitorIndex(snapshot: CompetitorSnapshot) {
+  const names = new Map(snapshot.sources.map((s) => [s.id, s.name]))
   const idx = new Map<string, CompetitorQuote[]>()
-  for (const [sourceId, rows] of Object.entries(COMPETITOR_PRICES)) {
-    for (const [category, brand, nominal, price] of rows) {
-      const key = ppobKey(ppobGroup(category), brand, nominal)
-      const list = idx.get(key) ?? []
-      list.push({ sourceId, name: names.get(sourceId) ?? sourceId, price })
-      idx.set(key, list)
-    }
+  const unmatched: { group: PpobGroup; brand: string; quote: CompetitorQuote }[] = []
+  for (const it of snapshot.items) {
+    const group = ppobGroup(it.c)
+    const quote: CompetitorQuote = { sourceId: it.s, source: names.get(it.s) ?? it.s, product: it.n, price: it.p, retail: it.r ?? null, url: it.u }
+    const key = productKey(group, it.b, it.n)
+    if (!key) { unmatched.push({ group, brand: ppobBrand(it.b), quote }); continue }
+    const list = idx.get(key) ?? []
+    const same = list.findIndex((q) => q.sourceId === it.s)
+    if (same < 0) list.push(quote)
+    else if (quote.price < list[same].price) list[same] = quote
+    idx.set(key, list)
   }
   for (const list of idx.values()) list.sort((a, b) => a.price - b.price)
-  return idx
+  return { idx, unmatched }
 }
 
 export interface ModalItem { sku: string; category: string; brand: string; name: string; modal: number; margin?: number }
@@ -82,45 +134,50 @@ export interface ComparisonRow {
   maxMargin: number | null
   /** Rata-rata kompetitor − modal. */
   avgMargin: number | null
+  /** Dicocokkan lewat kuota + masa aktif (paket data), bukan nama persis. */
+  approximate: boolean
 }
 
 /**
  * Gabungkan modal Loka dengan harga kompetitor. Produk yang hanya ada di
  * kompetitor tetap muncul (modal null) supaya terlihat celah katalognya.
  */
-export function buildComparison(items: ModalItem[], idx = competitorIndex()): ComparisonRow[] {
+export function buildComparison(items: ModalItem[], snapshot: CompetitorSnapshot | ReturnType<typeof competitorIndex>): ComparisonRow[] {
+  const { idx, unmatched } = 'items' in snapshot ? competitorIndex(snapshot) : snapshot
   const rows: ComparisonRow[] = []
   const used = new Set<string>()
   // Termurah dulu, supaya pembanding jatuh ke SKU dengan modal terendah.
   for (const it of [...items].sort((a, b) => a.modal - b.modal)) {
     const group = ppobGroup(it.category)
-    const nominal = ppobNominal(it.name)
-    const key = nominal != null ? ppobKey(group, it.brand, nominal) : `${group}|${ppobBrand(it.brand)}|${it.sku}`
-    // Dua SKU untuk nominal yang sama: pakai yang termurah sebagai pembanding.
-    const quotes = used.has(key) ? [] : idx.get(key) ?? []
-    used.add(key)
-    rows.push(makeRow(key, group, ppobBrand(it.brand), nominal, it.name, it.sku, it.modal, it.margin ?? null, quotes))
+    const key = productKey(group, it.brand, it.name)
+    const quotes = key && !used.has(key) ? idx.get(key) ?? [] : []
+    if (key) used.add(key)
+    rows.push(makeRow(key ?? `${group}|${ppobBrand(it.brand)}|sku:${it.sku}`, group, ppobBrand(it.brand), it.name, it.sku, it.modal, it.margin ?? null, quotes))
   }
   for (const [key, quotes] of idx) {
     if (used.has(key)) continue
-    const [group, brand, nominal] = key.split('|')
-    const n = Number(nominal)
-    rows.push(makeRow(key, group as PpobGroup, brand, n, `${brand} ${n.toLocaleString('id-ID')}`, null, null, null, quotes))
+    const [group, brand] = key.split('|')
+    rows.push(makeRow(key, group as PpobGroup, brand, keyLabel(key), null, null, null, quotes))
   }
+  unmatched.forEach(({ group, brand, quote }, i) =>
+    rows.push(makeRow(`${group}|${brand}|x:${i}`, group, brand, quote.product, null, null, null, [quote])))
   const order: PpobGroup[] = ['PULSA', 'DATA', 'PLN', 'EMONEY', 'LAIN']
   return rows.sort((a, b) =>
     order.indexOf(a.group) - order.indexOf(b.group) || a.brand.localeCompare(b.brand) ||
-    (a.nominal ?? Infinity) - (b.nominal ?? Infinity) || (a.modal ?? Infinity) - (b.modal ?? Infinity))
+    (a.modal == null ? 1 : 0) - (b.modal == null ? 1 : 0) ||
+    (a.nominal ?? a.cheapest?.price ?? Infinity) - (b.nominal ?? b.cheapest?.price ?? Infinity))
 }
 
-function makeRow(key: string, group: PpobGroup, brand: string, nominal: number | null, name: string, sku: string | null,
+function makeRow(key: string, group: PpobGroup, brand: string, name: string, sku: string | null,
   modal: number | null, currentMargin: number | null, quotes: CompetitorQuote[]): ComparisonRow {
   const cheapest = quotes[0] ?? null
   const average = quotes.length ? Math.round(quotes.reduce((s, q) => s + q.price, 0) / quotes.length) : null
+  const nominal = group === 'DATA' ? null : Number(key.split('|')[2]) || null
   return {
     key, group, brand, nominal, name, sku, modal, currentMargin, quotes, cheapest, average,
     maxMargin: modal != null && cheapest ? cheapest.price - modal : null,
     avgMargin: modal != null && average != null ? average - modal : null,
+    approximate: group === 'DATA' && !key.includes('|x:') && !key.includes('|sku:'),
   }
 }
 
@@ -145,4 +202,15 @@ export function suggestedMargin(row: ComparisonRow, floor = 0, step = 25): numbe
   if (row.maxMargin == null) return null
   const m = Math.floor(row.maxMargin / step) * step
   return m >= floor ? m : null
+}
+
+/** Ringkasan untuk baris yang punya modal dan pembanding. */
+export function comparisonSummary(rows: ComparisonRow[], margin: number) {
+  const compared = rows.filter((r) => r.modal != null && r.quotes.length > 0)
+  return {
+    compared: compared.length,
+    cheapest: compared.filter((r) => pricePosition(r, margin).position === 'cheapest').length,
+    expensive: compared.filter((r) => pricePosition(r, margin).position === 'expensive').length,
+    avgMax: compared.length ? Math.round(compared.reduce((s, r) => s + (r.maxMargin ?? 0), 0) / compared.length) : null,
+  }
 }
