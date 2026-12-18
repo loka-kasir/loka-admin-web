@@ -1,7 +1,7 @@
 // Label tagihan langganan Pro dan add-on (outlet, kuota pengguna/karyawan,
 // kuota member gym). Dipakai halaman Pembayaran dan daftar tagihan per bisnis.
 
-export type PaymentOrderType = 'membership_upgrade' | 'outlet_addon' | 'user_addon' | 'gym_member_addon'
+export type PaymentOrderType = 'membership_upgrade' | 'outlet_addon' | 'user_addon' | 'gym_member_addon' | 'accounting_addon'
 export type PaymentOrderStatus = 'pending' | 'paid' | 'expired' | 'cancelled'
 
 export const PAYMENT_ORDER_TYPES: { value: PaymentOrderType; label: string }[] = [
@@ -9,6 +9,7 @@ export const PAYMENT_ORDER_TYPES: { value: PaymentOrderType; label: string }[] =
   { value: 'outlet_addon', label: 'Tambah outlet' },
   { value: 'user_addon', label: 'Kuota karyawan' },
   { value: 'gym_member_addon', label: 'Kuota member gym' },
+  { value: 'accounting_addon', label: 'Add-on Akuntansi' },
 ]
 
 export function paymentOrderTypeLabel(type: string): string {
@@ -33,6 +34,7 @@ export function paymentOrderPlanLabel(type: string, plan: string | null): string
     const size = m[1] === 'unlimited' ? 'tanpa batas' : `${m[1]} member`
     return `Kuota ${size} · ${m[2] ? 'tahunan' : 'bulanan'}`
   }
+  if (type === 'accounting_addon') return plan === 'accounting-yearly' ? 'Akuntansi tahunan' : 'Akuntansi bulanan'
   return plan || type
 }
 
