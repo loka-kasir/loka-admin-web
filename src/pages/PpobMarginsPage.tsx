@@ -1,4 +1,4 @@
-import { AlertTriangle, Eye, EyeOff, RotateCcw, Save } from 'lucide-react'
+import { AlertTriangle, Eye, EyeOff, RotateCcw, Save, Sparkles } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Badge from '../components/ui/Badge'
 import ButtonIcon from '../components/ui/ButtonIcon'
@@ -34,6 +34,7 @@ export default function PpobMarginsPage() {
   const [group, setGroup] = useState<PpobGroup | 'ALL'>('ALL')
   const [brand, setBrand] = useState('ALL')
   const [state, setState] = useState<ProductState | 'ALL'>('ALL')
+  const [mode, setMode] = useState<'ALL' | 'auto' | 'manual'>('ALL')
   const [onlyPricier, setOnlyPricier] = useState(false)
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
@@ -80,13 +81,14 @@ export default function PpobMarginsPage() {
     if (group !== 'ALL' && ppobGroup(p.category) !== group) return false
     if (brand !== 'ALL' && ppobBrand(p.brand) !== brand) return false
     if (state !== 'ALL' && productState(p) !== state) return false
+    if (mode !== 'ALL' && p.margin_auto !== (mode === 'auto')) return false
     if (q && !p.name.toLowerCase().includes(q) && !p.sku.toLowerCase().includes(q)) return false
     if (onlyPricier) {
       const c = cheapest.get(p.sku)
       if (!c || p.provider_price + marginOf(p) <= c.price) return false
     }
     return true
-  }), [products, group, brand, state, q, onlyPricier, cheapest, marginOf])
+  }), [products, group, brand, state, mode, q, onlyPricier, cheapest, marginOf])
   const pageRows = visible.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 
   const invalid = Object.entries(draft).filter(([, raw]) => parseMargin(raw, maxMargin) == null).map(([sku]) => sku)
@@ -146,9 +148,25 @@ export default function PpobMarginsPage() {
         }
       }
       setDraft({})
-      setNotice(`Margin ${done} produk tersimpan. Harga baru langsung berlaku di kasir.`)
+      setNotice(`Margin ${done} produk tersimpan dan dikunci manual (tidak diubah aturan otomatis). Harga baru langsung berlaku di kasir.`)
     } catch (err) {
       setError(`${done ? `${done} produk sudah tersimpan, sisanya gagal: ` : ''}${apiErrorText(err, 'Margin gagal disimpan.')}`)
+    } finally {
+      setBusy(false)
+      await load()
+    }
+  }
+
+  const resetAuto = async (skus: string[]) => {
+    if (!skus.length) return
+    setBusy(true); setError(''); setNotice('')
+    try {
+      const res = await updateAdminPpobProducts({ skus, auto: true })
+      setNotice(`${res.data.updated} produk kembali memakai margin otomatis.`)
+      setSelected(new Set())
+      setDraft((d) => Object.fromEntries(Object.entries(d).filter(([sku]) => !skus.includes(sku))))
+    } catch (err) {
+      setError(apiErrorText(err, 'Gagal mengembalikan ke otomatis.'))
     } finally {
       setBusy(false)
       await load()
@@ -196,9 +214,18 @@ export default function PpobMarginsPage() {
       <div>
         <h2 className="text-xl font-bold text-slate-800">Margin PPOB</h2>
         <p className="text-sm text-slate-500 mt-0.5">
-          Harga ke toko = modal Digiflazz + margin Loka. Produk baru dari Digiflazz otomatis memakai margin {formatMoney(catalog?.default_margin ?? 500)}.
-          Mengubah margin langsung mengubah harga di kasir; kasir yang masih memegang harga lama diminta memuat ulang daftar produk.
+          Harga ke toko = modal Digiflazz + margin Loka. Mengubah margin langsung mengubah harga di kasir; kasir yang masih memegang harga lama diminta memuat ulang daftar produk.
         </p>
+        {catalog?.auto_margin && (
+          <p className="text-sm text-slate-600 mt-2">
+            <ButtonIcon icon={Sparkles} />
+            {catalog.auto_margin.enabled ? <>
+              <strong>Margin otomatis aktif:</strong> mengikuti harga agen kompetitor termurah (kelipatan {formatMoney(catalog.auto_margin.step)}),
+              minimal {formatMoney(catalog.auto_margin.min)}, maksimal {formatMoney(catalog.auto_margin.max)}; tanpa pembanding {formatMoney(catalog.default_margin ?? 500)}.
+              Dihitung ulang tiap sinkron katalog (30 menit) dan tiap harga kompetitor diperbarui (harian). Margin yang diubah di sini dikunci manual.
+            </> : <>Margin otomatis mati (PPOB_AUTO_MARGIN=false); produk baru memakai margin {formatMoney(catalog.default_margin ?? 500)}.</>}
+          </p>
+        )}
       </div>
 
       {catalog && !catalog.enabled && (
@@ -231,6 +258,11 @@ export default function PpobMarginsPage() {
                 <option value="ALL">Semua provider</option>
                 {brands.map((b) => <option key={b} value={b}>{brandLabel(b)}</option>)}
               </select>
+              <select aria-label="Mode margin" value={mode} onChange={(e) => resetPage(setMode)(e.target.value as 'ALL' | 'auto' | 'manual')} className={filterControl}>
+                <option value="ALL">Semua mode</option>
+                <option value="auto">Otomatis</option>
+                <option value="manual">Manual</option>
+              </select>
               <select aria-label="Status" value={state} onChange={(e) => resetPage(setState)(e.target.value as ProductState | 'ALL')} className={filterControl}>
                 <option value="ALL">Semua status</option>
                 {(Object.keys(PRODUCT_STATE) as ProductState[]).map((s) => <option key={s} value={s}>{PRODUCT_STATE[s].label}</option>)}
@@ -260,6 +292,9 @@ export default function PpobMarginsPage() {
               <button type="button" onClick={applyBulk} className="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50">Pasang margin</button>
               <button type="button" onClick={applySuggestion} className="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50"
                 title="Margin terbesar yang membuat harga Loka ≤ kompetitor termurah (kelipatan Rp25)">Pakai margin saran</button>
+              <button type="button" disabled={busy} onClick={() => resetAuto([...selected])} className="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-60">
+                <ButtonIcon icon={Sparkles} />Kembalikan ke otomatis
+              </button>
               <button type="button" disabled={busy} onClick={() => setHidden([...selected], true)} className="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-60">
                 <ButtonIcon icon={EyeOff} />Sembunyikan
               </button>
@@ -325,7 +360,9 @@ export default function PpobMarginsPage() {
                           <input value={raw ?? String(p.loka_margin)} inputMode="numeric" aria-label={`Margin ${p.name}`} aria-invalid={bad}
                             onChange={(e) => setDraft((d) => ({ ...d, [p.sku]: e.target.value }))}
                             className={`${inputCls} w-24 text-right tabular-nums ${bad ? 'border-red-400 ring-1 ring-red-300' : changed ? 'border-indigo-400 bg-indigo-50' : ''}`} />
-                          {changed && <p className="text-xs text-slate-400 mt-0.5">semula {formatMoney(p.loka_margin)}</p>}
+                          {changed ? <p className="text-xs text-slate-400 mt-0.5">semula {formatMoney(p.loka_margin)} · jadi manual</p>
+                            : p.margin_auto ? <p className="text-xs text-emerald-600 mt-0.5">otomatis</p>
+                              : <p className="text-xs text-amber-600 mt-0.5">manual · <button type="button" disabled={busy} onClick={() => resetAuto([p.sku])} className="underline disabled:opacity-60">otomatis</button></p>}
                         </td>
                         <td className="px-3 py-2.5 text-right tabular-nums font-medium">{formatMoney(price)}</td>
                         <td className="px-3 py-2.5 text-right tabular-nums" title={c ? `${c.source}: ${c.product}` : 'Tidak ada pembanding'}>

@@ -3,6 +3,10 @@ import type { CompetitorSnapshot } from './ppobCompetitors.ts'
 // Perbandingan harga PPOB Loka dengan kompetitor. Semua harga di sini adalah
 // harga yang dibayar toko/agen, jadi "margin maks" = selisih harga agen
 // kompetitor termurah dengan modal Loka di Digiflazz.
+//
+// Pencocokan produk (ppobGroup, ppobBrand, ppobNominal, dataSpec, productKey)
+// juga dipakai server untuk margin otomatis: loka-kasir-service
+// service/ppob_pricing.go. Ubah keduanya bersamaan.
 
 export type PpobGroup = 'PULSA' | 'DATA' | 'PLN' | 'EMONEY' | 'LAIN'
 

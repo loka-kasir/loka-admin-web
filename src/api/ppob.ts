@@ -17,6 +17,8 @@ export interface AdminPpobProduct {
   is_active: boolean
   /** true = disembunyikan admin; tidak tampil di kasir. */
   hidden: boolean
+  /** true = margin mengikuti aturan otomatis; false = dikunci manual dari panel. */
+  margin_auto: boolean
   updated_at: string
 }
 
@@ -46,10 +48,16 @@ export interface AdminPpobCatalogSettings {
   /** Margin untuk produk yang baru masuk katalog (PPOB_DEFAULT_MARGIN). */
   default_margin: number
   max_margin: number
+  /** Aturan margin otomatis: ikut kompetitor termurah, minimal `min`, maksimal `max`. */
+  auto_margin: { enabled: boolean; min: number; max: number; step: number }
 }
 
-/** Ubah margin dan/atau sembunyikan beberapa SKU. Field yang tidak dikirim tidak diubah. */
-export const updateAdminPpobProducts = (body: { skus: string[]; margin?: number; hidden?: boolean }) =>
+/**
+ * Ubah margin dan/atau sembunyikan beberapa SKU. Field yang tidak dikirim tidak
+ * diubah. `margin` mengunci margin manual; `auto: true` mengembalikannya ke
+ * aturan otomatis (langsung dihitung ulang).
+ */
+export const updateAdminPpobProducts = (body: { skus: string[]; margin?: number; hidden?: boolean; auto?: true }) =>
   axios.patch<SingleResponse<{ updated: number }>>('/admin/ppob/products', body).then((r) => r.data)
 
 export interface AdminPpobOrder {
