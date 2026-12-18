@@ -136,15 +136,6 @@ export const correctSalesCommissionFee = (orderId: string, gatewayFee: number, r
     .post<SingleResponse<null>>(`/admin/sales-commissions/${orderId}/fee`, { gateway_fee: gatewayFee, reason })
     .then((r) => r.data)
 
-// ── Tarif payment gateway ────────────────────────────────────────────────────
-
-export const getPaymentFees = () =>
-  axios.get<SingleResponse<GatewayFeeRate[]>>('/admin/payment-fees').then((r) => r.data)
-
-/** Tarif dengan kode dan tanggal berlaku yang sama akan ditimpa. */
-export const savePaymentFee = (data: GatewayFeeRate) =>
-  axios.put<SingleResponse<null>>('/admin/payment-fees', data).then((r) => r.data)
-
 // ── Pencairan ────────────────────────────────────────────────────────────────
 
 export const getSalesPayouts = (status: PayoutStatus | '' = '') =>

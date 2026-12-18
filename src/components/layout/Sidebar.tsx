@@ -5,7 +5,6 @@ import {
   Activity,
   CalendarClock,
   CreditCard,
-  Bot,
   Boxes,
   ChartColumn,
   Calculator,
@@ -19,7 +18,6 @@ import {
   LogOut,
   Package,
   Percent,
-  ReceiptText,
   Send,
   ShieldCheck,
   Smartphone,
@@ -82,13 +80,11 @@ const navGroups: { title: string; items: NavItem[] }[] = [
     items: [
       { to: '/social', label: 'Posting Sosial', icon: CalendarClock },
       { to: '/notifications', label: 'Notifikasi', icon: Send },
-      { to: '/threads-bot', label: 'Bot Threads', icon: Bot },
     ],
   },
   {
     title: 'Sistem',
     items: [
-      { to: '/payment-fees', label: 'Tarif Pembayaran', icon: ReceiptText },
       { to: '/ppob-orders', label: 'Pesanan PPOB', icon: Smartphone },
       { to: '/ppob-margins', label: 'Margin PPOB', icon: Percent },
       { to: '/ppob-prices', label: 'Harga PPOB', icon: ChartColumn },
