@@ -34,6 +34,8 @@ export interface SocialPost {
   ig_error: string | null
   ig_attempts: number
   ig_published_at: string | null
+  /** false = Threads saja: Instagram dilewati, gambar tidak wajib. */
+  instagram_enabled?: boolean
   threads_enabled: boolean
   threads_text: string
   threads_status: ThreadsStatus

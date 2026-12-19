@@ -95,6 +95,8 @@ export interface SocialDraft {
   time: string
   threadsEnabled: boolean
   threadsText: string
+  /** Posting Threads saja: gambar dan caption Instagram tidak wajib. */
+  threadsOnly?: boolean
 }
 
 /** Galat pertama yang menghalangi penyimpanan, atau null. Cermin ValidateSocialPost. */
@@ -112,9 +114,12 @@ export function validateSocialDraft(d: SocialDraft, now = new Date()): string | 
     }
     if (countLinks(text) > SOCIAL_LIMITS.threadsLinks) return `Threads membatasi ${SOCIAL_LIMITS.threadsLinks} tautan.`
   }
+  if (d.threadsOnly && !d.threadsEnabled) return 'Posting ini khusus Threads; nyalakan Threads.'
   if (!d.schedule) return null
-  if (d.mediaCount === 0) return 'Tambahkan minimal 1 gambar atau video sebelum menjadwalkan.'
-  if (!d.caption.trim()) return 'Caption wajib diisi sebelum dijadwalkan.'
+  if (d.threadsOnly) {
+    if (!d.threadsText.trim() && !d.caption.trim()) return 'Teks Threads wajib diisi sebelum dijadwalkan.'
+  } else if (d.mediaCount === 0) return 'Tambahkan minimal 1 gambar atau video sebelum menjadwalkan.'
+  if (!d.threadsOnly && !d.caption.trim()) return 'Caption wajib diisi sebelum dijadwalkan.'
   if (!d.date || !d.time) return 'Pilih tanggal dan jam tayang.'
   if (new Date(wibToISO(d.date, d.time)).getTime() < now.getTime() + SOCIAL_LIMITS.minLeadMinutes * 60_000) {
     return `Jadwal minimal ${SOCIAL_LIMITS.minLeadMinutes} menit dari sekarang.`

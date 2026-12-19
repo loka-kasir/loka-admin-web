@@ -149,7 +149,7 @@ export default function SocialPostPage({ recordId, onDismiss, onChanged }: Detai
   }, [post, refresh])
 
   const editable = isNew || !!post?.allowed_actions.includes('edit')
-  const draft = { caption, mediaCount: media.length, media, schedule, date, time, threadsEnabled, threadsText }
+  const draft = { caption, mediaCount: media.length, media, schedule, date, time, threadsEnabled, threadsText, threadsOnly: post?.instagram_enabled === false }
   const scheduledMs = date && time ? new Date(wibToISO(date, time)).getTime() : NaN
   const earliest = nextSlot(new Date(now))
   const tooSoon = Number.isFinite(scheduledMs) && scheduledMs < now + SOCIAL_LIMITS.minLeadMinutes * 60_000
@@ -317,7 +317,9 @@ export default function SocialPostPage({ recordId, onDismiss, onChanged }: Detai
             <Card title="Status">
               <div className="space-y-4">
                 {post.scheduled_at && <p className="text-sm text-slate-600">Jadwal: <span className="font-medium text-slate-800">{formatDate(post.scheduled_at, true)} WIB</span></p>}
-                <PlatformStatus name="Instagram" icon={<InstagramIcon size={16} aria-hidden="true" />} label={POST_STATUS[post.status].label} variant={POST_STATUS[post.status].variant} at={post.ig_published_at} link={post.ig_permalink} error={post.ig_error} />
+                {post.instagram_enabled !== false && (
+                  <PlatformStatus name="Instagram" icon={<InstagramIcon size={16} aria-hidden="true" />} label={POST_STATUS[post.status].label} variant={POST_STATUS[post.status].variant} at={post.ig_published_at} link={post.ig_permalink} error={post.ig_error} />
+                )}
                 {post.threads_enabled && (
                   <PlatformStatus name="Threads" icon={<ThreadsIcon size={16} aria-hidden="true" />} label={THREADS_STATUS[post.threads_status].label} variant={THREADS_STATUS[post.threads_status].variant} at={post.threads_published_at} link={post.threads_permalink} error={post.threads_error} />
                 )}

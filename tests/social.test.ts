@@ -97,3 +97,12 @@ test('compareScheduledAt sorts chronologically across timezone offsets', () => {
   ]
   assert.deepEqual(posts.sort(compareScheduledAt).map((p) => p.id), ['morning', 'noon', 'evening'])
 })
+
+test('posting Threads saja boleh tanpa gambar dan caption', () => {
+  const now = new Date('2026-12-16T03:00:00Z')
+  const d = { caption: '', mediaCount: 0, schedule: true, date: '2026-12-17', time: '08:30', threadsEnabled: true, threadsText: 'Halo', threadsOnly: true }
+  assert.equal(validateSocialDraft(d, now), null)
+  assert.ok(validateSocialDraft({ ...d, threadsText: ' ' }, now))
+  assert.ok(validateSocialDraft({ ...d, threadsEnabled: false }, now))
+  assert.ok(validateSocialDraft({ ...d, threadsOnly: false }, now))
+})
