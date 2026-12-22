@@ -5,6 +5,7 @@ import {
   Activity,
   CalendarClock,
   CreditCard,
+  Bot,
   Boxes,
   ChartColumn,
   Calculator,
@@ -80,6 +81,7 @@ const navGroups: { title: string; items: NavItem[] }[] = [
     items: [
       { to: '/social', label: 'Posting Sosial', icon: CalendarClock },
       { to: '/notifications', label: 'Notifikasi', icon: Send },
+      { to: '/threads-bot', label: 'Bot Threads', icon: Bot },
     ],
   },
   {

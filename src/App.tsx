@@ -17,6 +17,7 @@ const BusinessDetailPage = lazy(() => import('./pages/BusinessDetailPage'))
 const NotificationsPage = lazy(() => import('./pages/NotificationsPage'))
 const SecurityLogsPage = lazy(() => import('./pages/SecurityLogsPage'))
 const ProspectsPage = lazy(() => import('./pages/ProspectsPage'))
+const ThreadsBotPage = lazy(() => import('./pages/ThreadsBotPage'))
 const MasterProductsPage = lazy(() => import('./pages/MasterProductsPage'))
 const ResetTransactionsPage = lazy(() => import('./pages/ResetTransactionsPage'))
 const SalesAgentsPage = lazy(() => import('./pages/SalesAgentsPage'))
@@ -72,6 +73,7 @@ export default function App() {
             <Route path="/social" element={<SocialPage />} />
             <Route path="/social/new" element={<SocialPostPage />} />
             <Route path="/social/:id" element={<SocialPostPage />} />
+            <Route path="/threads-bot" element={<ThreadsBotPage />} />
             <Route path="/master-products" element={<MasterProductsPage />} />
             <Route path="/reset-transactions" element={<ResetTransactionsPage />} />
           </Route>
