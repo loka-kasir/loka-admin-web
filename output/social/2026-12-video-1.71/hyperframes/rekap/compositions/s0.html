@@ -1,0 +1,19 @@
+<template>
+<style>@font-face{font-family:"Jakarta";src:url("assets/fonts/jakarta.woff2") format("woff2");font-weight:200 800}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;font-family:"Jakarta";color:#fff}
+.abs{position:absolute}.t{position:absolute;left:120px;width:768px;font-weight:800;letter-spacing:-.04em;line-height:1.08}
+</style>
+<div id="root" data-composition-id="s0" data-width="1080" data-height="1920">
+<div class="t" style="top:300px;font-size:176px;line-height:1">4 versi</div><div class="t" style="top:486px;font-size:66px;color:#FFC933">baru di bulan Desember</div><div id="v0" class="abs" style="left:120px;top:620px;width:768px;height:116px;border-radius:26px;background:#1A2547"><b class="abs" style="left:28px;top:28px;font-size:44px;color:#FFC933">1.71.0</b><span class="abs" style="left:216px;top:36px;width:530px;font-size:32px;line-height:1.15;font-weight:600">Booking online, setor uang laci</span></div><div id="v1" class="abs" style="left:120px;top:752px;width:768px;height:116px;border-radius:26px;background:#1A2547"><b class="abs" style="left:28px;top:28px;font-size:44px;color:#FFC933">1.71.1</b><span class="abs" style="left:216px;top:22px;width:530px;font-size:32px;line-height:1.15;font-weight:600">Pengingat versi baru di Windows & Mac</span></div><div id="v2" class="abs" style="left:120px;top:884px;width:768px;height:116px;border-radius:26px;background:#1A2547"><b class="abs" style="left:28px;top:28px;font-size:44px;color:#FFC933">1.71.2</b><span class="abs" style="left:216px;top:22px;width:530px;font-size:32px;line-height:1.15;font-weight:600">Cetak struk dari iPhone lebih cepat</span></div><div id="v3" class="abs" style="left:120px;top:1016px;width:768px;height:116px;border-radius:26px;background:#1A2547"><b class="abs" style="left:28px;top:28px;font-size:44px;color:#FFC933">1.71.3</b><span class="abs" style="left:216px;top:36px;width:530px;font-size:32px;line-height:1.15;font-weight:600">Pelunasan kasbon, tema gelap</span></div>
+</div>
+<script>
+(() => {
+const tl = gsap.timeline({ paused: true });
+const naik = (el, t) => tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .35, ease: "power3.out" }, t);
+const pop = (el, t) => tl.fromTo(el, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(1.8)" }, t);
+naik("#v0",1.04);naik("#v1",1.46);naik("#v2",1.88);naik("#v3",2.3);
+window.__timelines["s0"] = tl;
+})();
+</script>
+</template>

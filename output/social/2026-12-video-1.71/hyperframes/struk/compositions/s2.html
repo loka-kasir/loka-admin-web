@@ -1,0 +1,20 @@
+<template>
+<style>@font-face{font-family:"Jakarta";src:url("assets/fonts/jakarta.woff2") format("woff2");font-weight:200 800}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;font-family:"Jakarta";color:#fff}
+.abs{position:absolute}.t{position:absolute;left:120px;width:768px;font-weight:800;letter-spacing:-.04em;line-height:1.08}
+</style>
+<div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+<div class="t" style="top:300px;font-size:76px">Datanya dikirim<br />sepotong-sepotong</div><div id="b" class="t" style="top:470px;font-size:56px;color:#FFC933">tiap potong harus menunggu</div><div class="abs" style="left:120px;top:560px;width:270px;height:560px;border-radius:44px;background:#0B1026;padding:10px"><img src="assets/layar.jpg" style="width:250px;height:540px;border-radius:34px;display:block;object-fit:cover" /></div><div class="abs" style="left:408px;top:1060px;width:104px;height:10px;border-radius:9px;background:rgba(255,255,255,.35)"></div><div id="k0" class="abs" style="left:404px;top:1040px;width:44px;height:50px;border-radius:10px;background:#FFC933;opacity:0"></div><div id="k1" class="abs" style="left:404px;top:1040px;width:44px;height:50px;border-radius:10px;background:#FFC933;opacity:0"></div><div id="k2" class="abs" style="left:404px;top:1040px;width:44px;height:50px;border-radius:10px;background:#FFC933;opacity:0"></div><div id="k3" class="abs" style="left:404px;top:1040px;width:44px;height:50px;border-radius:10px;background:#FFC933;opacity:0"></div><div class="abs" style="left:569px;top:540px;width:279px;height:460px;overflow:hidden"><img id="kertas" src="assets/struk.jpg" style="position:absolute;left:0;top:0;width:279px;height:460px" data-layout-allow-overflow /></div>
+<div class="abs" style="left:530px;top:986px;width:358px;height:129px;border-radius:34px;background:#0B1026"><div class="abs" style="left:7%;right:7%;top:10px;height:12px;border-radius:9px;background:#3A4568"></div><div id="lampu" class="abs" style="right:34px;bottom:30px;width:22px;height:22px;border-radius:20px;background:#38D07F"></div><div class="abs" style="left:34px;bottom:24px;width:96px;height:32px;border-radius:12px;background:#26304F"></div></div><div id="tunggu" class="abs" style="left:560px;top:640px;width:300px;text-align:center;padding:16px 0;border-radius:40px;background:#fff;color:#0B1026;font-size:44px;font-weight:800;opacity:0">tunggu…</div>
+</div>
+<script>
+(() => {
+const tl = gsap.timeline({ paused: true });
+const naik = (el, t) => tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .35, ease: "power3.out" }, t);
+const pop = (el, t) => tl.fromTo(el, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(1.8)" }, t);
+tl.set("#kertas",{y:420},0);naik("#b",2.48);tl.set("#k0",{opacity:1},0.15);tl.fromTo("#k0",{x:0},{x:76,duration:.3,ease:"power2.inOut"},0.15);tl.set("#k0",{opacity:0},0.47);tl.to("#kertas",{y:382,duration:.12,ease:"none"},0.47);tl.set("#tunggu",{opacity:1},0.57);tl.set("#tunggu",{opacity:0},1.15);tl.set("#k1",{opacity:1},1.17);tl.fromTo("#k1",{x:0},{x:76,duration:.3,ease:"power2.inOut"},1.17);tl.set("#k1",{opacity:0},1.49);tl.to("#kertas",{y:344,duration:.12,ease:"none"},1.49);tl.set("#tunggu",{opacity:1},1.59);tl.set("#tunggu",{opacity:0},2.17);tl.set("#k2",{opacity:1},2.19);tl.fromTo("#k2",{x:0},{x:76,duration:.3,ease:"power2.inOut"},2.19);tl.set("#k2",{opacity:0},2.51);tl.to("#kertas",{y:306,duration:.12,ease:"none"},2.51);tl.set("#tunggu",{opacity:1},2.61);tl.set("#tunggu",{opacity:0},3.19);tl.set("#k3",{opacity:1},3.21);tl.fromTo("#k3",{x:0},{x:76,duration:.3,ease:"power2.inOut"},3.21);tl.set("#k3",{opacity:0},3.53);tl.to("#kertas",{y:268,duration:.12,ease:"none"},3.53);tl.set("#tunggu",{opacity:1},3.63);tl.set("#tunggu",{opacity:0},4.21);
+window.__timelines["s2"] = tl;
+})();
+</script>
+</template>

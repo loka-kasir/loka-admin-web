@@ -1,0 +1,7 @@
+.hyperframes/
+renders/
+# Suara ElevenLabs dan efek Mixkit tidak disebar di repo publik; bangun.py menyalinnya lagi.
+*.mp3
+*.m4a
+AGENTS.md
+CLAUDE.md

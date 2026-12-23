@@ -1,0 +1,78 @@
+{
+  "akun": "@lokakasir.id",
+  "diverifikasi": "2026-12-23T07:38:55.156996+07:00",
+  "posting": [
+    {
+      "id": "7ae5a02f-8d26-4786-8121-8de17c712a83",
+      "kunci": "booking",
+      "jam": "2026-12-23T19:45:00+07:00",
+      "status": "scheduled",
+      "instagram": true,
+      "threads": false,
+      "durasi": 24.5,
+      "media_url": "https://res.cloudinary.com/deydnvhbc/video/upload/v1797985712/loka-social/zplenlrtjrwdejmxnpzk.mp4"
+    },
+    {
+      "id": "e9c65474-19ca-4fbd-90b3-bb6a0ea85538",
+      "kunci": "laci",
+      "jam": "2026-12-24T19:45:00+07:00",
+      "status": "scheduled",
+      "instagram": true,
+      "threads": false,
+      "durasi": 27.2,
+      "media_url": "https://res.cloudinary.com/deydnvhbc/video/upload/v1797985715/loka-social/dacgx8xyuulvrlzt7ilb.mp4"
+    },
+    {
+      "id": "4eeff5f9-d915-4da2-87d5-9fe201955024",
+      "kunci": "tanya",
+      "jam": "2026-12-25T19:45:00+07:00",
+      "status": "scheduled",
+      "instagram": true,
+      "threads": false,
+      "durasi": 22.6,
+      "media_url": "https://res.cloudinary.com/deydnvhbc/video/upload/v1797986333/loka-social/bpwurv47jcc77dqb8okp.mp4"
+    },
+    {
+      "id": "57f9a0a8-21c0-4cdc-836c-e4d86a3e2eb7",
+      "kunci": "stok",
+      "jam": "2026-12-26T19:45:00+07:00",
+      "status": "scheduled",
+      "instagram": true,
+      "threads": false,
+      "durasi": 23.8,
+      "media_url": "https://res.cloudinary.com/deydnvhbc/video/upload/v1797985720/loka-social/f9rczodvcqoyaoicopub.mp4"
+    },
+    {
+      "id": "ae416918-0248-474e-8c67-c7ddd2bf3737",
+      "kunci": "laporan",
+      "jam": "2026-12-27T19:45:00+07:00",
+      "status": "scheduled",
+      "instagram": true,
+      "threads": false,
+      "durasi": 22.3,
+      "media_url": "https://res.cloudinary.com/deydnvhbc/video/upload/v1797985723/loka-social/k6b2ivz76ffiudjhxdip.mp4"
+    },
+    {
+      "id": "9af9b49f-0d2d-4b31-86a3-b095ea341295",
+      "kunci": "kasbon",
+      "jam": "2026-12-28T19:45:00+07:00",
+      "status": "scheduled",
+      "instagram": true,
+      "threads": false,
+      "durasi": 23.3,
+      "media_url": "https://res.cloudinary.com/deydnvhbc/video/upload/v1797985726/loka-social/gfpqyeetaksue7voshuc.mp4"
+    },
+    {
+      "id": "c0ef63bc-449c-4f30-8ddb-93c880b82bbb",
+      "kunci": "rekap",
+      "jam": "2026-12-29T19:45:00+07:00",
+      "status": "scheduled",
+      "instagram": true,
+      "threads": false,
+      "durasi": 25.3,
+      "media_url": "https://res.cloudinary.com/deydnvhbc/video/upload/v1797985728/loka-social/yeam2xnpxny2e7fbku28.mp4"
+    }
+  ],
+  "posting_lain_diperiksa": 35,
+  "posting_lain_berubah": []
+}

@@ -1,0 +1,20 @@
+<template>
+<style>@font-face{font-family:"Jakarta";src:url("assets/fonts/jakarta.woff2") format("woff2");font-weight:200 800}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;font-family:"Jakarta";color:#fff}
+.abs{position:absolute}.t{position:absolute;left:120px;width:768px;font-weight:800;letter-spacing:-.04em;line-height:1.08}
+</style>
+<div id="root" data-composition-id="s0" data-width="1080" data-height="1920">
+<div class="t" style="top:300px;font-size:92px">Sudah bayar.</div><div id="b" class="t" style="top:404px;font-size:92px;color:#FFC933">Struknya mana?</div><div class="abs" style="left:275px;top:205px;width:458px;height:755px;overflow:hidden"><img id="kertas" src="assets/struk.jpg" style="position:absolute;left:0;top:0;width:458px;height:755px" data-layout-allow-overflow /></div>
+<div class="abs" style="left:210px;top:946px;width:588px;height:212px;border-radius:34px;background:#0B1026"><div class="abs" style="left:7%;right:7%;top:10px;height:12px;border-radius:9px;background:#3A4568"></div><div id="lampu" class="abs" style="right:34px;bottom:30px;width:22px;height:22px;border-radius:20px;background:#38D07F"></div><div class="abs" style="left:34px;bottom:24px;width:96px;height:32px;border-radius:12px;background:#26304F"></div></div>
+</div>
+<script>
+(() => {
+const tl = gsap.timeline({ paused: true });
+const naik = (el, t) => tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .35, ease: "power3.out" }, t);
+const pop = (el, t) => tl.fromTo(el, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(1.8)" }, t);
+tl.set("#kertas",{y:665},0);tl.to("#kertas",{y:625,duration:.25,ease:"steps(3)"},.7);tl.to("#kertas",{y:590,duration:.25,ease:"steps(3)"},1.92);tl.fromTo("#lampu",{opacity:1},{opacity:.15,duration:.3,repeat:7,yoyo:true},.2);naik("#b",1.44);
+window.__timelines["s0"] = tl;
+})();
+</script>
+</template>

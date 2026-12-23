@@ -1,0 +1,19 @@
+<template>
+<style>@font-face{font-family:"Jakarta";src:url("assets/fonts/jakarta.woff2") format("woff2");font-weight:200 800}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;font-family:"Jakarta";color:#fff}
+.abs{position:absolute}.t{position:absolute;left:120px;width:768px;font-weight:800;letter-spacing:-.04em;line-height:1.08}
+</style>
+<div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+<img id="ik" class="abs" src="assets/ikon.png" style="left:120px;top:330px;width:200px;height:200px;border-radius:46px;border:5px solid #fff" /><div class="t" style="top:570px;font-size:112px">Loka Kasir</div><div class="t" style="top:710px;font-size:50px;font-weight:600;letter-spacing:-.02em">Versi 1.71.2 untuk iPhone dan Mac</div><div id="b" class="abs" style="left:120px;top:850px;padding:26px 50px 30px;border-radius:70px;background:#FFC933;color:#0B1026;font-size:52px;font-weight:800">Perbarui di App Store</div><div id="c" class="t" style="top:1010px;font-size:52px">lalu coba cetak satu struk</div>
+</div>
+<script>
+(() => {
+const tl = gsap.timeline({ paused: true });
+const naik = (el, t) => tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .35, ease: "power3.out" }, t);
+const pop = (el, t) => tl.fromTo(el, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(1.8)" }, t);
+pop("#ik",0);pop("#b",1.36);naik("#c",2.24);
+window.__timelines["s4"] = tl;
+})();
+</script>
+</template>

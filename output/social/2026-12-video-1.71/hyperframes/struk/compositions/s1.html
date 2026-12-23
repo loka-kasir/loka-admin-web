@@ -1,0 +1,20 @@
+<template>
+<style>@font-face{font-family:"Jakarta";src:url("assets/fonts/jakarta.woff2") format("woff2");font-weight:200 800}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;font-family:"Jakarta";color:#fff}
+.abs{position:absolute}.t{position:absolute;left:120px;width:768px;font-weight:800;letter-spacing:-.04em;line-height:1.08}
+</style>
+<div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+<div class="t" style="top:300px;font-size:76px">Cetak Bluetooth<br />dari iPhone</div><div id="b" class="t" style="top:470px;font-size:56px;color:#FFC933">dulu memang lama</div><div class="abs" style="left:120px;top:560px;width:270px;height:560px;border-radius:44px;background:#0B1026;padding:10px"><img src="assets/layar.jpg" style="width:250px;height:540px;border-radius:34px;display:block;object-fit:cover" /></div><div class="abs" style="left:408px;top:1060px;width:104px;height:10px;border-radius:9px;background:rgba(255,255,255,.35)"></div><div id="k0" class="abs" style="left:404px;top:1040px;width:44px;height:50px;border-radius:10px;background:#FFC933;opacity:0"></div><div class="abs" style="left:569px;top:540px;width:279px;height:460px;overflow:hidden"><img id="kertas" src="assets/struk.jpg" style="position:absolute;left:0;top:0;width:279px;height:460px" data-layout-allow-overflow /></div>
+<div class="abs" style="left:530px;top:986px;width:358px;height:129px;border-radius:34px;background:#0B1026"><div class="abs" style="left:7%;right:7%;top:10px;height:12px;border-radius:9px;background:#3A4568"></div><div id="lampu" class="abs" style="right:34px;bottom:30px;width:22px;height:22px;border-radius:20px;background:#38D07F"></div><div class="abs" style="left:34px;bottom:24px;width:96px;height:32px;border-radius:12px;background:#26304F"></div></div>
+</div>
+<script>
+(() => {
+const tl = gsap.timeline({ paused: true });
+const naik = (el, t) => tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .35, ease: "power3.out" }, t);
+const pop = (el, t) => tl.fromTo(el, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(1.8)" }, t);
+tl.set("#kertas",{y:420},0);naik("#b",2.64);tl.set("#k0",{opacity:1},2.04);tl.fromTo("#k0",{x:0},{x:76,duration:1.1,ease:"none"},2.04);
+window.__timelines["s1"] = tl;
+})();
+</script>
+</template>

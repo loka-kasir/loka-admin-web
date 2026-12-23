@@ -1,0 +1,19 @@
+<template>
+<style>@font-face{font-family:"Jakarta";src:url("assets/fonts/jakarta.woff2") format("woff2");font-weight:200 800}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;font-family:"Jakarta";color:#fff}
+.abs{position:absolute}.t{position:absolute;left:120px;width:768px;font-weight:800;letter-spacing:-.04em;line-height:1.08}
+</style>
+<div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+<div class="abs" style="left:120px;top:296px;padding:8px 24px 11px;border-radius:40px;background:#FFC933;color:#0B1026;font-size:36px;font-weight:800">1.71.2</div><div class="t" style="top:376px;font-size:80px">Struk dari iPhone</div><div id="b" class="t" style="top:464px;font-size:80px;color:#FFC933">keluar lebih cepat</div><div id="l" class="abs" style="left:120px;top:580px;width:768px;height:569px;border-radius:40px;overflow:hidden;background:#fff"><div class="abs" style="inset:0;background:#1B5AE8"></div><img id="g" src="assets/struk.jpg" class="abs" style="left:159px;top:0;width:450px;height:742px" data-layout-allow-overflow /></div>
+</div>
+<script>
+(() => {
+const tl = gsap.timeline({ paused: true });
+const naik = (el, t) => tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .35, ease: "power3.out" }, t);
+const pop = (el, t) => tl.fromTo(el, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(1.8)" }, t);
+tl.fromTo("#l",{y:70,opacity:0},{y:0,opacity:1,duration:.4,ease:"power3.out"},0);naik("#b",1.2);tl.fromTo("#g",{y:560},{y:30,duration:1.5,ease:"none"},.35);
+window.__timelines["s3"] = tl;
+})();
+</script>
+</template>
