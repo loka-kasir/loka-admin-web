@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { CircleAlert, Eye, EyeOff, Loader2, LockKeyhole, ShieldCheck, User } from 'lucide-react'
 import { useAuthStore } from '../store/authStore'
 import { loginAdmin } from '../api/admin'
+import { loginErrorText } from '../lib/loginError'
 import { ThemeIconButton } from '../components/layout/ThemeToggle'
 import LokaLogo from '../components/ui/LokaLogo'
 
@@ -27,8 +28,8 @@ export default function LoginPage() {
       )
       login(token, expiresAt ?? null)
       navigate('/')
-    } catch {
-      setError('Username atau password salah.')
+    } catch (err) {
+      setError(loginErrorText(err))
     } finally {
       setLoading(false)
     }
@@ -38,7 +39,7 @@ export default function LoginPage() {
     'w-full h-11 pl-10 pr-3 border border-slate-200 rounded-lg text-sm text-slate-900 transition-colors hover:border-slate-300 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15'
 
   return (
-    <div className="relative min-h-screen bg-slate-50 flex items-center justify-center p-4 overflow-hidden">
+    <main className="relative min-h-screen bg-slate-50 flex items-center justify-center p-4 overflow-hidden">
       {/* Pola titik halus, memudar ke tepi agar tidak ramai. */}
       <div
         aria-hidden
@@ -132,6 +133,6 @@ export default function LoginPage() {
           Akses terbatas untuk super admin Loka.
         </p>
       </div>
-    </div>
+    </main>
   )
 }

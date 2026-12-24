@@ -7,9 +7,12 @@ interface ModalProps {
   onClose: () => void
   children: React.ReactNode
   wide?: boolean
+  role?: 'alertdialog'
+  /** Matikan bila isinya hanya tampil sekali, supaya klik di luar tidak menghilangkannya. */
+  closeOnBackdrop?: boolean
 }
 
-export default function Modal({ title, open, onClose, children, wide }: ModalProps) {
+export default function Modal({ title, open, onClose, children, wide, role, closeOnBackdrop = true }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const label = useId()
   useLayoutEffect(() => {
@@ -22,9 +25,9 @@ export default function Modal({ title, open, onClose, children, wide }: ModalPro
   if (!open) return null
 
   return (
-    <dialog ref={ref} aria-labelledby={label}
+    <dialog ref={ref} role={role} aria-labelledby={label}
       onCancel={e => { e.preventDefault(); e.stopPropagation(); onClose() }}
-      onClick={e => { if (e.target === e.currentTarget) onClose() }}
+      onClick={e => { if (closeOnBackdrop && e.target === e.currentTarget) onClose() }}
       className={`fixed inset-0 mx-auto mt-auto mb-0 sm:my-auto max-h-none w-full overflow-visible rounded-t-2xl sm:rounded-xl bg-white text-slate-800 shadow-xl backdrop:bg-black/45 sm:w-[calc(100%-2rem)] ${wide ? 'max-w-5xl' : 'max-w-lg'}`}>
       <div className="flex max-h-[92dvh] flex-col p-4 sm:p-6">
         <div className="flex shrink-0 items-center justify-between gap-3 pb-4">

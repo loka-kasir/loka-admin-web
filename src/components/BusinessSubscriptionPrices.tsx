@@ -49,7 +49,7 @@ export default function BusinessSubscriptionPrices({ businessId, businessName }:
   return <section className="card p-4 sm:p-6">
     <h2 className="text-base font-semibold text-slate-800">Harga langganan khusus</h2>
     <p className="text-sm text-slate-500 mt-1">Khusus akun pemilik bisnis <strong className="text-slate-700">{businessName}</strong>. Kosongkan harga untuk memakai harga normal.</p>
-    {loading ? <p className="text-sm text-slate-400 mt-4">Memuat harga…</p> : !rows ? <div className="mt-4"><p role="alert" className="text-sm text-red-600">{error}</p><button className="text-sm text-blue-600 mt-2" onClick={() => { setLoading(true); setError(''); setRetry((n) => n + 1) }}>Muat ulang harga</button></div> :
+    {loading ? <p className="text-sm text-slate-400 mt-4">Memuat harga…</p> : !rows ? <div className="mt-4"><p role="alert" className="text-sm text-red-700">{error}</p><button className="text-sm text-blue-700 mt-2" onClick={() => { setLoading(true); setError(''); setRetry((n) => n + 1) }}>Muat ulang harga</button></div> :
       <form onSubmit={save} className="mt-4 space-y-4">
         <div className="grid gap-4 sm:grid-cols-3">{periods.map(({ plan, label, duration }) => {
           const row = rows.find((r) => r.plan === plan)!
@@ -64,12 +64,12 @@ export default function BusinessSubscriptionPrices({ businessId, businessName }:
                 onChange={(e) => { const digits = e.target.value.replace(/[^0-9]/g, '').slice(0, 9); setValues((v) => ({ ...v, [plan]: digits === '' ? '' : Number(digits).toLocaleString('id-ID') })); setSuccess('') }} />
             </div>
             <p id={`hint-${plan}`} className="text-xs text-slate-500 mt-2">{values[plan] === '' ? 'Mengikuti harga normal' : 'Harga khusus per periode'}</p>
-            {values[plan] !== '' && <button type="button" disabled={saving} className="text-xs text-blue-600 mt-2 disabled:opacity-50" onClick={() => { setValues((v) => ({ ...v, [plan]: '' })); setSuccess('') }}>Gunakan harga normal</button>}
+            {values[plan] !== '' && <button type="button" disabled={saving} className="text-xs text-blue-700 mt-2 disabled:opacity-50" onClick={() => { setValues((v) => ({ ...v, [plan]: '' })); setSuccess('') }}>Gunakan harga normal</button>}
           </div>
         })}</div>
         <p className="text-xs text-slate-500">Harga disimpan dalam rupiah dan berlaku pada pembelian atau perpanjangan berikutnya. Tagihan yang sudah dibuat tetap memakai nominal sebelumnya. Potongan referral mengikuti ketentuan yang berlaku.</p>
-        {invalid && <p role="alert" className="text-sm text-red-600">Isi harga Rp1–Rp100.000.000, atau kosongkan untuk memakai harga normal.</p>}
-        {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+        {invalid && <p role="alert" className="text-sm text-red-700">Isi harga Rp1–Rp100.000.000, atau kosongkan untuk memakai harga normal.</p>}
+        {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
         {success && <p role="status" className="text-sm text-emerald-700">{success}</p>}
         <button type="submit" disabled={saving || invalid || !changed} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed">{saving ? 'Menyimpan…' : 'Simpan harga khusus'}</button>
       </form>}

@@ -97,7 +97,7 @@ export default function SalesPayoutsPage() {
       <DetailModal kind="agent" onChanged={reload} />
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-800">Pencairan Komisi Sales</h2>
+          <h1 className="text-xl font-bold text-slate-800">Pencairan Komisi Sales</h1>
           <p className="text-sm text-slate-500 mt-0.5">
             Draf dibuat untuk setiap sales aktif dengan saldo siap cair minimal Rp100.000 dan rekening lengkap. Transfer manual, lalu tandai dibayar.
           </p>
@@ -114,7 +114,7 @@ export default function SalesPayoutsPage() {
         <section className="card p-4 sm:p-5 space-y-3">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="font-semibold text-slate-700">Hasil pembuatan draf</h3>
+              <h2 className="font-semibold text-slate-700">Hasil pembuatan draf</h2>
               <p className="text-sm text-slate-500 mt-0.5">
                 {batchResult.created.length} draf dibuat
                 {batchResult.created.length > 0 && ` · total ${formatMoney(batchResult.created.reduce((t, p) => t + p.amount, 0))}`}
@@ -136,8 +136,8 @@ export default function SalesPayoutsPage() {
                 <tbody>
                   {batchResult.skipped.map((s) => (
                     <tr key={s.sales_id} className="border-b border-slate-100 last:border-0">
-                      <td className="px-3 py-2"><DetailLink kind="agent" id={s.sales_id} className="text-indigo-600 hover:underline">{s.sales_name}</DetailLink></td>
-                      <td className={`px-3 py-2 text-right tabular-nums ${s.amount < 0 ? 'text-red-600' : 'text-slate-700'}`}>{formatMoney(s.amount)}</td>
+                      <td className="px-3 py-2"><DetailLink kind="agent" id={s.sales_id} className="text-indigo-700 hover:underline">{s.sales_name}</DetailLink></td>
+                      <td className={`px-3 py-2 text-right tabular-nums ${s.amount < 0 ? 'text-red-700' : 'text-slate-700'}`}>{formatMoney(s.amount)}</td>
                       <td className="px-3 py-2 text-slate-600">{s.reason}</td>
                     </tr>
                   ))}
@@ -170,7 +170,7 @@ export default function SalesPayoutsPage() {
           </div>
         </div>
       </div>
-      {exportError && <p role="alert" className="text-sm text-red-600">{exportError}</p>}
+      {exportError && <p role="alert" className="text-sm text-red-700">{exportError}</p>}
 
       {error && (
         <div role="alert" className="flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
@@ -191,7 +191,7 @@ export default function SalesPayoutsPage() {
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
                 {['Sales', 'Nominal', 'Rekening tujuan', 'Status', 'Transfer', ''].map((h, i) => (
-                  <th key={h || i} className={`px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide ${i === 1 ? 'text-right' : 'text-left'}`}>{h}</th>
+                  <th key={h || i} className={`px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide ${i === 1 ? 'text-right' : 'text-left'}`}>{h || <span className="sr-only">Aksi</span>}</th>
                 ))}
               </tr>
             </thead>
@@ -208,7 +208,7 @@ export default function SalesPayoutsPage() {
                 return (
                   <tr key={p.id} className="border-b border-slate-100 last:border-0 align-top">
                     <td className="px-4 py-3">
-                      <DetailLink kind="agent" id={p.sales_id} className="font-medium text-indigo-600 hover:underline">{p.sales_name}</DetailLink>
+                      <DetailLink kind="agent" id={p.sales_id} className="font-medium text-indigo-700 hover:underline">{p.sales_name}</DetailLink>
                       <p className="text-xs text-slate-500"><span className="font-mono">{p.sales_code}</span> · dibuat {fmt(p.created_at, 'dd MMM yyyy')}</p>
                     </td>
                     <td className="px-4 py-3 text-right whitespace-nowrap">
@@ -229,7 +229,7 @@ export default function SalesPayoutsPage() {
                         <>
                           <p className="whitespace-nowrap">{fmt(p.paid_at)}</p>
                           <p className="text-xs font-mono break-all">{p.transfer_ref}</p>
-                          {proof ? <a href={proof} target="_blank" rel="noopener noreferrer" className="text-xs text-indigo-600 hover:underline">Lihat bukti</a>
+                          {proof ? <a href={proof} target="_blank" rel="noopener noreferrer" className="text-xs text-indigo-700 hover:underline">Lihat bukti</a>
                             : p.proof_url ? <p className="text-xs text-slate-400 break-all">{p.proof_url}</p> : null}
                         </>
                       ) : '—'}
@@ -240,7 +240,7 @@ export default function SalesPayoutsPage() {
                           <button onClick={() => { setNotice(''); setAction({ kind: 'paid', payout: p }) }}
                             className="px-2.5 py-1 text-xs font-medium text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg whitespace-nowrap">Tandai dibayar</button>
                           <button onClick={() => { setNotice(''); setAction({ kind: 'cancel', payout: p }) }}
-                            className="px-2.5 py-1 text-xs text-red-600 border border-red-200 rounded-lg hover:bg-red-50 whitespace-nowrap">Batalkan</button>
+                            className="px-2.5 py-1 text-xs text-red-700 border border-red-200 rounded-lg hover:bg-red-50 whitespace-nowrap">Batalkan</button>
                         </div>
                       )}
                     </td>
@@ -321,7 +321,7 @@ function BatchForm({ onCancel, onDone }: { onCancel: () => void; onDone: (r: { c
         <li>Saldo di bawah Rp100.000 atau rekening yang belum lengkap dilewati — alasannya ditampilkan setelah ini.</li>
         <li>Rekening disalin ke draf saat ini juga. Bila rekening sales berubah, batalkan draf lalu buat ulang.</li>
       </ul>
-      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <Buttons saving={saving} label="Buat draf" tone="primary" onCancel={onCancel} />
     </form>
   )
@@ -358,7 +358,7 @@ function PaidForm({ payout, onCancel, onDone }: { payout: SalesPayout; onCancel:
         <span className="block text-sm font-medium text-slate-700 mb-1">Link bukti transfer (opsional)</span>
         <input type="url" value={proof} maxLength={1000} disabled={saving} placeholder="https://…" onChange={(e) => { setProof(e.target.value); setError('') }} className={inputCls} />
       </label>
-      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <Buttons saving={saving} label="Tandai dibayar" tone="success" onCancel={onCancel} />
     </form>
   )
@@ -383,7 +383,7 @@ function CancelForm({ payout, onCancel, onDone }: { payout: SalesPayout; onCance
     <form onSubmit={submit} className="space-y-4">
       <PayoutSummary payout={payout} />
       <p className="text-sm text-slate-600">Komisi di draf ini kembali ke saldo siap cair dan ikut di draf berikutnya. Jangan batalkan bila uangnya sudah ditransfer — tandai dibayar.</p>
-      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <Buttons saving={saving} label="Batalkan draf" tone="danger" onCancel={onCancel} />
     </form>
   )

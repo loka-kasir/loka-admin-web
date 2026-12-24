@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { PRODUCT_MONITOR_LIVE } from '../../lib/productMonitor'
 import {
@@ -98,6 +98,8 @@ const navGroups: { title: string; items: NavItem[] }[] = [
 
 interface SidebarProps {
   open: boolean
+  /** Laci HP sedang tertutup: isinya tidak boleh bisa difokus. */
+  hidden: boolean
   onClose: () => void
 }
 
@@ -112,11 +114,16 @@ export function BrandMark() {
   )
 }
 
-export default function Sidebar({ open, onClose }: SidebarProps) {
+export default function Sidebar({ open, hidden, onClose }: SidebarProps) {
   const logout = useAuthStore((s) => s.logout)
   const navigate = useNavigate()
 
   const [confirmLogout, setConfirmLogout] = useState(false)
+  const closeButton = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (open) closeButton.current?.focus()
+  }, [open])
 
   const handleLogout = () => {
     setConfirmLogout(false)
@@ -127,15 +134,17 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
   return (
     <>
     <aside
+      inert={hidden}
       className={`w-72 lg:w-64 h-dvh bg-white border-r border-slate-200 flex flex-col fixed top-0 left-0 z-50 transition-transform duration-200 ease-out lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}
       aria-label="Navigasi utama"
     >
       <div className="h-16 px-4 flex items-center justify-between border-b border-slate-200">
         <BrandMark />
         <button
+          ref={closeButton}
           type="button"
           onClick={onClose}
-          className="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+          className="lg:hidden w-11 h-11 -mr-1.5 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-100 hover:text-slate-900"
           aria-label="Tutup menu navigasi"
         >
           <X size={20} aria-hidden />
@@ -156,7 +165,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
                   end={to === '/'}
                   onClick={onClose}
                   className={({ isActive }) =>
-                    `group relative flex items-center gap-3 h-9 px-3 rounded-lg text-sm transition-colors ${
+                    `group relative flex items-center gap-3 h-11 lg:h-9 px-3 rounded-lg text-sm transition-colors ${
                       isActive
                         ? 'bg-indigo-50 text-indigo-700 font-semibold'
                         : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -171,7 +180,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
                       <Icon
                         size={18}
                         strokeWidth={isActive ? 2.2 : 1.8}
-                        className={isActive ? 'text-indigo-600' : 'text-slate-400 group-hover:text-slate-600'}
+                        className={isActive ? 'text-indigo-700' : 'text-slate-400 group-hover:text-slate-600'}
                         aria-hidden
                       />
                       <span className="truncate">{label}</span>
@@ -188,7 +197,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
         <button
           type="button"
           onClick={() => setConfirmLogout(true)}
-          className="flex-1 flex items-center gap-3 h-9 px-3 rounded-lg text-sm text-slate-600 hover:bg-red-50 hover:text-red-600 transition-colors"
+          className="flex-1 flex items-center gap-3 h-11 lg:h-9 px-3 rounded-lg text-sm text-slate-600 hover:bg-red-50 hover:text-red-700 transition-colors"
         >
           <LogOut size={18} strokeWidth={1.8} aria-hidden />
           Keluar

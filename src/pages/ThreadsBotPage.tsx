@@ -26,7 +26,7 @@ const STATUS_CFG: Record<ThreadsDraftStatus, { label: string; cls: string }> = {
   publishing: { label: 'Sedang dikirim', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
   posted: { label: 'Tayang', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
   rejected: { label: 'Ditolak', cls: 'bg-slate-100 text-slate-500 border-slate-200' },
-  failed: { label: 'Gagal', cls: 'bg-red-50 text-red-600 border-red-200' },
+  failed: { label: 'Gagal', cls: 'bg-red-50 text-red-700 border-red-200' },
 }
 
 const SOURCE_LABEL: Record<string, string> = {
@@ -92,7 +92,7 @@ export default function ThreadsBotPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">Bot Threads</h2>
+          <h1 className="text-2xl font-bold text-slate-900">Bot Threads</h1>
           <p className="text-sm text-slate-500 mt-0.5">Balas komentar dan mention sebagai @lokakasir.id, tinjau draf yang menunggu, dan atur balasan mana yang boleh langsung terkirim.</p>
         </div>
         <div className="grid grid-cols-1 min-[430px]:grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
@@ -136,9 +136,9 @@ function BotConnection({ refreshKey }: { refreshKey: number }) {
     <div className="flex items-center justify-between gap-3">
       <div><p className="text-sm font-semibold text-slate-800">Koneksi bot</p>
         <p className="text-xs text-slate-500 mt-1">{status?.connected ? `Memakai @${status.username}${status.account_source === 'social' ? ' dari Posting Sosial' : ''}` : loading ? 'Memeriksa akun Threads…' : 'Hubungkan akun Threads di Posting Sosial.'}</p></div>
-      <button type="button" onClick={() => { setLoading(true); void load() }} disabled={loading} className="text-xs font-medium text-indigo-600 disabled:opacity-50">{loading ? 'Memeriksa…' : 'Perbarui status'}</button>
+      <button type="button" onClick={() => { setLoading(true); void load() }} disabled={loading} className="text-xs font-medium text-indigo-700 disabled:opacity-50">{loading ? 'Memeriksa…' : 'Perbarui status'}</button>
     </div>
-    {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+    {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
     {status && !status.keyword_ready && <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
       <p className="font-semibold">{status.connected ? 'Pencarian postingan publik belum tersedia' : 'Akun Threads belum siap'}</p>
       <p className="mt-1 text-xs">{status.connected ? 'Periksa izin threads_keyword_search dan Advanced Access aplikasi Meta, lalu hubungkan ulang akun jika izinnya berubah. Bot belum bisa menemukan postingan orang lain sampai pencarian berhasil.' : 'Gunakan akun Threads yang sudah dihubungkan melalui menu Posting Sosial.'}</p>
@@ -184,7 +184,7 @@ function DraftList({ status, editable, onAction, refreshKey }: {
     return () => { version++; clearInterval(timer) }
   }, [status, page, refreshKey, revision])
 
-  if (error) return <div role="alert" className="card p-4 text-sm text-red-600">{error} <button onClick={refresh} className="underline">Coba lagi</button></div>
+  if (error) return <div role="alert" className="card p-4 text-sm text-red-700">{error} <button onClick={refresh} className="underline">Coba lagi</button></div>
   if (loading) return <div className="card py-16 text-center text-slate-400 text-sm">Memuat…</div>
   if (rows.length === 0) return (
     <div className="card py-16 text-center">
@@ -221,7 +221,7 @@ function DraftCard({ draft, editable, onChanged, onAction }: {
       <div className="flex items-center gap-2 flex-wrap">
         <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">{draft.kind === 'post' ? 'Postingan' : 'Balasan'}</span>
         <span className="text-xs text-slate-500">{SOURCE_LABEL[draft.source] ?? draft.source}</span>
-        {draft.keyword && <span className="text-xs text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">“{draft.keyword}”</span>}
+        {draft.keyword && <span className="text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">“{draft.keyword}”</span>}
         {draft.intent && INTENT_CFG[draft.intent] && <span className={`text-xs font-medium px-2 py-0.5 rounded-full border ${INTENT_CFG[draft.intent].cls}`}>{INTENT_CFG[draft.intent].label}</span>}
         <span className={`ml-auto text-xs font-medium px-2 py-0.5 rounded-full border ${cfg.cls}`}>{cfg.label}</span>
       </div>
@@ -230,19 +230,19 @@ function DraftCard({ draft, editable, onChanged, onAction }: {
         <div className="bg-slate-50 border border-slate-100 rounded-xl px-3 py-2">
           <p className="text-xs text-slate-500">Membalas {draft.target_author ? <b>@{draft.target_author}</b> : 'komentar'}:</p>
           {draft.target_text && <p className="text-xs text-slate-600 mt-0.5 italic">“{draft.target_text}”</p>}
-          {draft.target_permalink && <a href={draft.target_permalink} target="_blank" rel="noopener" className="text-xs text-blue-500 hover:underline">Lihat di Threads<ButtonIcon icon={ExternalLink} side="end" size={12} /></a>}
+          {draft.target_permalink && <a href={draft.target_permalink} target="_blank" rel="noopener" className="text-xs text-blue-700 hover:underline">Lihat di Threads<ButtonIcon icon={ExternalLink} side="end" size={12} /></a>}
         </div>
       )}
 
       {editable ? (
-        <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3}
+        <textarea aria-label={draft.target_author ? `Teks balasan untuk ${draft.target_author}` : 'Teks postingan'} value={text} onChange={(e) => setText(e.target.value)} rows={3}
           className="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none" />
       ) : (
         <p className="text-sm text-slate-700 whitespace-pre-wrap">{draft.generated_text}</p>
       )}
       <div className="flex flex-col min-[400px]:flex-row min-[400px]:items-center justify-between gap-1 text-xs text-slate-400">
-        <span className={Array.from(text).length > 500 ? 'text-red-600 font-semibold' : ''}>{Array.from(text).length}/500 karakter</span>
-        {draft.error && <span className="text-red-500"><ButtonIcon icon={AlertTriangle} size={13} />{draft.error}</span>}
+        <span className={Array.from(text).length > 500 ? 'text-red-700 font-semibold' : ''}>{Array.from(text).length}/500 karakter</span>
+        {draft.error && <span className="text-red-700"><ButtonIcon icon={AlertTriangle} size={13} />{draft.error}</span>}
       </div>
 
       {editable && (
@@ -252,7 +252,7 @@ function DraftCard({ draft, editable, onChanged, onAction }: {
           <button onClick={() => run(() => regenerateDraft(draft.id), 'Balasan dibuat ulang.')} disabled={busy}
             className="px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 text-sm font-medium rounded-xl disabled:opacity-50"><ButtonIcon icon={RotateCcw} />Buat Ulang</button>
           <button onClick={() => run(() => rejectDraft(draft.id), 'Draf ditolak')} disabled={busy}
-            className="px-4 py-2 bg-white border border-slate-200 hover:bg-red-50 text-red-600 text-sm font-medium rounded-xl disabled:opacity-50"><ButtonIcon icon={Trash2} />Tolak</button>
+            className="px-4 py-2 bg-white border border-slate-200 hover:bg-red-50 text-red-700 text-sm font-medium rounded-xl disabled:opacity-50"><ButtonIcon icon={Trash2} />Tolak</button>
         </div>
       )}
 
@@ -345,7 +345,7 @@ function ReplyHistory() {
         </label>
       </div>
 
-      {error && <div role="alert" className="card p-4 text-sm text-red-600">{error} <button className="underline" onClick={() => load(rows.length ? page + 1 : 1)}>Coba lagi</button></div>}
+      {error && <div role="alert" className="card p-4 text-sm text-red-700">{error} <button className="underline" onClick={() => load(rows.length ? page + 1 : 1)}>Coba lagi</button></div>}
 
       {loading && rows.length === 0 ? (
         <div className="card py-16 text-center text-slate-400 text-sm">Memuat…</div>
@@ -379,7 +379,7 @@ function ReplyRow({ d }: { d: ThreadsDraft }) {
       <div className="flex items-center gap-2 flex-wrap">
         <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">{REPLY_SOURCE_LABEL[d.source] ?? d.source}</span>
         {intent && <span className={`text-xs font-medium px-2 py-0.5 rounded-full border ${intent.cls}`}>{intent.label}</span>}
-        {d.keyword && <span className="text-xs text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">“{d.keyword}”</span>}
+        {d.keyword && <span className="text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">“{d.keyword}”</span>}
         <span className="ml-auto text-xs text-slate-400">{format(new Date(when), 'dd MMM yyyy HH:mm', { locale: localeId })}</span>
         <span className={`text-xs font-medium px-2 py-0.5 rounded-full border ${cfg.cls}`}>{cfg.label}</span>
       </div>
@@ -387,14 +387,14 @@ function ReplyRow({ d }: { d: ThreadsDraft }) {
         <div className="bg-slate-50 border border-slate-100 rounded-xl px-3 py-2">
           <p className="text-xs text-slate-500">{d.target_author ? <b>@{d.target_author}</b> : 'Seseorang'} menulis:</p>
           <p className="text-sm text-slate-700 mt-0.5 whitespace-pre-wrap">{d.target_text || '—'}</p>
-          {d.target_permalink && <a href={d.target_permalink} target="_blank" rel="noopener" className="text-xs text-blue-500 hover:underline">Lihat di Threads<ButtonIcon icon={ExternalLink} side="end" size={12} /></a>}
+          {d.target_permalink && <a href={d.target_permalink} target="_blank" rel="noopener" className="text-xs text-blue-700 hover:underline">Lihat di Threads<ButtonIcon icon={ExternalLink} side="end" size={12} /></a>}
         </div>
         <div className="bg-indigo-50/60 border border-indigo-100 rounded-xl px-3 py-2">
-          <p className="text-xs text-indigo-600 font-medium">Balasan kita:</p>
+          <p className="text-xs text-indigo-700 font-medium">Balasan kita:</p>
           <p className="text-sm text-slate-800 mt-0.5 whitespace-pre-wrap">{d.generated_text}</p>
         </div>
       </div>
-      {d.error && <p className="text-xs text-red-500"><ButtonIcon icon={AlertTriangle} size={13} />{d.error}</p>}
+      {d.error && <p className="text-xs text-red-700"><ButtonIcon icon={AlertTriangle} size={13} />{d.error}</p>}
     </div>
   )
 }
@@ -429,7 +429,7 @@ function SettingsPanel({ onSaved }: { onSaved: () => void }) {
 
   return (
     <div className="card p-5 space-y-5 max-w-2xl">
-      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <SettingsToggle label="Aktifkan bot" desc="Bot memeriksa komentar dan mention setiap 5 menit. Pengiriman mengikuti pilihan balasan otomatis di bawah. Matikan untuk menjeda pemeriksaan berikutnya." val={s.enabled} onChange={(v) => set('enabled', v)} />
       <div className="h-px bg-slate-100" />
       <SettingsToggle label="Balas komentar di postingan bot" desc="Buat draf balasan untuk orang yang berkomentar di thread buatan bot." val={s.auto_reply_own} onChange={(v) => set('auto_reply_own', v)} />
@@ -445,21 +445,21 @@ function SettingsPanel({ onSaved }: { onSaved: () => void }) {
       </div>
 
       <div>
-        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Kata kunci (pisahkan dengan koma)</label>
-        <input value={s.keywords} onChange={(e) => set('keywords', e.target.value)} placeholder="aplikasi kasir, software kasir, Qasir, Pawoon, Olsera, Majoo"
+        <label htmlFor="threads-keywords" className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Kata kunci (pisahkan dengan koma)</label>
+        <input id="threads-keywords" value={s.keywords} onChange={(e) => set('keywords', e.target.value)} placeholder="aplikasi kasir, software kasir, Qasir, Pawoon, Olsera, Majoo"
           className="mt-1.5 w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         <p className="mt-1.5 text-xs text-slate-500">Maksimal 12 kata kunci. Nama aplikasi sejenis dipakai untuk menemukan percakapan yang bisa dibantu; bot mewakili Loka dan tidak mengarang klaim tentang pesaing.</p>
       </div>
 
       <div>
-        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Persona / gaya AI</label>
-        <textarea value={s.persona} onChange={(e) => set('persona', e.target.value)} rows={3} placeholder="Mis. Ramah, santai, seperti sesama pelaku UMKM yang berbagi tips. Hindari hard-selling."
+        <label htmlFor="threads-persona" className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Persona / gaya AI</label>
+        <textarea id="threads-persona" value={s.persona} onChange={(e) => set('persona', e.target.value)} rows={3} placeholder="Mis. Ramah, santai, seperti sesama pelaku UMKM yang berbagi tips. Hindari hard-selling."
           className="mt-1.5 w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none" />
       </div>
 
       <div>
-        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Draf postingan per hari</label>
-        <input type="number" min={0} max={20} value={s.posts_per_day} onChange={(e) => set('posts_per_day', Number(e.target.value))}
+        <label htmlFor="threads-posts-per-day" className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Draf postingan per hari</label>
+        <input id="threads-posts-per-day" type="number" min={0} max={20} value={s.posts_per_day} onChange={(e) => set('posts_per_day', Number(e.target.value))}
           className="mt-1.5 w-28 px-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
       </div>
 

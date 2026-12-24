@@ -229,7 +229,7 @@ export default function NotificationsPage() {
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-800">Notifikasi</h2>
+          <h1 className="text-xl font-bold text-slate-800">Notifikasi</h1>
           <p className="text-sm text-slate-500 mt-0.5">
             {isPush
               ? 'Kirim push notification ke aplikasi pengguna Loka Kasir'
@@ -240,16 +240,16 @@ export default function NotificationsPage() {
           <div className="grid grid-cols-2 sm:flex gap-2 sm:gap-3 w-full lg:w-auto">
             <div className="text-center px-3 sm:px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-xl">
               <p className="text-lg font-bold text-emerald-700">{stats.total_sent.toLocaleString()}</p>
-              <p className="text-xs text-emerald-600">Total Terkirim</p>
+              <p className="text-xs text-emerald-700">Total Terkirim</p>
             </div>
             <div className="text-center px-3 sm:px-4 py-2 bg-indigo-50 border border-indigo-200 rounded-xl">
               <p className="text-lg font-bold text-indigo-700">{stats.success_rate.toFixed(0)}%</p>
-              <p className="text-xs text-indigo-600">Sukses Rate</p>
+              <p className="text-xs text-indigo-700">Sukses Rate</p>
             </div>
             {stats.total_failed > 0 && (
               <div className="text-center px-3 sm:px-4 py-2 bg-red-50 border border-red-200 rounded-xl col-span-2 sm:col-span-1">
                 <p className="text-lg font-bold text-red-700">{stats.total_failed.toLocaleString()}</p>
-                <p className="text-xs text-red-600">Total Gagal</p>
+                <p className="text-xs text-red-700">Total Gagal</p>
               </div>
             )}
           </div>
@@ -294,18 +294,18 @@ export default function NotificationsPage() {
               {/* Recipient */}
               <div className="card p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="w-6 h-6 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-xs font-bold">1</span>
-                  <h3 className="text-sm font-semibold text-slate-700">Penerima</h3>
+                  <span className="w-6 h-6 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-xs font-bold">1</span>
+                  <h2 className="text-sm font-semibold text-slate-700">Penerima</h2>
                 </div>
                 {tab === 'single' ? (
                   <RecipientPicker email={email} businessName={businessName}
                     onChange={(e, b) => { setEmail(e); setBusinessName(b) }} />
                 ) : (
                   <div className="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-xl p-4">
-                    <AlertTriangle size={20} className="mt-0.5 shrink-0 text-amber-600" aria-hidden />
+                    <AlertTriangle size={20} className="mt-0.5 shrink-0 text-amber-700" aria-hidden />
                     <div>
                       <p className="text-sm font-semibold text-amber-800">Kirim ke semua owner aktif</p>
-                      <p className="text-xs text-amber-600 mt-1 leading-relaxed">
+                      <p className="text-xs text-amber-700 mt-1 leading-relaxed">
                         {isPush
                           ? 'Push akan dikirim ke seluruh perangkat pemilik bisnis yang akun-nya aktif. Owner yang belum pernah login di aplikasi tidak punya perangkat terdaftar — notifikasinya hanya muncul di daftar in-app.'
                           : 'Email akan dikirim ke seluruh pemilik bisnis yang akun-nya aktif.'}{' '}
@@ -319,8 +319,8 @@ export default function NotificationsPage() {
               {/* Template */}
               <div className="card p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="w-6 h-6 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-xs font-bold">2</span>
-                  <h3 className="text-sm font-semibold text-slate-700">Template Pesan</h3>
+                  <span className="w-6 h-6 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-xs font-bold">2</span>
+                  <h2 className="text-sm font-semibold text-slate-700">Template Pesan</h2>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
                   {templates.map((t) => (
@@ -352,7 +352,7 @@ export default function NotificationsPage() {
                       <div className="flex items-center gap-3">
                         <img src={imageUrl} alt="" className="w-20 h-20 rounded-xl object-cover border border-slate-200" />
                         <button type="button" onClick={() => setImageUrl('')}
-                          className="text-xs font-semibold text-red-600 hover:text-red-700">
+                          className="text-xs font-semibold text-red-700 hover:text-red-700">
                           Hapus gambar
                         </button>
                       </div>
@@ -372,7 +372,7 @@ export default function NotificationsPage() {
 
               {error && (
                 <div className="flex items-center gap-2 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
-                  <CircleX size={16} className="shrink-0 text-red-600" aria-hidden />
+                  <CircleX size={16} className="shrink-0 text-red-700" aria-hidden />
                   <p className="text-sm text-red-700">{error}</p>
                 </div>
               )}
@@ -380,8 +380,8 @@ export default function NotificationsPage() {
               {/* Preview + Send */}
               <div className="card p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="w-6 h-6 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-xs font-bold">3</span>
-                  <h3 className="text-sm font-semibold text-slate-700">Preview & Kirim</h3>
+                  <span className="w-6 h-6 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-xs font-bold">3</span>
+                  <h2 className="text-sm font-semibold text-slate-700">Preview & Kirim</h2>
                 </div>
                 {isPush ? (
                   /* Push preview — meniru kartu notifikasi di perangkat */
@@ -454,9 +454,9 @@ export default function NotificationsPage() {
         <div className="xl:col-span-2">
           <div className="card overflow-hidden xl:sticky xl:top-6">
             <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-slate-700">Riwayat Pengiriman</h3>
+              <h2 className="text-sm font-semibold text-slate-700">Riwayat Pengiriman</h2>
               <button onClick={refreshHistory} disabled={logsLoading}
-                className="text-xs text-indigo-600 hover:text-indigo-700 font-medium">
+                className="text-xs text-indigo-700 hover:text-indigo-700 font-medium">
                 Perbarui
               </button>
             </div>
@@ -548,12 +548,12 @@ function LogItem({ log }: { log: NotificationLog }) {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Berhasil</span>
-                  <span className="font-medium text-emerald-600">{log.sent}</span>
+                  <span className="font-medium text-emerald-700">{log.sent}</span>
                 </div>
                 {log.failed > 0 && (
                   <div className="flex justify-between">
                     <span className="text-slate-400">Gagal</span>
-                    <span className="font-medium text-red-600">{log.failed}</span>
+                    <span className="font-medium text-red-700">{log.failed}</span>
                   </div>
                 )}
               </>
@@ -588,13 +588,13 @@ function SendResultCard({
       <div className={`rounded-2xl p-5 border ${allSuccess ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'}`}>
         <div className="flex items-center gap-3">
           {allSuccess
-            ? <CircleCheck size={28} strokeWidth={1.8} className="shrink-0 text-emerald-600" aria-hidden />
-            : <AlertTriangle size={28} strokeWidth={1.8} className="shrink-0 text-amber-600" aria-hidden />}
+            ? <CircleCheck size={28} strokeWidth={1.8} className="shrink-0 text-emerald-700" aria-hidden />
+            : <AlertTriangle size={28} strokeWidth={1.8} className="shrink-0 text-amber-700" aria-hidden />}
           <div>
             <p className={`font-semibold text-base ${allSuccess ? 'text-emerald-800' : 'text-amber-800'}`}>
               {allSuccess ? 'Semua notifikasi terkirim!' : 'Sebagian tidak terkirim'}
             </p>
-            <p className={`text-sm mt-0.5 ${allSuccess ? 'text-emerald-600' : 'text-amber-600'}`}>
+            <p className={`text-sm mt-0.5 ${allSuccess ? 'text-emerald-700' : 'text-amber-700'}`}>
               {result.sent} berhasil · {result.failed} gagal dari {result.total} total
             </p>
           </div>
@@ -614,8 +614,8 @@ function SendResultCard({
         <div className="flex gap-4 mt-3">
           {[
             { label: 'Total', value: result.total, color: 'text-slate-700' },
-            { label: 'Terkirim', value: result.sent, color: 'text-emerald-600' },
-            { label: 'Gagal', value: result.failed, color: 'text-red-600' },
+            { label: 'Terkirim', value: result.sent, color: 'text-emerald-700' },
+            { label: 'Gagal', value: result.failed, color: 'text-red-700' },
           ].map(s => (
             <div key={s.label} className="flex-1 text-center">
               <p className={`text-xl font-bold ${s.color}`}>{s.value}</p>
@@ -636,17 +636,17 @@ function SendResultCard({
               <div key={i} className="flex items-center justify-between px-4 py-3">
                 <div className="flex items-center gap-3">
                   <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs ${
-                    r.success ? 'bg-emerald-100 text-emerald-600' : 'bg-red-100 text-red-600'
+                    r.success ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'
                   }`}>
                     {r.success ? <Check size={14} strokeWidth={2.5} aria-hidden /> : <X size={14} strokeWidth={2.5} aria-hidden />}
                   </div>
                   <div>
                     <p className="text-sm font-medium text-slate-700">{r.name}</p>
                     <p className="text-xs text-slate-400">{r.phone}</p>
-                    {r.error && <p className="text-xs text-red-500 mt-0.5">{r.error}</p>}
+                    {r.error && <p className="text-xs text-red-700 mt-0.5">{r.error}</p>}
                   </div>
                 </div>
-                <span className={`text-xs font-medium ${r.success ? 'text-emerald-600' : 'text-red-600'}`}>
+                <span className={`text-xs font-medium ${r.success ? 'text-emerald-700' : 'text-red-700'}`}>
                   {r.success ? 'Terkirim' : 'Gagal'}
                 </span>
               </div>
@@ -654,7 +654,7 @@ function SendResultCard({
           </div>
           {result.results.length > 8 && (
             <div className="px-4 py-3 border-t border-slate-100 text-center">
-              <button onClick={() => setShowAll(v => !v)} className="text-xs text-indigo-600 hover:underline font-medium">
+              <button onClick={() => setShowAll(v => !v)} className="text-xs text-indigo-700 hover:underline font-medium">
                 {showAll ? 'Sembunyikan' : `Lihat semua ${result.results.length} hasil`}
               </button>
             </div>
@@ -663,7 +663,7 @@ function SendResultCard({
       )}
 
       <button onClick={onReset}
-        className="w-full py-3 border-2 border-indigo-200 hover:border-indigo-400 text-indigo-600 font-medium rounded-xl text-sm transition-colors">
+        className="w-full py-3 border-2 border-indigo-200 hover:border-indigo-400 text-indigo-700 font-medium rounded-xl text-sm transition-colors">
         <ButtonIcon icon={ArrowLeft} />Kirim Notifikasi Baru
       </button>
     </div>

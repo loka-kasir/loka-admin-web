@@ -25,7 +25,7 @@ function AccountCard({ platform, account, configured, onConnect, onDisconnect }:
   const expiring = account.expires_in_days != null && account.expires_in_days < 10
   return (
     <div className="card p-4 flex items-start gap-3">
-      <div className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center ${account.connected ? 'bg-indigo-50 text-indigo-600' : 'bg-slate-100 text-slate-400'}`}>
+      <div className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center ${account.connected ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-100 text-slate-400'}`}>
         <Icon size={20} aria-hidden="true" />
       </div>
       <div className="min-w-0 flex-1">
@@ -33,7 +33,7 @@ function AccountCard({ platform, account, configured, onConnect, onDisconnect }:
         {account.connected ? (
           <>
             <p className="mt-0.5 flex items-center gap-1 text-sm text-slate-600 truncate">
-              <CircleCheck size={14} className="shrink-0 text-emerald-600" aria-hidden />@{account.username || '—'}
+              <CircleCheck size={14} className="shrink-0 text-emerald-700" aria-hidden />@{account.username || '—'}
             </p>
             <p className={`mt-1 text-xs ${expiring ? 'text-amber-700' : 'text-slate-500'}`}>
               {account.expires_in_days == null
@@ -57,7 +57,7 @@ function AccountCard({ platform, account, configured, onConnect, onDisconnect }:
           <KeyRound size={15} aria-hidden />{account.connected ? 'Ganti token' : 'Hubungkan'}
         </button>
         {account.connected && (
-          <button type="button" onClick={onDisconnect} title="Putuskan" aria-label={`Putuskan ${LABEL[platform]}`} className="h-9 w-9 rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-600 inline-flex items-center justify-center">
+          <button type="button" onClick={onDisconnect} title="Putuskan" aria-label={`Putuskan ${LABEL[platform]}`} className="h-9 w-9 rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-700 inline-flex items-center justify-center">
             <Link2Off size={16} aria-hidden />
           </button>
         )}

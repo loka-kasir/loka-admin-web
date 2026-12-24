@@ -39,6 +39,14 @@
   --color-slate-200: #cfd7e1;
   --color-slate-300: #b9c3d0;
 
+  /* Teks abu-abu ikut digelapkan: nilai bawaan Tailwind dihitung untuk kartu
+     putih, di permukaan redup ini kontrasnya di bawah 4,5:1. */
+  --color-slate-400: #586579;
+  --color-slate-500: #4a576c;
+  --color-slate-600: #3f4c60;
+  --color-amber-700: #a24100;
+  --color-emerald-700: #00714f;
+
   --color-indigo-50: color-mix(in oklab, var(--color-indigo-500) 9%, var(--surface));
   --color-red-50: color-mix(in oklab, var(--color-red-500) 8%, var(--surface));
   --color-emerald-50: color-mix(in oklab, var(--color-emerald-500) 8%, var(--surface));
@@ -76,13 +84,19 @@
   --color-slate-100: #172134;
   --color-slate-200: #232e44;
   --color-slate-300: #334058;
-  --color-slate-400: #64748b;
-  --color-slate-500: #8b98ad;
+  --color-slate-400: #8492a8;
+  --color-slate-500: #97a3b6;
   --color-slate-600: #a9b4c6;
   --color-slate-700: #cbd3df;
   --color-slate-800: #e2e8f0;
   --color-slate-900: #f1f5f9;
   --color-slate-950: #f8fafc;
+}
+
+/* Latar hijau bertulisan putih: emerald-600 bawaan hanya 3,65:1. */
+.text-white {
+  --color-emerald-600: #007a55;
+  --color-emerald-700: #006045;
 }
 
 /* Elemen bertulisan putih (tombol/chip gelap) memakai slate gelap asli,
@@ -96,9 +110,18 @@
   --color-slate-800: #3d4962;
   --color-slate-900: #333f57;
   --color-slate-950: #2a3549;
+  /* Hover tombol (`bg-*-700`) tetap menggelap, bukan ikut skala teks yang terang. */
+  --color-indigo-700: #0a4bd1;
+  --color-red-700: #c10007;
+  --color-emerald-700: #006045;
 }
 
 @layer base {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-indigo-500);
+    outline-offset: 2px;
+  }
+
   /* Tailwind v4 tidak lagi memberi cursor pointer bawaan pada tombol. Semua yang
      bisa diklik memakai pointer; yang nonaktif memakai not-allowed. */
   button,
@@ -238,6 +261,62 @@ select {
 
 table {
   min-width: max-content;
+}
+
+/*
+ * Tabel yang lebih lebar dari kartunya: tepi yang masih menyimpan kolom memudar,
+ * dan menghilang begitu ujungnya tercapai. Tanpa luapan, garis waktu gulirnya
+ * tidak aktif sehingga tidak ada efek apa pun.
+ */
+@property --fade-start { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fade-end { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
+@keyframes scroll-edges {
+  0% { --fade-start: 0px; --fade-end: 40px; }
+  12%, 88% { --fade-start: 40px; --fade-end: 40px; }
+  100% { --fade-start: 40px; --fade-end: 0px; }
+}
+
+@supports (animation-timeline: scroll()) {
+  .overflow-x-auto {
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+    animation: scroll-edges linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 60;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--color-indigo-600);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Putaran "sedang memuat" tetap jalan pelan: ia memberi tahu status. */
+  *, ::before, ::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-pulse {
+    animation: none;
+  }
+
+  .animate-spin {
+    animation-duration: 2.5s;
+  }
 }
 
 /* Scrollbar tipis yang mengikuti tema. */

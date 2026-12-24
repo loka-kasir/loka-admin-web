@@ -212,7 +212,7 @@ export default function PpobMarginsPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-bold text-slate-800">Margin PPOB</h2>
+        <h1 className="text-xl font-bold text-slate-800">Margin PPOB</h1>
         <p className="text-sm text-slate-500 mt-0.5">
           Harga ke toko = modal Digiflazz + margin Loka. Mengubah margin langsung mengubah harga di kasir; kasir yang masih memegang harga lama diminta memuat ulang daftar produk.
         </p>
@@ -308,7 +308,7 @@ export default function PpobMarginsPage() {
           {(pendingCount > 0 || invalid.length > 0) && (
             <div className="sticky top-2 z-10 card p-3 flex flex-wrap items-center gap-2 text-sm border-indigo-200 bg-indigo-50">
               <span className="text-indigo-900">
-                {pendingCount} perubahan margin belum disimpan{invalid.length > 0 && <span className="text-red-600"> · {invalid.length} tidak sah</span>}
+                {pendingCount} perubahan margin belum disimpan{invalid.length > 0 && <span className="text-red-700"> · {invalid.length} tidak sah</span>}
               </span>
               <button type="button" onClick={() => setDraft({})} disabled={busy} className="ml-auto px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50">
                 <ButtonIcon icon={RotateCcw} />Batalkan
@@ -361,20 +361,20 @@ export default function PpobMarginsPage() {
                             onChange={(e) => setDraft((d) => ({ ...d, [p.sku]: e.target.value }))}
                             className={`${inputCls} w-24 text-right tabular-nums ${bad ? 'border-red-400 ring-1 ring-red-300' : changed ? 'border-indigo-400 bg-indigo-50' : ''}`} />
                           {changed ? <p className="text-xs text-slate-400 mt-0.5">semula {formatMoney(p.loka_margin)} · jadi manual</p>
-                            : p.margin_auto ? <p className="text-xs text-emerald-600 mt-0.5">otomatis</p>
-                              : <p className="text-xs text-amber-600 mt-0.5">manual · <button type="button" disabled={busy} onClick={() => resetAuto([p.sku])} className="underline disabled:opacity-60">otomatis</button></p>}
+                            : p.margin_auto ? <p className="text-xs text-emerald-700 mt-0.5">otomatis</p>
+                              : <p className="text-xs text-amber-700 mt-0.5">manual · <button type="button" disabled={busy} onClick={() => resetAuto([p.sku])} className="underline disabled:opacity-60">otomatis</button></p>}
                         </td>
                         <td className="px-3 py-2.5 text-right tabular-nums font-medium">{formatMoney(price)}</td>
                         <td className="px-3 py-2.5 text-right tabular-nums" title={c ? `${c.source}: ${c.product}` : 'Tidak ada pembanding'}>
                           {c ? <>{formatMoney(c.price)}<p className="text-xs text-slate-400">{c.source}</p></> : '—'}
                         </td>
-                        <td className={`px-3 py-2.5 text-right tabular-nums ${diff == null ? 'text-slate-400' : diff > 0 ? 'text-red-600 font-semibold' : 'text-emerald-700'}`}>
+                        <td className={`px-3 py-2.5 text-right tabular-nums ${diff == null ? 'text-slate-400' : diff > 0 ? 'text-red-700 font-semibold' : 'text-emerald-700'}`}>
                           {diff == null ? '—' : signed(diff)}
                         </td>
                         <td className="px-3 py-2.5 whitespace-nowrap">
                           <span title={st.hint}><Badge variant={st.variant}>{st.label}</Badge></span>
                           <button type="button" disabled={busy} onClick={() => setHidden([p.sku], !p.hidden)}
-                            className="ml-2 text-xs text-indigo-600 hover:underline disabled:opacity-60">
+                            className="ml-2 text-xs text-indigo-700 hover:underline disabled:opacity-60">
                             {p.hidden ? 'Tampilkan' : 'Sembunyikan'}
                           </button>
                         </td>
@@ -402,7 +402,7 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: 'ba
   return (
     <div className="card p-4">
       <p className="text-xs text-slate-500">{label}</p>
-      <p className={`text-xl font-bold tabular-nums mt-1 ${tone === 'bad' ? 'text-red-600' : 'text-slate-800'}`}>{value}</p>
+      <p className={`text-xl font-bold tabular-nums mt-1 ${tone === 'bad' ? 'text-red-700' : 'text-slate-800'}`}>{value}</p>
     </div>
   )
 }

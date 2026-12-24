@@ -53,7 +53,7 @@ function Row({ row }: { row: MerchantHealthRow }) {
     <tr className="border-b border-slate-100 last:border-0 hover:bg-slate-50/60 align-top">
       <td className="px-4 py-3">
         <DetailLink kind="business" id={row.business_id} className="block text-left">
-          <p className="font-medium text-slate-800 hover:text-indigo-600">{row.business_name}</p>
+          <p className="font-medium text-slate-800 hover:text-indigo-700">{row.business_name}</p>
           <p className="text-xs text-slate-500">{row.owner_name || '—'}{row.owner_phone ? ` · ${row.owner_phone}` : ''}</p>
         </DetailLink>
       </td>
@@ -141,7 +141,7 @@ export default function MerchantHealthPage() {
     <div className="space-y-4">
       <DetailModal kind="business" onChanged={() => setReload(n => n + 1)} />
       <div>
-        <h2 className="text-xl font-bold text-slate-800">Kesehatan Merchant</h2>
+        <h1 className="text-xl font-bold text-slate-800">Kesehatan Merchant</h1>
         <p className="text-sm text-slate-500 mt-0.5">
           Skor 0–100 dari kebiasaan jualan 14 hari, tren minggu ini, aktivasi, dan kedalaman fitur. Sapa yang merah sebelum masa trial/langganannya habis.
         </p>
@@ -156,10 +156,10 @@ export default function MerchantHealthPage() {
 
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
         {card('Toko aktif', s?.total ?? '—', 'text-slate-800')}
-        {card(RISK_LABEL.high, s?.by_risk.high ?? 0, 'text-red-600')}
-        {card(RISK_LABEL.medium, s?.by_risk.medium ?? 0, 'text-amber-600')}
-        {card('Trial berisiko', s?.trials_at_risk ?? 0, 'text-red-600', 'paling mendesak disapa')}
-        {card('Siap ditawari Pro', s?.ready_convert ?? 0, 'text-emerald-600', 'trial sehat, hampir habis')}
+        {card(RISK_LABEL.high, s?.by_risk.high ?? 0, 'text-red-700')}
+        {card(RISK_LABEL.medium, s?.by_risk.medium ?? 0, 'text-amber-700')}
+        {card('Trial berisiko', s?.trials_at_risk ?? 0, 'text-red-700', 'paling mendesak disapa')}
+        {card('Siap ditawari Pro', s?.ready_convert ?? 0, 'text-emerald-700', 'trial sehat, hampir habis')}
       </div>
 
       <div className="card p-3 sm:p-4 flex flex-col sm:flex-row sm:flex-wrap gap-3">
@@ -185,7 +185,7 @@ export default function MerchantHealthPage() {
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
                 {['Bisnis', 'Skor', 'Risiko', 'Pemakaian', 'Alasan', ''].map((h) => (
-                  <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">{h}</th>
+                  <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">{h || <span className="sr-only">Aksi</span>}</th>
                 ))}
               </tr>
             </thead>

@@ -1,7 +1,7 @@
 import Select from '../components/ui/Select'
 import { ArrowLeft, Boxes, Pencil, Trash2, TrendingUp, Users } from 'lucide-react'
 import ButtonIcon from '../components/ui/ButtonIcon'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useId } from 'react'
 import { useParams, useNavigate, useLocation } from 'react-router-dom'
 import { getBusinessById, getActiveUsers, updateOutletAdminNote, toggleBusinessActive, createMembership, updateMembership, deactivateMembership, deleteBusiness, updateBusiness, getBusinessTypes, getBusinessVerticals, resetUserPassword } from '../api/admin'
 import { useAnalytics } from '../hooks/useAnalytics'
@@ -15,8 +15,12 @@ import type { DetailProps } from '../components/ui/DetailModal'
 import DeleteConfirmModal from '../components/ui/DeleteConfirmModal'
 import { format } from 'date-fns'
 import { id as localeId } from 'date-fns/locale'
+import { confirmDialog } from '../lib/confirm'
 
 export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: DetailProps) {
+  const fieldId = useId()
+  // Di dalam modal, judul modalnya sudah h2.
+  const Heading = recordId ? 'h3' : 'h1'
   const { id: routeId } = useParams()
   const id = recordId ?? routeId
   const navigate = useNavigate()
@@ -45,6 +49,7 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
   const [outletNotes, setOutletNotes] = useState<Record<string, string>>({})
   const [savingOutletNote, setSavingOutletNote] = useState<string | null>(null)
   const [resettingPassword, setResettingPassword] = useState(false)
+  const [passwordReset, setPasswordReset] = useState<{ password: string; copied: boolean; expiresAt: string } | { failed: true } | null>(null)
 
   const retry = () => {
     setLoading(true)
@@ -109,7 +114,8 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
 
   const handleToggle = async () => {
     if (!business) return
-    if (!confirm(`${business.is_active ? 'Nonaktifkan' : 'Aktifkan'} bisnis ini?`)) return
+    const action = business.is_active ? 'Nonaktifkan' : 'Aktifkan'
+    if (!await confirmDialog(`${action} bisnis ini?`, { confirmLabel: action, danger: business.is_active })) return
     await toggleBusinessActive(business.id)
     refetch()
   }
@@ -168,7 +174,7 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
     const message = type === 'trial'
       ? `Perpanjang trial bisnis ini ${days} hari?`
       : `Ubah paket bisnis ini ke Pro${days === 30 ? ' bulanan' : days === 365 ? ' tahunan' : days === 1095 ? ' 3 tahun' : ` ${days} hari`}?`
-    if (!confirm(message)) return
+    if (!await confirmDialog(message, { confirmLabel: type === 'trial' ? 'Perpanjang' : 'Ubah paket' })) return
     setUpgrading(actionKey)
     try {
       await updateMembership(business.membership.id, { type, extend_days: days })
@@ -182,7 +188,7 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
 
   const handleDeactivateMembership = async () => {
     if (!business?.membership) return
-    if (!confirm('Nonaktifkan membership bisnis ini?')) return
+    if (!await confirmDialog('Nonaktifkan membership bisnis ini?', { confirmLabel: 'Nonaktifkan', danger: true })) return
     try {
       await deactivateMembership(business.membership.id)
       refetch()
@@ -206,16 +212,20 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
 
   const handleResetPassword = async () => {
     if (!business?.owner) return
-    if (!confirm(`Buat password sementara untuk ${business.owner.name ?? 'pemilik akun'}? Password berlaku 30 menit dan wajib diganti setelah login.`)) return
+    if (!await confirmDialog(`Buat password sementara untuk ${business.owner.name ?? 'pemilik akun'}? Password berlaku 30 menit dan wajib diganti setelah login.`, { confirmLabel: 'Buat password' })) return
     setResettingPassword(true)
     try {
       const result = await resetUserPassword(business.owner.id)
-      const temporaryPassword = result.data.temporary_password
-      try { await navigator.clipboard?.writeText(temporaryPassword) } catch { /* tetap tampilkan di dialog */ }
-      alert(`Password sementara: ${temporaryPassword}\n\nBerlaku sampai ${format(new Date(result.data.expires_at), 'dd MMM yyyy HH:mm', { locale: localeId })}. Password sudah disalin; kirimkan melalui saluran yang aman.`)
+      const password = result.data.temporary_password
+      let copied = false
+      try {
+        await navigator.clipboard.writeText(password)
+        copied = true
+      } catch { /* tombol Salin tetap tersedia di dialog */ }
+      setPasswordReset({ password, copied, expiresAt: result.data.expires_at })
     } catch (err) {
       console.error(err)
-      alert('Password gagal direset. Silakan coba lagi.')
+      setPasswordReset({ failed: true })
     } finally {
       setResettingPassword(false)
     }
@@ -258,7 +268,7 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
         <div className="flex items-start sm:items-center gap-3 min-w-0">
           {!onDismiss && <button onClick={() => navigate(backTo)} className="text-slate-400 hover:text-slate-600" aria-label="Kembali"><ArrowLeft size={20} aria-hidden /></button>}
           <div className="min-w-0">
-            <h2 className="text-xl font-bold text-slate-800 break-words">{business.business_name}</h2>
+            <Heading className="text-xl font-bold text-slate-800 break-words">{business.business_name}</Heading>
             <p className="text-xs sm:text-sm text-slate-500 break-all">{business.id}</p>
           </div>
         </div>
@@ -268,7 +278,7 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
             <Pencil size={15} aria-hidden />Edit Profil Bisnis
           </button>
           <button onClick={() => setDeleteModal(true)}
-            className="justify-center flex items-center gap-1.5 px-3 py-2 text-sm text-red-600 border border-red-200 rounded-lg hover:bg-red-50 transition-colors">
+            className="justify-center flex items-center gap-1.5 px-3 py-2 text-sm text-red-700 border border-red-200 rounded-lg hover:bg-red-50 transition-colors">
             <Trash2 size={15} aria-hidden />Hapus Bisnis
           </button>
         </div>
@@ -332,9 +342,10 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
                     </div>
                   </div>
                   <div className="mt-4">
-                    <label className="block text-xs font-medium text-slate-500 mb-1">Catatan internal super admin</label>
+                    <label htmlFor={`${fieldId}-catatan-${outlet.id}`} className="block text-xs font-medium text-slate-500 mb-1">Catatan internal super admin</label>
                     <div className="flex flex-col sm:flex-row gap-2">
                       <textarea
+                        id={`${fieldId}-catatan-${outlet.id}`}
                         rows={2}
                         maxLength={2000}
                         value={note}
@@ -362,7 +373,7 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
             {business.image ? (
               <img src={business.image} alt="" className="w-16 h-16 rounded-xl object-cover" />
             ) : (
-              <div className="w-16 h-16 rounded-xl bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-2xl">
+              <div className="w-16 h-16 rounded-xl bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold text-2xl">
                 {business.business_name.charAt(0).toUpperCase()}
               </div>
             )}
@@ -438,7 +449,7 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
               <p className="text-slate-400 text-xs">WhatsApp</p>
               {business.owner.whatsapp_number
                 ? <a href={`https://wa.me/${business.owner.whatsapp_number}`} target="_blank" rel="noopener noreferrer"
-                    className="text-emerald-600 hover:underline mt-0.5 inline-block">{business.owner.whatsapp_number}</a>
+                    className="text-emerald-700 hover:underline mt-0.5 inline-block">{business.owner.whatsapp_number}</a>
                 : <p className="text-slate-700 mt-0.5">-</p>}
             </div>
             <div>
@@ -524,14 +535,14 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
             </div>
             <div>
               <p className="text-slate-400 text-xs">Berakhir</p>
-              <p className={`mt-0.5 font-medium ${isExpired ? 'text-red-600' : 'text-slate-700'}`}>
+              <p className={`mt-0.5 font-medium ${isExpired ? 'text-red-700' : 'text-slate-700'}`}>
                 {membership.type === 'free' ? '—' : format(new Date(membership.end_date), 'dd MMM yyyy', { locale: localeId })}
               </p>
             </div>
             {membership.scheduled_downgrade_to && (
               <div className="col-span-2">
                 <p className="text-slate-400 text-xs">Jadwal Downgrade</p>
-                <p className="text-amber-600 mt-0.5">→ {membership.scheduled_downgrade_to.toUpperCase()}</p>
+                <p className="text-amber-700 mt-0.5">→ {membership.scheduled_downgrade_to.toUpperCase()}</p>
               </div>
             )}
             <div className="col-span-2 pt-3 mt-1 border-t border-slate-100">
@@ -577,12 +588,35 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
       <BusinessPaymentOrders key={`orders-${business.id}`} businessId={business.id} onSettled={refetch} />
       <BusinessSubscriptionPrices key={business.id} businessId={business.id} businessName={business.business_name} />
 
+      <Modal title={passwordReset && 'failed' in passwordReset ? 'Password gagal direset' : 'Password sementara'} open={!!passwordReset} closeOnBackdrop={false} onClose={() => setPasswordReset(null)}>
+        {passwordReset && ('failed' in passwordReset ? (
+          <p role="alert" className="text-sm text-slate-600">Password pemilik belum berubah. Silakan coba lagi.</p>
+        ) : (
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <code className="min-w-0 flex-1 select-all break-all rounded-lg bg-slate-100 px-3 py-2.5 text-base font-semibold text-slate-800">{passwordReset.password}</code>
+              <button type="button"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(passwordReset.password)
+                    setPasswordReset({ ...passwordReset, copied: true })
+                  } catch { /* teksnya tetap bisa dipilih dan disalin manual */ }
+                }}
+                className="min-h-11 shrink-0 rounded-lg bg-indigo-600 px-4 text-sm font-semibold text-white hover:bg-indigo-700">Salin</button>
+            </div>
+            <p role="status" className="text-sm text-slate-600">
+              {passwordReset.copied ? 'Sudah disalin. ' : ''}Berlaku sampai {format(new Date(passwordReset.expiresAt), 'dd MMM yyyy HH:mm', { locale: localeId })}. Kirimkan lewat saluran yang aman; password ini tidak ditampilkan lagi setelah ditutup.
+            </p>
+          </div>
+        ))}
+      </Modal>
+
       {/* Edit Business Profile Modal */}
       <Modal title="Edit Profil Bisnis" open={editBusinessModal} onClose={() => setEditBusinessModal(false)}>
         <form onSubmit={handleUpdateBusiness} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Nama Bisnis</label>
-            <input
+            <label htmlFor={`${fieldId}-1`} className="block text-sm font-medium text-slate-700 mb-1">Nama Bisnis</label>
+            <input id={`${fieldId}-1`}
               type="text"
               required
               value={businessForm.business_name}
@@ -591,8 +625,8 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Nama Pemilik</label>
-            <input
+            <label htmlFor={`${fieldId}-2`} className="block text-sm font-medium text-slate-700 mb-1">Nama Pemilik</label>
+            <input id={`${fieldId}-2`}
               type="text"
               required
               value={businessForm.owner_name}
@@ -601,8 +635,8 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Jenis Bisnis</label>
-            <Select
+            <label htmlFor={`${fieldId}-3`} className="block text-sm font-medium text-slate-700 mb-1">Jenis Bisnis</label>
+            <Select id={`${fieldId}-3`}
               required
               value={businessForm.business_type_id || ''}
               onChange={(e) => {
@@ -624,8 +658,8 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
             </Select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Bidang Usaha</label>
-            <Select
+            <label htmlFor={`${fieldId}-4`} className="block text-sm font-medium text-slate-700 mb-1">Bidang Usaha</label>
+            <Select id={`${fieldId}-4`}
               value={businessForm.business_vertical_id || ''}
               onChange={(e) => setBusinessForm((f) => ({ ...f, business_vertical_id: parseInt(e.target.value) || 0 }))}
               disabled={!businessForm.business_type_id}
@@ -660,8 +694,8 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
             Membership aktif yang ada akan dinonaktifkan dan diganti dengan yang baru.
           </p>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Paket</label>
-            <Select
+            <label htmlFor={`${fieldId}-5`} className="block text-sm font-medium text-slate-700 mb-1">Paket</label>
+            <Select id={`${fieldId}-5`}
               value={form.type}
               onChange={(e) => setForm((f) => ({ ...f, type: e.target.value, days: membershipDefaultDays(e.target.value) }))}
               className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -673,8 +707,8 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
             </Select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Durasi (hari)</label>
-            <input
+            <label htmlFor={`${fieldId}-6`} className="block text-sm font-medium text-slate-700 mb-1">Durasi (hari)</label>
+            <input id={`${fieldId}-6`}
               type="number"
               min={1}
               value={form.days}
@@ -699,8 +733,8 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
       <Modal title="Edit Membership" open={editMembershipModal} onClose={() => setEditMembershipModal(false)}>
         <form onSubmit={handleUpdateMembership} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Paket</label>
-            <Select
+            <label htmlFor={`${fieldId}-7`} className="block text-sm font-medium text-slate-700 mb-1">Paket</label>
+            <Select id={`${fieldId}-7`}
               value={editForm.type}
               onChange={(e) => {
                 const type = e.target.value
@@ -720,8 +754,8 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
             </Select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Tanggal Berakhir</label>
-            <input
+            <label htmlFor={`${fieldId}-8`} className="block text-sm font-medium text-slate-700 mb-1">Tanggal Berakhir</label>
+            <input id={`${fieldId}-8`}
               type="date"
               value={editForm.end_date}
               onChange={(e) => setEditForm((f) => ({ ...f, end_date: e.target.value, extend_days: 0 }))}
@@ -729,9 +763,9 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Atau Perpanjang (hari)</label>
+            <label htmlFor={`${fieldId}-9`} className="block text-sm font-medium text-slate-700 mb-1">Atau Perpanjang (hari)</label>
             <p className="text-xs text-slate-500 mb-2">Ditambahkan ke akhir masa aktif yang tersisa; yang sudah berakhir dihitung mulai sekarang. Pilih paket Trial untuk memperpanjang trial.</p>
-            <input
+            <input id={`${fieldId}-9`}
               type="number"
               min={0}
               value={editForm.extend_days}
@@ -760,7 +794,7 @@ function Metric({ label, value, hint, positive }: { label: string; value: string
   return (
     <div className="rounded-lg border border-slate-100 bg-slate-50/60 px-3 py-3 min-w-0">
       <p className="text-xs text-slate-500 truncate">{label}</p>
-      <p className={`mt-1 text-lg font-bold truncate ${positive ? 'text-emerald-600' : 'text-slate-800'}`}>{value}</p>
+      <p className={`mt-1 text-lg font-bold truncate ${positive ? 'text-emerald-700' : 'text-slate-800'}`}>{value}</p>
       <p className="mt-0.5 text-[11px] text-slate-400 truncate">{hint}</p>
     </div>
   )

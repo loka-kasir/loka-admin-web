@@ -1,6 +1,6 @@
 import { AlertTriangle, X } from 'lucide-react'
 import ButtonIcon from '../components/ui/ButtonIcon'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, useId } from 'react'
 import { format } from 'date-fns'
 import { id as localeId } from 'date-fns/locale'
 import { getBusinesses, getTransactionResetPreview, resetTransactions } from '../api/admin'
@@ -26,6 +26,7 @@ function rupiah(value: number): string {
 }
 
 export default function ResetTransactionsPage() {
+  const fieldId = useId()
   const { params, page, setPage, setFilters } = useListQuery()
   const search = params.get('search') ?? ''
   const [searchInput, setSearchInput] = useState(search)
@@ -99,7 +100,7 @@ export default function ResetTransactionsPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-bold text-slate-800">Reset Transaksi</h2>
+        <h1 className="text-xl font-bold text-slate-800">Reset Transaksi</h1>
         <p className="text-sm text-slate-500 mt-0.5">Hapus permanen seluruh riwayat transaksi untuk satu bisnis.</p>
       </div>
 
@@ -191,16 +192,16 @@ export default function ResetTransactionsPage() {
               <p>• Shift, poin loyalti, serta jurnal accounting yang sudah terkirim tidak dibalik.</p>
             </div>
 
-            <label className="block text-sm text-slate-600 mt-5 mb-2">
+            <label htmlFor={`${fieldId}-1`} className="block text-sm text-slate-600 mt-5 mb-2">
               Ketik <strong className="text-slate-900">{target.business_name}</strong> untuk konfirmasi:
             </label>
-            <input
+            <input id={`${fieldId}-1`}
               value={confirmation}
               onChange={(event) => { setConfirmation(event.target.value); setError('') }}
               autoFocus
               className="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-400"
             />
-            {error && <p className="text-xs text-red-600 mt-2">{error}</p>}
+            {error && <p className="text-xs text-red-700 mt-2">{error}</p>}
 
             <div className="flex gap-3 mt-5">
               <button onClick={closeReset} disabled={deleting} className="flex-1 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-600 disabled:opacity-50">Batal</button>

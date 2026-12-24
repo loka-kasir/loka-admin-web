@@ -5,6 +5,7 @@ import { getBusinessPaymentOrders, reconcilePaymentOrder } from '../api/admin'
 import type { AdminPaymentOrder } from '../api/admin'
 import Badge from './ui/Badge'
 import { paymentOrderPlanLabel, paymentOrderStatus, paymentOrderTypeLabel } from '../lib/paymentOrders'
+import { confirmDialog } from '../lib/confirm'
 
 const money = (amount: number) => `Rp${amount.toLocaleString('id-ID')}`
 // Kode statusCode dari API transactionStatus Duitku.
@@ -41,7 +42,7 @@ export default function BusinessPaymentOrders({ businessId, onSettled }: { busin
   }, [businessId, tick])
 
   async function check(order: AdminPaymentOrder) {
-    if (!confirm(`Cek status tagihan ${money(order.amount)} ke Duitku? Bila sudah dibayar, langganan langsung diaktifkan.`)) return
+    if (!await confirmDialog(`Cek status tagihan ${money(order.amount)} ke Duitku? Bila sudah dibayar, langganan langsung diaktifkan.`, { confirmLabel: 'Cek status' })) return
     setChecking(order.id)
     try {
       const { data } = await reconcilePaymentOrder(order.id)
@@ -59,7 +60,7 @@ export default function BusinessPaymentOrders({ businessId, onSettled }: { busin
     <section className="card p-4 sm:p-6">
       <h3 className="font-semibold text-slate-700">Pembayaran Langganan & Add-on</h3>
       <p className="text-sm text-slate-500 mt-1">Tagihan Duitku terbaru: langganan Pro, tambah outlet, kuota karyawan, dan kuota member gym. Bila pelanggan sudah membayar tapi status masih menunggu, gunakan "Cek ke Duitku".</p>
-      {error ? <p role="alert" className="text-sm text-red-600 mt-4">{error}</p>
+      {error ? <p role="alert" className="text-sm text-red-700 mt-4">{error}</p>
         : !orders ? <p className="text-sm text-slate-400 mt-4">Memuat tagihan…</p>
         : orders.length === 0 ? <p className="text-sm text-slate-400 mt-4">Belum ada tagihan langganan.</p>
         : (
@@ -82,7 +83,7 @@ export default function BusinessPaymentOrders({ businessId, onSettled }: { busin
                       {o.paid_at && ` · Dibayar ${format(new Date(o.paid_at), 'dd MMM yyyy HH:mm', { locale: localeId })}`}
                       {' · '}<code>{o.id}</code>
                     </p>
-                    {result && <p role={result.ok ? undefined : 'alert'} className={`text-xs mt-1 ${result.ok ? 'text-slate-600' : 'text-red-600'}`}>{result.text}</p>}
+                    {result && <p role={result.ok ? undefined : 'alert'} className={`text-xs mt-1 ${result.ok ? 'text-slate-600' : 'text-red-700'}`}>{result.text}</p>}
                   </div>
                   {o.status !== 'paid' && (
                     <button

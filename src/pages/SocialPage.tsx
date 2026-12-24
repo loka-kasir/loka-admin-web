@@ -78,7 +78,7 @@ export default function SocialPage() {
       <DetailModal kind="post" onChanged={refresh} />
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Posting Sosial</h2>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Posting Sosial</h1>
           <p className="mt-1 text-sm text-slate-500">Jadwalkan posting Instagram; bila diaktifkan, posting yang sama menyusul ke Threads setelah Instagram berhasil.</p>
         </div>
         <div className="flex gap-2">

@@ -72,7 +72,7 @@ export default function PpobOrdersPage() {
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-800">Pesanan PPOB</h2>
+          <h1 className="text-xl font-bold text-slate-800">Pesanan PPOB</h1>
           <p className="text-sm text-slate-500 mt-0.5">
             Semua pesanan pulsa, data, token PLN, dan e-wallet dari semua toko. Diperbarui otomatis tiap 30 detik.
           </p>
@@ -123,7 +123,7 @@ export default function PpobOrdersPage() {
       />
 
       <div className="card overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Daftar pesanan PPOB">
           <table className="w-full text-sm">
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
@@ -151,7 +151,7 @@ export default function PpobOrdersPage() {
                     <td className="px-3 py-2.5 text-right tabular-nums text-slate-500">{formatMoney(o.price - o.provider_price)}</td>
                     <td className="px-3 py-2.5 whitespace-nowrap">
                       <Badge variant={st.variant}>{st.label}</Badge>
-                      {stuck && <span className="ml-1 text-xs text-red-600">macet</span>}
+                      {stuck && <span className="ml-1 text-xs text-red-700">macet</span>}
                       {o.status === 'success' && o.serial_number && <p className="text-xs text-slate-400 font-mono truncate max-w-40" title={o.serial_number}>SN {o.serial_number}</p>}
                     </td>
                   </tr>
@@ -265,7 +265,7 @@ function OrderModal({ id, onClose, onChanged }: { id: string; onClose: () => voi
                 {entries.map((e) => (
                   <li key={e.id} className="flex justify-between gap-3 tabular-nums">
                     <span>{ENTRY_LABEL[e.type]} <span className="text-slate-400">· {fmtTime(e.created_at)}</span></span>
-                    <span className={e.amount < 0 ? 'text-red-600' : 'text-emerald-700'}>{e.amount < 0 ? '−' : '+'}{formatMoney(Math.abs(e.amount))}</span>
+                    <span className={e.amount < 0 ? 'text-red-700' : 'text-emerald-700'}>{e.amount < 0 ? '−' : '+'}{formatMoney(Math.abs(e.amount))}</span>
                   </li>
                 ))}
               </ul>
@@ -273,7 +273,7 @@ function OrderModal({ id, onClose, onChanged }: { id: string; onClose: () => voi
           </div>
 
           {notice && <p role="status" className="text-emerald-700">{notice}</p>}
-          {error && <p role="alert" className="text-red-600">{error}</p>}
+          {error && <p role="alert" className="text-red-700">{error}</p>}
 
           {order.status === 'pending' && (
             <div className="border-t border-slate-100 pt-4 space-y-3">
@@ -284,11 +284,11 @@ function OrderModal({ id, onClose, onChanged }: { id: string; onClose: () => voi
                 </button>
                 <button type="button" onClick={() => setResolve(resolve === 'success' ? null : 'success')} disabled={busy}
                   className="inline-flex items-center gap-2 px-3 py-2 border border-slate-200 hover:bg-slate-50 rounded-lg">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />Tandai sukses
+                  <CheckCircle2 className="w-4 h-4 text-emerald-700" />Tandai sukses
                 </button>
                 <button type="button" onClick={() => setResolve(resolve === 'failed' ? null : 'failed')} disabled={busy}
                   className="inline-flex items-center gap-2 px-3 py-2 border border-slate-200 hover:bg-slate-50 rounded-lg">
-                  <XCircle className="w-4 h-4 text-red-600" />Tandai gagal &amp; kembalikan saldo
+                  <XCircle className="w-4 h-4 text-red-700" />Tandai gagal &amp; kembalikan saldo
                 </button>
               </div>
               <p className="text-xs text-slate-500">

@@ -1,7 +1,7 @@
 import { AlertTriangle } from 'lucide-react'
 import Modal from './Modal'
 import ButtonIcon from '../../components/ui/ButtonIcon'
-import { useState } from 'react'
+import { useState, useId } from 'react'
 
 /** Pesan kegagalan dari server, bukan "Coba lagi" generik.
  *
@@ -24,6 +24,7 @@ interface DeleteConfirmModalProps {
 }
 
 export default function DeleteConfirmModal({ open, businessName, onClose, onConfirm }: DeleteConfirmModalProps) {
+  const fieldId = useId()
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -61,7 +62,7 @@ export default function DeleteConfirmModal({ open, businessName, onClose, onConf
 
         <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-5 space-y-1">
           <p className="text-sm font-semibold text-red-700"><ButtonIcon icon={AlertTriangle} />Data berikut akan terhapus permanen:</p>
-          <ul className="text-xs text-red-600 space-y-0.5 mt-1 ml-1">
+          <ul className="text-xs text-red-700 space-y-0.5 mt-1 ml-1">
             <li>• Akun pemilik & semua karyawan</li>
             <li>• Data bisnis & semua outlet</li>
             <li>• Produk, transaksi, laporan</li>
@@ -70,10 +71,10 @@ export default function DeleteConfirmModal({ open, businessName, onClose, onConf
         </div>
 
         <div className="mb-4">
-          <label className="block text-sm text-slate-600 mb-2">
+          <label htmlFor={`${fieldId}-1`} className="block text-sm text-slate-600 mb-2">
             Ketik <span className="font-bold text-slate-800">"{businessName}"</span> untuk konfirmasi:
           </label>
-          <input
+          <input id={`${fieldId}-1`}
             type="text"
             value={input}
             onChange={(e) => { setInput(e.target.value); setError('') }}
@@ -81,7 +82,7 @@ export default function DeleteConfirmModal({ open, businessName, onClose, onConf
             autoFocus
             className="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-400"
           />
-          {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
+          {error && <p className="text-xs text-red-700 mt-1">{error}</p>}
         </div>
 
         <div className="flex gap-3">

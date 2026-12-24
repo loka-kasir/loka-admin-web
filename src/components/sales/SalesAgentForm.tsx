@@ -135,7 +135,7 @@ export default function SalesAgentForm({ agent, onSaved, onCancel }: {
           Mitra tetap bisa aktif, tapi komisinya belum bisa dicairkan sampai rekening lengkap atas nama yang sama.
         </p>
       )}
-      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
 
       <div className="flex gap-3">
         <button type="button" onClick={onCancel} disabled={saving}

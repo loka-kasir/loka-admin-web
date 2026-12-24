@@ -12,6 +12,7 @@ import Pagination from '../components/ui/Pagination'
 import DeleteConfirmModal from '../components/ui/DeleteConfirmModal'
 import { formatDate } from '../lib/analytics'
 import { membershipLabel, membershipVariant } from '../lib/membership'
+import { confirmDialog } from '../lib/confirm'
 
 // Pengurutan yang diterima server (/admin/businesses: sort_by + order_by).
 // Default "Terbaru": pendaftar baru paling sering dicari di halaman ini.
@@ -65,7 +66,8 @@ export default function BusinessesPage() {
   usePageBounds(page, data?.pagination.total, limit, setPage)
 
   const handleToggle = async (b: AdminBusiness) => {
-    if (!confirm(`${b.is_active ? 'Nonaktifkan' : 'Aktifkan'} bisnis "${b.business_name}"?`)) return
+    const action = b.is_active ? 'Nonaktifkan' : 'Aktifkan'
+    if (!await confirmDialog(`${action} bisnis "${b.business_name}"?`, { confirmLabel: action, danger: b.is_active })) return
     setToggling(b.id)
     try {
       await toggleBusinessActive(b.id)
@@ -96,7 +98,7 @@ export default function BusinessesPage() {
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-800">Bisnis</h2>
+          <h1 className="text-xl font-bold text-slate-800">Bisnis</h1>
           <p className="text-sm text-slate-500 mt-0.5">{loading ? 'Memuat daftar bisnis…' : error ? 'Daftar bisnis gagal dimuat' : `${total.toLocaleString('id-ID')} bisnis sesuai filter`}</p>
         </div>
       </div>
@@ -170,12 +172,12 @@ export default function BusinessesPage() {
                         {b.image ? (
                           <img src={b.image} alt="" className="w-8 h-8 rounded-lg object-cover" />
                         ) : (
-                          <div className="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600 font-semibold text-xs">
+                          <div className="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-700 font-semibold text-xs">
                             {b.business_name.charAt(0).toUpperCase()}
                           </div>
                         )}
                         <div>
-                          <DetailLink kind="business" id={b.id} className="font-medium text-indigo-600 hover:underline">{b.business_name}</DetailLink>
+                          <DetailLink kind="business" id={b.id} className="font-medium text-indigo-700 hover:underline">{b.business_name}</DetailLink>
                           <p className="text-xs text-slate-400">{b.id.slice(0, 8)}...</p>
                         </div>
                       </div>
@@ -193,7 +195,7 @@ export default function BusinessesPage() {
                           sudah digabung ke sini oleh server). */}
                       {b.owner?.whatsapp_number && (
                         <a href={`https://wa.me/${b.owner.whatsapp_number}`} target="_blank" rel="noopener noreferrer"
-                          className="text-xs text-emerald-600 hover:underline">WA {b.owner.whatsapp_number}</a>
+                          className="text-xs text-emerald-700 hover:underline">WA {b.owner.whatsapp_number}</a>
                       )}
                     </td>
                     <td className="px-4 py-3 text-slate-600">
@@ -238,7 +240,7 @@ export default function BusinessesPage() {
                         </button>
                         <button
                           onClick={() => setDeleteTarget(b)}
-                          className="px-3 py-1 text-xs bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition-colors border border-red-200"
+                          className="px-3 py-1 text-xs bg-red-50 hover:bg-red-100 text-red-700 rounded-lg transition-colors border border-red-200"
                         >
                           Hapus
                         </button>

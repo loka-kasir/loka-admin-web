@@ -56,7 +56,7 @@ export default function PaymentsPage() {
   return <div className="space-y-4">
     <DetailModal kind="business" onChanged={refresh} />
     <div className="flex flex-wrap justify-between items-start gap-3">
-      <div><h2 className="text-2xl font-bold text-slate-900">Pembayaran</h2><p className="mt-1 text-sm text-slate-500">Tagihan langganan Pro, tambah outlet, kuota karyawan, dan kuota member gym dari seluruh bisnis.</p></div>
+      <div><h1 className="text-2xl font-bold text-slate-900">Pembayaran</h1><p className="mt-1 text-sm text-slate-500">Tagihan langganan Pro, tambah outlet, kuota karyawan, dan kuota member gym dari seluruh bisnis.</p></div>
       <button disabled={loading} onClick={refresh} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm disabled:opacity-50"><ButtonIcon icon={RefreshCw} />Perbarui</button>
     </div>
 
@@ -69,7 +69,7 @@ export default function PaymentsPage() {
         <label className="text-xs text-slate-500">Status<Select value={form.status} onChange={e => setForm({ ...form, status: e.target.value })} className="mt-1 flex rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800"><option value="">Semua status</option>{PAYMENT_ORDER_STATUSES.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</Select></label>
         <button disabled={invalidDates} className="rounded-lg bg-indigo-600 px-4 py-2 text-sm text-white disabled:opacity-50">Terapkan</button>
         <button type="button" onClick={() => { const cleared = { search: '', type: '', status: '', start_date: '', end_date: '' }; setForm(cleared); setFilters({ ...cleared, period: 'custom' }) }} className="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-600">Semua periode</button>
-      </form>{invalidDates && <p role="alert" className="text-sm text-red-600">Tanggal akhir harus sama dengan atau setelah tanggal awal.</p>}
+      </form>{invalidDates && <p role="alert" className="text-sm text-red-700">Tanggal akhir harus sama dengan atau setelah tanggal awal.</p>}
     </div>
 
     {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error} <button onClick={refresh} className="underline">Coba lagi</button></div>}
@@ -93,7 +93,7 @@ export default function PaymentsPage() {
             const extra = target(o)
             return <tr key={o.id} className="hover:bg-slate-50">
               <td className="px-4 py-3"><p className="whitespace-nowrap">{formatDate(o.created_at, true)}</p><p className="text-xs text-slate-400 font-mono" title={o.id}>{o.id.slice(0, 8)}</p></td>
-              <td className="px-4 py-3"><DetailLink className="text-indigo-600 hover:underline" kind="business" id={o.business_id}>{o.business_name}</DetailLink></td>
+              <td className="px-4 py-3"><DetailLink className="text-indigo-700 hover:underline" kind="business" id={o.business_id}>{o.business_name}</DetailLink></td>
               <td className="px-4 py-3"><p className="font-medium">{paymentOrderTypeLabel(o.type)}</p><p className="text-xs text-slate-500">{paymentOrderPlanLabel(o.type, o.plan)}{extra && ` · ${extra}`}</p></td>
               <td className="px-4 py-3"><div className="flex flex-wrap gap-1"><Badge variant={badge.variant}>{badge.label}</Badge>{o.is_prorata && <Badge variant="info">Prorata</Badge>}{o.provider === 'paddle' && <Badge variant="neutral">Paddle</Badge>}</div></td>
               <td className="whitespace-nowrap px-4 py-3 font-medium tabular-nums">{formatMoney(o.amount)}{o.referral_discount > 0 && <p className="text-xs font-normal text-slate-500">Potongan {formatMoney(o.referral_discount)}</p>}</td>

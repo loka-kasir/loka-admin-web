@@ -69,7 +69,7 @@ export default function UsagePage() {
       </div>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="card p-5 lg:col-span-2">
-          <h3 className="font-semibold text-slate-800">Tren durasi sesi</h3><p className="mt-1 mb-5 text-xs text-slate-500">14 tanggal terakhir · UTC · tanggal tanpa sesi ditampilkan nol</p>
+          <h2 className="font-semibold text-slate-800">Tren durasi sesi</h2><p className="mt-1 mb-5 text-xs text-slate-500">14 tanggal terakhir · UTC · tanggal tanpa sesi ditampilkan nol</p>
           <ResponsiveContainer width="100%" height={240}><BarChart data={trend} margin={{ left: 0, right: 8 }}><CartesianGrid strokeDasharray="3 3" vertical={false} /><XAxis dataKey="label" tick={{ fontSize: 11 }} tickLine={false} axisLine={false} minTickGap={24} /><YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} unit=" j" /><Tooltip labelFormatter={(_, payload) => `${payload[0]?.payload.date ?? ''} · UTC`} formatter={v => [formatHours(Number(v)), 'Durasi sesi']} /><Bar dataKey="value" fill="#0d5df3" radius={[5, 5, 0, 0]} maxBarSize={32} /></BarChart></ResponsiveContainer>
           {!trend.some(point => point.value > 0) && <p className="text-center text-xs text-slate-400">Belum ada durasi sesi tercatat pada periode ini.</p>}
         </div>
@@ -82,7 +82,7 @@ export default function UsagePage() {
       </div>
       <div className="card overflow-hidden">
         <div className="space-y-4 border-b border-slate-200 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold text-slate-800">Aktivitas per bisnis</h3><span className="text-xs text-slate-500">{formatNumber(filtered.length)} dari {formatNumber(rows.length)} bisnis</span></div>
+          <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-semibold text-slate-800">Aktivitas per bisnis</h2><span className="text-xs text-slate-500">{formatNumber(filtered.length)} dari {formatNumber(rows.length)} bisnis</span></div>
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <input type="search" aria-label="Cari bisnis" placeholder="Cari nama atau ID bisnis…" value={search} onChange={e => setFilters({ search: e.target.value })} className="min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm sm:min-w-48" />
             <Select aria-label="Filter aktivitas" value={filter} onChange={e => setFilters({ activity: e.target.value })} className="rounded-lg border border-slate-200 px-3 py-2 text-sm"><option value="all">Semua aktivitas</option><option value="selling">Bertransaksi · 7 hari</option><option value="active">Ada pengguna aktif</option><option value="quiet">Tanpa pengguna aktif</option></Select>
@@ -93,13 +93,13 @@ export default function UsagePage() {
           <thead className="bg-slate-50 text-xs text-slate-500"><tr>{['Bisnis / pengguna', 'Paket', 'Transaksi · 7 hari', `Pengguna · ${period === 'day' ? '24 jam' : '7 hari'}`, 'Durasi sesi', `API · ${period === 'day' ? 'hari ini UTC' : '7 hari kalender UTC'}`, 'Produk', 'Terakhir aktif · WIB'].map((label, i) => <th key={label} className={`px-4 py-3 font-medium ${i >= 2 && i <= 6 ? 'text-right' : 'text-left'}`}>{label}</th>)}</tr></thead>
           <tbody className="divide-y divide-slate-100">
             {filtered.slice((page - 1) * 15, page * 15).map(row => <tr key={row.business_id} className="hover:bg-slate-50">
-              <td className="px-4 py-3"><DetailLink kind="business" id={row.business_id} className="font-semibold text-slate-800 hover:text-indigo-600 hover:underline">{row.business_name}</DetailLink><p className="mt-1 text-xs text-slate-400">{formatNumber(row.total_users)} pengguna · Daftar {formatDate(row.created_at)}</p></td>
+              <td className="px-4 py-3"><DetailLink kind="business" id={row.business_id} className="font-semibold text-slate-800 hover:text-indigo-700 hover:underline">{row.business_name}</DetailLink><p className="mt-1 text-xs text-slate-400">{formatNumber(row.total_users)} pengguna · Daftar {formatDate(row.created_at)}</p></td>
               <td className="px-4 py-3"><PlanBadge plan={row.plan} /></td>
-              <td className={`px-4 py-3 text-right tabular-nums ${(row.trx_this_week ?? 0) > 0 ? 'font-semibold text-emerald-600' : 'text-slate-400'}`}>{formatNumber(row.trx_this_week)}</td>
-              <td className="px-4 py-3 text-right tabular-nums"><span className={row[activeKey] > 0 ? 'font-semibold text-indigo-600' : 'text-slate-400'}>{formatNumber(row[activeKey])}</span><span className="text-slate-400"> / {formatNumber(row.total_users)}</span></td>
+              <td className={`px-4 py-3 text-right tabular-nums ${(row.trx_this_week ?? 0) > 0 ? 'font-semibold text-emerald-700' : 'text-slate-400'}`}>{formatNumber(row.trx_this_week)}</td>
+              <td className="px-4 py-3 text-right tabular-nums"><span className={row[activeKey] > 0 ? 'font-semibold text-indigo-700' : 'text-slate-400'}>{formatNumber(row[activeKey])}</span><span className="text-slate-400"> / {formatNumber(row.total_users)}</span></td>
               <td className="px-4 py-3 text-right text-slate-600 tabular-nums">{formatHours(row[hoursKey])}</td>
               <td className="px-4 py-3 text-right text-slate-600 tabular-nums">{formatNumber(row[apiKey])}</td>
-              <td className="px-4 py-3 text-right tabular-nums">{(row.record_count ?? 0) > 0 ? <Link to={`/products?business_id=${row.business_id}`} title="Lihat produk toko ini" className="text-indigo-600 hover:underline">{formatNumber(row.record_count)}</Link> : <span className="text-slate-400">0</span>}</td>
+              <td className="px-4 py-3 text-right tabular-nums">{(row.record_count ?? 0) > 0 ? <Link to={`/products?business_id=${row.business_id}`} title="Lihat produk toko ini" className="text-indigo-700 hover:underline">{formatNumber(row.record_count)}</Link> : <span className="text-slate-400">0</span>}</td>
               <td className="px-4 py-3 text-xs text-slate-500">{row.last_seen_at ? formatDate(row.last_seen_at, true) : 'Belum tercatat'}</td>
             </tr>)}
             {!filtered.length && <tr><td colSpan={8} className="px-5 py-12 text-center text-slate-400">{rows.length ? 'Tidak ada bisnis yang cocok dengan filter.' : 'Belum ada bisnis tercatat.'}</td></tr>}

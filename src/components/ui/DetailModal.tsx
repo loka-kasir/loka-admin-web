@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import ErrorBoundary from './ErrorBoundary'
 import Modal from './Modal'
 import type { DetailKind } from './DetailLink'
 
@@ -32,10 +33,12 @@ export default function DetailModal({ kind, onChanged }: { kind: DetailKind; onC
   }
   const Content = contents[kind]
   return <Modal wide title={titles[kind]} open onClose={close}>
+    <ErrorBoundary>
     <Suspense fallback={<p className="p-6 text-sm text-slate-500">Memuat detail…</p>}>
       {/^[\w-]+$/.test(id)
         ? <Content key={id} recordId={id} onDismiss={close} onChanged={onChanged} />
         : <p role="alert" className="text-sm text-red-700">ID detail tidak valid.</p>}
     </Suspense>
+    </ErrorBoundary>
   </Modal>
 }

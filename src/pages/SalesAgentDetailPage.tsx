@@ -59,6 +59,8 @@ function Info({ label, value, mono }: { label: string; value: string; mono?: boo
 }
 
 export default function SalesAgentDetailPage({ recordId, onDismiss, onChanged }: DetailProps) {
+  // Di dalam modal, judul modalnya sudah h2.
+  const Heading = recordId ? 'h3' : 'h1'
   const { id: routeId } = useParams()
   const id = recordId ?? routeId ?? ''
   const navigate = useNavigate()
@@ -106,7 +108,7 @@ export default function SalesAgentDetailPage({ recordId, onDismiss, onChanged }:
           {!onDismiss && <button onClick={() => navigate('/sales-agents')} className="text-slate-400 hover:text-slate-600" aria-label="Kembali"><ArrowLeft size={20} aria-hidden /></button>}
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-xl font-bold text-slate-800 break-words">{agent.name}</h2>
+              <Heading className="text-xl font-bold text-slate-800 break-words">{agent.name}</Heading>
               <Badge variant={st.variant}>{st.label}</Badge>
             </div>
             <p className="text-sm text-slate-500">Kode <span className="font-mono font-semibold text-slate-700">{agent.code}</span></p>
@@ -124,11 +126,11 @@ export default function SalesAgentDetailPage({ recordId, onDismiss, onChanged }:
         </div>
       </div>
 
-      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <Metric label="Pelanggan" value={`${agent.active_customers} / ${agent.customers}`} hint="aktif / total terhubung" />
-        <Metric label="Siap cair" value={formatMoney(agent.available)} hint="belum masuk pencairan" tone={agent.available < 0 ? 'text-red-600' : 'text-slate-800'} />
+        <Metric label="Siap cair" value={formatMoney(agent.available)} hint="belum masuk pencairan" tone={agent.available < 0 ? 'text-red-700' : 'text-slate-800'} />
         <Metric label="Total dibayar" value={formatMoney(agent.total_paid)} />
         <Metric label="S&K program" value={agent.terms_accepted_at ? `Versi ${agent.terms_version}` : 'Belum disetujui'}
           hint={agent.terms_accepted_at ? `disetujui ${fmtDate(agent.terms_accepted_at)}` : 'disetujui sales dari portal'} />
@@ -225,7 +227,7 @@ function PasswordForm({ agent, onClose }: { agent: SalesAgent; onClose: () => vo
         </div>
         <span className="block text-xs text-slate-500 mt-1">Minimal 8 karakter.</span>
       </label>
-      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <div className="flex gap-3">
         <button type="button" onClick={onClose} disabled={saving} className="flex-1 px-4 py-2 border border-slate-200 rounded-lg text-sm hover:bg-slate-50 disabled:opacity-50">Batal</button>
         <button type="submit" disabled={saving} className="flex-1 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm disabled:opacity-50">
@@ -283,7 +285,7 @@ function CustomersTab({ salesId }: { salesId: string }) {
               return (
                 <tr key={c.business_id} className="border-b border-slate-100 last:border-0 align-top">
                   <td className="px-4 py-3">
-                    <DetailLink kind="business" id={c.business_id} className="font-medium text-slate-800 hover:text-indigo-600">{c.name || '—'}</DetailLink>
+                    <DetailLink kind="business" id={c.business_id} className="font-medium text-slate-800 hover:text-indigo-700">{c.name || '—'}</DetailLink>
                     <p className="text-xs text-slate-500">{[c.city, c.owner_phone_masked].filter(Boolean).join(' · ') || '—'}</p>
                   </td>
                   <td className="px-4 py-3 text-slate-700">{c.plan ? membershipLabel(c.plan) : '—'}</td>
@@ -404,7 +406,7 @@ function CommissionsTab({ salesId, onChanged }: { salesId: string; onChanged: ()
                     </td>
                     <td className="px-4 py-3 text-right tabular-nums text-slate-700">{formatMoney(r.net_amount)}</td>
                     <td className="px-4 py-3 text-right tabular-nums text-slate-700">{r.rate_percent}%</td>
-                    <td className={`px-4 py-3 text-right tabular-nums font-semibold ${r.amount < 0 ? 'text-red-600' : 'text-slate-800'}`}>{formatMoney(r.amount)}</td>
+                    <td className={`px-4 py-3 text-right tabular-nums font-semibold ${r.amount < 0 ? 'text-red-700' : 'text-slate-800'}`}>{formatMoney(r.amount)}</td>
                     <td className="px-4 py-3">
                       <Badge variant={s.variant}>{s.label}</Badge>
                       {r.status === 'held' && <p className="text-xs text-slate-500 mt-1 whitespace-nowrap">cair {fmtDate(r.available_at)}</p>}
@@ -415,7 +417,7 @@ function CommissionsTab({ salesId, onChanged }: { salesId: string; onChanged: ()
                           <button onClick={() => { setNotice(''); setAction({ kind: 'fee', row: r }) }}
                             className="px-2.5 py-1 text-xs border border-slate-200 rounded-lg hover:bg-slate-50 whitespace-nowrap">Koreksi biaya</button>
                           <button onClick={() => { setNotice(''); setAction({ kind: 'revoke', row: r }) }}
-                            className="px-2.5 py-1 text-xs text-red-600 border border-red-200 rounded-lg hover:bg-red-50 whitespace-nowrap">Batalkan</button>
+                            className="px-2.5 py-1 text-xs text-red-700 border border-red-200 rounded-lg hover:bg-red-50 whitespace-nowrap">Batalkan</button>
                         </div>
                       )}
                     </td>
@@ -515,7 +517,7 @@ function RevokeForm({ row, onCancel, onDone }: { row: SalesCommission; onCancel:
           onChange={(e) => { setReason(e.target.value); setError('') }}
           placeholder="mis. Refund pelanggan via Duitku tgl 20 Okt, ref …" className={`${inputCls} resize-y`} />
       </label>
-      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <FormButtons saving={saving} label="Batalkan komisi" danger onCancel={onCancel} />
     </form>
   )
@@ -571,7 +573,7 @@ function FeeForm({ row, onCancel, onDone }: { row: SalesCommission; onCancel: ()
           onChange={(e) => { setReason(e.target.value); setError('') }}
           placeholder="mis. Kanal QRIS sesuai dashboard Duitku" className={`${inputCls} resize-y`} />
       </label>
-      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <FormButtons saving={saving} label="Simpan koreksi" onCancel={onCancel} />
     </form>
   )

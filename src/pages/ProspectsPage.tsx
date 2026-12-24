@@ -2,7 +2,7 @@ import Select from '../components/ui/Select'
 import Pagination from '../components/ui/Pagination'
 import { useAdminData } from '../hooks/useAdminData'
 import { useListQuery, usePageBounds } from '../hooks/useListQuery'
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useId } from 'react'
 import { format } from 'date-fns'
 import { id as localeId } from 'date-fns/locale'
 import {
@@ -24,6 +24,7 @@ import {
   StickyNote, Tag, Trash2,
 } from 'lucide-react'
 import ButtonIcon from '../components/ui/ButtonIcon'
+import { confirmDialog } from '../lib/confirm'
 
 // Pesan WhatsApp default — dikirim saat admin klik "Chat WA". {nama} otomatis diisi.
 const waMessage = (name: string) =>
@@ -40,7 +41,7 @@ const STATUS_CONFIG: Record<ProspectStatus, { label: string; color: string; bg: 
   new: { label: 'Baru', color: 'text-amber-700', bg: 'bg-amber-50', border: 'border-amber-200' },
   contacted: { label: 'Dihubungi', color: 'text-blue-700', bg: 'bg-blue-50', border: 'border-blue-200' },
   converted: { label: 'Jadi Pelanggan', color: 'text-emerald-700', bg: 'bg-emerald-50', border: 'border-emerald-200' },
-  rejected: { label: 'Tidak Tertarik', color: 'text-red-600', bg: 'bg-red-50', border: 'border-red-200' },
+  rejected: { label: 'Tidak Tertarik', color: 'text-red-700', bg: 'bg-red-50', border: 'border-red-200' },
 }
 
 const FILTER_TABS = [
@@ -116,7 +117,7 @@ export default function ProspectsPage() {
   }
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Hapus prospek ini?')) return
+    if (!await confirmDialog('Hapus prospek ini?', { confirmLabel: 'Hapus', danger: true })) return
     await deleteProspect(id)
     load()
   }
@@ -135,7 +136,7 @@ export default function ProspectsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900">Prospek Pelanggan</h2>
+          <h1 className="text-2xl font-bold text-slate-900">Prospek Pelanggan</h1>
           <p className="text-sm text-slate-500 mt-0.5">Calon pengguna Loka Kasir — impor dari Google, hubungi via WhatsApp</p>
         </div>
         <div className="grid grid-cols-1 min-[430px]:grid-cols-3 sm:flex items-center gap-2 w-full sm:w-auto">
@@ -218,7 +219,7 @@ export default function ProspectsPage() {
       ) : rows.length === 0 ? (
         <div className="card py-20 px-6 text-center">
           <MapPin size={32} strokeWidth={1.5} className="mx-auto mb-3 text-slate-300" aria-hidden />
-          <h3 className="text-base font-semibold text-slate-800">Mulai cari calon pelanggan</h3>
+          <h2 className="text-base font-semibold text-slate-800">Mulai cari calon pelanggan</h2>
           <p className="text-sm text-slate-500 mt-1 max-w-md mx-auto">
             Pilih jenis usaha (kafe, toko, laundry…) &amp; kota, lalu impor bisnis dari Google Maps. Tinggal klik <b>Chat WA</b> untuk promosikan aplikasi kasirmu.
           </p>
@@ -301,19 +302,19 @@ function ProspectRow({
   return (
     <div className="card p-4">
       <div className="flex items-start gap-3 flex-wrap sm:flex-nowrap">
-        <input type="checkbox" checked={checked} onChange={onToggle} className="mt-1 w-4 h-4 accent-indigo-600" />
+        <input type="checkbox" aria-label={`Pilih ${row.name}`} checked={checked} onChange={onToggle} className="mt-1 w-4 h-4 accent-indigo-600" />
         <div className="flex-1 min-w-0 space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <h4 className="text-sm font-semibold text-slate-800">{row.name}</h4>
-            {row.business_type && <span className="text-xs bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full border border-emerald-100">{row.business_type}</span>}
+            <h2 className="text-sm font-semibold text-slate-800">{row.name}</h2>
+            {row.business_type && <span className="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-100">{row.business_type}</span>}
             {row.company && <span className="text-xs bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full inline-flex items-center gap-1"><Building2 size={13} className="shrink-0" aria-hidden />{row.company}</span>}
-            {typeof row.rating === 'number' && <span className="text-xs bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full inline-flex items-center gap-1"><Star size={13} className="shrink-0" aria-hidden />{row.rating}</span>}
-            {row.unsubscribed && <span className="text-xs bg-red-50 text-red-500 px-2 py-0.5 rounded-full border border-red-100">unsubscribed</span>}
+            {typeof row.rating === 'number' && <span className="text-xs bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full inline-flex items-center gap-1"><Star size={13} className="shrink-0" aria-hidden />{row.rating}</span>}
+            {row.unsubscribed && <span className="text-xs bg-red-50 text-red-700 px-2 py-0.5 rounded-full border border-red-100">unsubscribed</span>}
           </div>
           <div className="flex items-center gap-3 flex-wrap text-xs text-slate-600">
             {row.phone && <span className="font-medium flex items-center gap-1 text-emerald-700"><Phone size={13} className="shrink-0" aria-hidden />{row.phone}</span>}
             {row.email && <span className="flex items-center gap-1"><Mail size={13} className="shrink-0" aria-hidden />{row.email}</span>}
-            {row.website && <a href={row.website} target="_blank" rel="noopener" className="flex items-center gap-1 text-blue-500 hover:underline truncate max-w-[200px]"><Globe size={13} className="shrink-0" aria-hidden />{row.website}</a>}
+            {row.website && <a href={row.website} target="_blank" rel="noopener" className="flex items-center gap-1 text-blue-700 hover:underline truncate max-w-[200px]"><Globe size={13} className="shrink-0" aria-hidden />{row.website}</a>}
             {row.source && <span className="flex items-center gap-1"><Tag size={13} className="shrink-0" aria-hidden />{row.source}</span>}
           </div>
           {row.address && <p className="text-xs text-slate-400 flex items-start gap-1"><MapPin size={13} className="shrink-0 mt-0.5" aria-hidden />{row.address}</p>}
@@ -323,7 +324,7 @@ function ProspectRow({
           <div className="flex items-center gap-2 pt-0.5 text-xs text-slate-400 flex-wrap">
             <span>Dibuat {format(new Date(row.created_at), 'dd MMM yyyy', { locale: localeId })}</span>
             {row.last_contacted_at && (
-              <span className="text-blue-400">· Dihubungi {format(new Date(row.last_contacted_at), 'dd MMM yyyy', { locale: localeId })}</span>
+              <span className="text-blue-700">· Dihubungi {format(new Date(row.last_contacted_at), 'dd MMM yyyy', { locale: localeId })}</span>
             )}
           </div>
         </div>
@@ -344,7 +345,7 @@ function ProspectRow({
             <button onClick={onSend} disabled={row.unsubscribed || !row.email} title="Kirim email"
               className="p-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-700 rounded-xl text-sm disabled:opacity-40"><Mail size={16} aria-hidden /></button>
             <button onClick={onEdit} title="Edit" className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-sm"><Pencil size={16} aria-hidden /></button>
-            <button onClick={onDelete} title="Hapus" className="p-2 bg-red-100 hover:bg-red-200 text-red-600 rounded-xl text-sm"><Trash2 size={16} aria-hidden /></button>
+            <button onClick={onDelete} title="Hapus" className="p-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-xl text-sm"><Trash2 size={16} aria-hidden /></button>
           </div>
         </div>
       </div>
@@ -389,7 +390,7 @@ function ProspectFormModal({ prospect, onClose, onSaved }: { prospect: Prospect 
   return (
     <div className="fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center sm:p-4" onClick={onClose}>
       <div className="bg-white rounded-t-2xl sm:rounded-2xl w-full max-w-md shadow-xl p-4 sm:p-5 max-h-[90dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-        <h3 className="text-sm font-bold text-slate-800 mb-4">{prospect ? 'Edit Prospek' : 'Tambah Prospek'}</h3>
+        <h2 className="text-sm font-bold text-slate-800 mb-4">{prospect ? 'Edit Prospek' : 'Tambah Prospek'}</h2>
         <div className="space-y-3">
           <input className={input} placeholder="Nama *" value={form.name} onChange={set('name')} autoFocus />
           <input className={input} placeholder="Email *" type="email" value={form.email} onChange={set('email')} />
@@ -397,7 +398,7 @@ function ProspectFormModal({ prospect, onClose, onSaved }: { prospect: Prospect 
           <input className={input} placeholder="No. telepon" value={form.phone ?? ''} onChange={set('phone')} />
           <input className={input} placeholder="Sumber (mis. instagram, referral)" value={form.source ?? ''} onChange={set('source')} />
           <textarea className={`${input} resize-none`} rows={2} placeholder="Catatan" value={form.notes ?? ''} onChange={set('notes')} />
-          {error && <p className="text-xs text-red-500">{error}</p>}
+          {error && <p className="text-xs text-red-700">{error}</p>}
         </div>
         <div className="flex gap-2 mt-4">
           <button onClick={handleSave} disabled={saving} className="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl disabled:opacity-50">
@@ -411,6 +412,7 @@ function ProspectFormModal({ prospect, onClose, onSaved }: { prospect: Prospect 
 }
 
 function SendEmailModal({ target, onClose, onSent }: { target: SendTarget; onClose: () => void; onSent: () => void }) {
+  const fieldId = useId()
   const [subject, setSubject] = useState('')
   const [body, setBody] = useState('')
   const [loadingTpl, setLoadingTpl] = useState(true)
@@ -455,7 +457,7 @@ function SendEmailModal({ target, onClose, onSent }: { target: SendTarget; onClo
   return (
     <div className="fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center sm:p-4" onClick={onClose}>
       <div className="bg-white rounded-t-2xl sm:rounded-2xl w-full max-w-lg shadow-xl p-4 sm:p-5 max-h-[90dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-        <h3 className="text-sm font-bold text-slate-800 mb-1">Kirim Email Pemasaran</h3>
+        <h2 className="text-sm font-bold text-slate-800 mb-1">Kirim Email Pemasaran</h2>
         <p className="text-xs text-slate-500 mb-4">Penerima: <span className="font-medium text-slate-700">{recipientLabel}</span></p>
 
         {loadingTpl ? (
@@ -463,12 +465,12 @@ function SendEmailModal({ target, onClose, onSent }: { target: SendTarget; onClo
         ) : (
           <div className="space-y-3">
             <div>
-              <label className="text-xs font-medium text-slate-500 mb-1 block">Subjek</label>
-              <input className={input} value={subject} onChange={(e) => setSubject(e.target.value)} />
+              <label htmlFor={`${fieldId}-1`} className="text-xs font-medium text-slate-500 mb-1 block">Subjek</label>
+              <input id={`${fieldId}-1`} className={input} value={subject} onChange={(e) => setSubject(e.target.value)} />
             </div>
             <div>
-              <label className="text-xs font-medium text-slate-500 mb-1 block">Isi (HTML — boleh edit)</label>
-              <textarea className={`${input} font-mono text-xs resize-none`} rows={10} value={body} onChange={(e) => setBody(e.target.value)} />
+              <label htmlFor={`${fieldId}-2`} className="text-xs font-medium text-slate-500 mb-1 block">Isi (HTML — boleh edit)</label>
+              <textarea id={`${fieldId}-2`} className={`${input} font-mono text-xs resize-none`} rows={10} value={body} onChange={(e) => setBody(e.target.value)} />
             </div>
             <p className="text-xs text-slate-400">
               Footer “berhenti berlangganan” otomatis ditambahkan. Prospek yang sudah unsubscribe dilewati.
@@ -551,7 +553,7 @@ function ImportGoogleModal({ onClose, onImported }: { onClose: () => void; onImp
     <div className="fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center sm:p-4" onClick={onClose}>
       <div className="bg-white rounded-t-2xl sm:rounded-2xl w-full max-w-2xl shadow-xl flex flex-col max-h-[92dvh] sm:max-h-[88vh]" onClick={(e) => e.stopPropagation()}>
         <div className="p-4 sm:p-5 border-b border-slate-100 overflow-y-auto">
-          <h3 className="text-sm font-bold text-slate-800 mb-0.5">Cari Bisnis untuk Diprospek</h3>
+          <h2 className="text-sm font-bold text-slate-800 mb-0.5">Cari Bisnis untuk Diprospek</h2>
           <p className="text-xs text-slate-500 mb-3">Pilih jenis usaha &amp; kota, klik Cari — daftar bisnis dari Google Maps langsung muncul, tinggal impor &amp; hubungi via WhatsApp.</p>
 
           {/* Langkah 1: jenis usaha (chip) */}
@@ -605,7 +607,7 @@ function ImportGoogleModal({ onClose, onImported }: { onClose: () => void; onImp
               {searching ? 'Mencari di Google…' : <><ButtonIcon icon={Search} />Cari Bisnis</>}
             </button>
           </div>
-          {error && <p className="text-xs text-red-500 mt-2">{error}</p>}
+          {error && <p className="text-xs text-red-700 mt-2">{error}</p>}
           {info && <p className="text-xs text-slate-600 mt-2">{info}</p>}
         </div>
 
@@ -621,8 +623,8 @@ function ImportGoogleModal({ onClose, onImported }: { onClose: () => void; onImp
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-sm font-semibold text-slate-800">{r.name}</span>
-                      {typeof r.rating === 'number' && <span className="text-xs text-amber-600 inline-flex items-center gap-1"><Star size={13} className="shrink-0" aria-hidden />{r.rating}</span>}
-                      {!r.phone && <span className="text-xs text-red-400">tanpa nomor</span>}
+                      {typeof r.rating === 'number' && <span className="text-xs text-amber-700 inline-flex items-center gap-1"><Star size={13} className="shrink-0" aria-hidden />{r.rating}</span>}
+                      {!r.phone && <span className="text-xs text-red-700">tanpa nomor</span>}
                     </div>
                     {r.address && <p className="text-xs text-slate-500 mt-0.5 flex items-start gap-1"><MapPin size={13} className="shrink-0 mt-0.5" aria-hidden />{r.address}</p>}
                     <div className="flex gap-3 flex-wrap text-xs text-slate-500 mt-0.5">

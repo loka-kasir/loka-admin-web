@@ -43,7 +43,7 @@ export default function StoreProductsPage() {
   const headers = ['Produk', ...(showStore ? ['Toko'] : []), 'Kategori', 'Harga jual', 'Stok', 'Status', 'Ditambahkan']
   return <div className="space-y-4">
     <DetailModal kind="business" onChanged={refresh} />
-    <div className="flex flex-wrap justify-between items-start gap-3"><div><h2 className="text-2xl font-bold text-slate-900">Produk Toko</h2><p className="mt-1 text-sm text-slate-500">Isi katalog setiap toko, hanya baca. Produk yang dihapus dan toko demo tidak ditampilkan.</p></div><button disabled={loading} onClick={refresh} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm disabled:opacity-50"><ButtonIcon icon={RefreshCw} />Perbarui</button></div>
+    <div className="flex flex-wrap justify-between items-start gap-3"><div><h1 className="text-2xl font-bold text-slate-900">Produk Toko</h1><p className="mt-1 text-sm text-slate-500">Isi katalog setiap toko, hanya baca. Produk yang dihapus dan toko demo tidak ditampilkan.</p></div><button disabled={loading} onClick={refresh} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm disabled:opacity-50"><ButtonIcon icon={RefreshCw} />Perbarui</button></div>
     <FilterBar
       search={<SearchField label="Cari produk" placeholder="Cari nama, SKU, barcode, kategori, atau toko…" value={search} onSearch={search => setFilters({ search })} />}
       controls={<Select aria-label="Status produk" value={status} onChange={e => setFilters({ status: e.target.value })} className={filterControl}><option value="">Semua status</option><option value="active">Aktif</option><option value="inactive">Nonaktif</option></Select>}
@@ -58,10 +58,10 @@ export default function StoreProductsPage() {
           <div className="h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-slate-100 text-slate-300 flex items-center justify-center">{p.image ? <img src={p.image} alt="" loading="lazy" className="h-full w-full object-cover" /> : <Package size={18} aria-hidden />}</div>
           <div className="min-w-0"><p className="font-medium text-slate-800">{p.name}</p><p className="text-xs text-slate-500">{[p.sku, p.variant_count > 0 ? `${formatNumber(p.variant_count)} varian` : null].filter(Boolean).join(' · ') || '—'}</p></div>
         </div></td>
-        {showStore && <td className="px-4 py-3"><DetailLink className="text-indigo-600 hover:underline" kind="business" id={p.business_id}>{p.business_name}</DetailLink></td>}
+        {showStore && <td className="px-4 py-3"><DetailLink className="text-indigo-700 hover:underline" kind="business" id={p.business_id}>{p.business_name}</DetailLink></td>}
         <td className="px-4 py-3 text-slate-600">{p.category_name || <span className="text-slate-400">Tanpa kategori</span>}</td>
         <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-slate-700">{priceLabel(p)}</td>
-        <td className={`whitespace-nowrap px-4 py-3 text-right tabular-nums ${p.stock != null && p.stock <= 0 ? 'font-semibold text-red-600' : 'text-slate-600'}`}>{p.stock == null ? <span className="text-xs text-slate-400">Tidak dilacak</span> : formatNumber(p.stock)}</td>
+        <td className={`whitespace-nowrap px-4 py-3 text-right tabular-nums ${p.stock != null && p.stock <= 0 ? 'font-semibold text-red-700' : 'text-slate-600'}`}>{p.stock == null ? <span className="text-xs text-slate-400">Tidak dilacak</span> : formatNumber(p.stock)}</td>
         <td className="px-4 py-3"><Badge variant={p.is_active ? 'success' : 'neutral'}>{p.is_active ? 'Aktif' : 'Nonaktif'}</Badge></td>
         <td className="whitespace-nowrap px-4 py-3 text-slate-500">{formatDate(p.created_at)}</td>
       </tr>)}

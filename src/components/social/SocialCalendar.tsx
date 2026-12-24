@@ -32,7 +32,7 @@ export default function SocialCalendar({ year, month, posts, onMonth, today }: {
   return (
     <section className="card p-4 sm:p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h3 className="text-sm font-semibold text-slate-800 capitalize">{title}</h3>
+        <h2 className="text-sm font-semibold text-slate-800 capitalize">{title}</h2>
         <div className="flex items-center gap-1">
           <button type="button" onClick={() => shift(-1)} aria-label="Bulan sebelumnya" className="h-8 w-8 rounded-lg text-slate-500 hover:bg-slate-100 inline-flex items-center justify-center"><ChevronLeft size={16} aria-hidden /></button>
           <button type="button" onClick={() => { const p = wibParts(new Date()); onMonth(p.y, p.m) }} className="h-8 px-2.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">Hari ini</button>
@@ -44,7 +44,7 @@ export default function SocialCalendar({ year, month, posts, onMonth, today }: {
         {monthGrid(year, month).map((cell) => {
           const items = byDay.get(cell.key) ?? []
           return (
-            <div key={cell.key} className={`min-h-24 bg-white p-1.5 ${cell.inMonth ? '' : 'opacity-50'}`}>
+            <div key={cell.key} className={`min-h-24 p-1.5 ${cell.inMonth ? 'bg-white' : 'bg-slate-50'}`}>
               <div className={`mb-1 flex h-5 w-5 items-center justify-center rounded-full text-[11px] ${cell.key === today ? 'bg-indigo-600 font-semibold text-white' : 'text-slate-500'}`}>{cell.day}</div>
               <div className="space-y-1">
                 {items.map((p) => {

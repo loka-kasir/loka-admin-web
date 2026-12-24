@@ -1,8 +1,10 @@
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom'
 import { PRODUCT_MONITOR_LIVE } from './lib/productMonitor'
 import { lazy, Suspense } from 'react'
 import AppLayout from './components/layout/AppLayout'
 import LoginPage from './pages/LoginPage'
+import ErrorBoundary from './components/ui/ErrorBoundary'
+import ConfirmHost from './components/ui/ConfirmHost'
 
 // Lazy-loaded pages — split into separate chunks for a smaller initial bundle.
 const DashboardPage = lazy(() => import('./pages/DashboardPage'))
@@ -32,9 +34,21 @@ const ProductMonitorPage = lazy(() => import('./pages/ProductMonitorPage'))
 
 function PageFallback() {
   return (
-    <div className="flex items-center justify-center h-64">
+    <div role="status" aria-label="Memuat halaman" className="flex items-center justify-center h-64">
       <div className="w-7 h-7 border-2 border-blue-200 border-t-blue-600 rounded-full animate-spin" />
     </div>
+  )
+}
+
+/** `key` per alamat: membuka menu lain memulihkan halaman yang tadinya galat. */
+function PageOutlet() {
+  const { pathname } = useLocation()
+  return (
+    <ErrorBoundary key={pathname}>
+      <Suspense fallback={<PageFallback />}>
+        <Outlet />
+      </Suspense>
+    </ErrorBoundary>
   )
 }
 
@@ -44,13 +58,7 @@ export default function App() {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route element={<AppLayout />}>
-          <Route
-            element={
-              <Suspense fallback={<PageFallback />}>
-                <Outlet />
-              </Suspense>
-            }
-          >
+          <Route element={<PageOutlet />}>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/users" element={<UsersPage />} />
             <Route path="/sales" element={<SalesPage />} />
@@ -80,6 +88,7 @@ export default function App() {
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <ConfirmHost />
     </BrowserRouter>
   )
 }

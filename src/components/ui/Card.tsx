@@ -15,7 +15,7 @@ export function Card({ title, description, action, children, className = '' }: {
       {(title || action) && (
         <div className="mb-4 flex items-start justify-between gap-3">
           <div className="min-w-0">
-            {title && <h3 className="text-sm font-semibold text-slate-800">{title}</h3>}
+            {title && <h2 className="text-sm font-semibold text-slate-800">{title}</h2>}
             {description && <p className="mt-1 text-xs text-slate-500">{description}</p>}
           </div>
           {action}
@@ -85,7 +85,7 @@ export function StatCard({ label, value, detail, footer, to, onClick, tone = 'de
       {body}
     </Link>
   ) : onClick ? (
-    <button type="button" onClick={onClick} className={`${base} w-full text-left transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500`}>
+    <button type="button" onClick={onClick} className={`${base} flex! w-full flex-col items-stretch justify-start text-left transition-colors hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500`}>
       {body}
     </button>
   ) : (
@@ -97,7 +97,7 @@ export function StatCard({ label, value, detail, footer, to, onClick, tone = 'de
 export function SectionLabel({ children, hint }: { children: ReactNode; hint?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-      <h3 className="text-sm font-semibold text-slate-800">{children}</h3>
+      <h2 className="text-sm font-semibold text-slate-800">{children}</h2>
       {hint && <p className="text-xs text-slate-400">{hint}</p>}
     </div>
   )

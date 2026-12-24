@@ -1,7 +1,7 @@
 import Select from '../components/ui/Select'
 import { Download, ListPlus, Upload } from 'lucide-react'
 import ButtonIcon from '../components/ui/ButtonIcon'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { cloneElement, useCallback, useEffect, useId, useRef, useState, type ReactElement } from 'react'
 import Modal from '../components/ui/Modal'
 import Pagination from '../components/ui/Pagination'
 import { SearchField } from '../components/ui/FilterBar'
@@ -23,6 +23,7 @@ import {
   type MasterProduct,
   type MasterProductPayload,
 } from '../api/masterProducts'
+import { confirmDialog } from '../lib/confirm'
 
 /** Sub-jenis usaha, sesuai seeder/business_vertical_seeder.go di backend.
  *
@@ -221,7 +222,7 @@ export default function MasterProductsPage() {
   }
 
   const remove = async (item: MasterProduct) => {
-    if (!window.confirm(`Hapus "${item.name}" dari katalog bersama?`)) return
+    if (!await confirmDialog(`Hapus "${item.name}" dari katalog bersama?`, { confirmLabel: 'Hapus', danger: true })) return
     try {
       await deleteMasterProduct(item.id)
       setNotice(`"${item.name}" dihapus.`)
@@ -240,8 +241,9 @@ export default function MasterProductsPage() {
     const ids = items.filter((i) => !i.is_active).map((i) => i.id)
     if (ids.length === 0) return
     if (
-      !window.confirm(
-        `Terbitkan ${ids.length} baris yang tampil? Setelah terbit, isinya — termasuk fotonya — terlihat oleh semua toko.`
+      !await confirmDialog(
+        `Terbitkan ${ids.length} baris yang tampil? Setelah terbit, isinya — termasuk fotonya — terlihat oleh semua toko.`,
+        { confirmLabel: 'Terbitkan' }
       )
     ) {
       return
@@ -303,8 +305,9 @@ export default function MasterProductsPage() {
    *  17 nama yang mencapainya. Tombol inilah yang benar-benar mengisi katalog. */
   const seedStarter = async () => {
     if (
-      !window.confirm(
-        'Muat 267 barang bawaan (kelontong + apotek) ke katalog? Nama, kategori, dan satuan diisi; harga dikosongkan karena tiap toko menentukan sendiri. Aman diulang.'
+      !await confirmDialog(
+        'Muat 267 barang bawaan (kelontong + apotek) ke katalog? Nama, kategori, dan satuan diisi; harga dikosongkan karena tiap toko menentukan sendiri. Aman diulang.',
+        { confirmLabel: 'Muat daftar' }
       )
     ) {
       return
@@ -482,7 +485,7 @@ export default function MasterProductsPage() {
                 <th className="text-right px-4 py-3 font-medium text-slate-600">Harga saran</th>
                 <th className="text-right px-4 py-3 font-medium text-slate-600">Toko</th>
                 <th className="text-left px-4 py-3 font-medium text-slate-600">Asal</th>
-                <th className="px-4 py-3" />
+                <th className="px-4 py-3"><span className="sr-only">Aksi</span></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -502,7 +505,7 @@ export default function MasterProductsPage() {
                           {item.image ? (
                             <img src={item.image} alt="" loading="lazy" className="w-full h-full object-cover" />
                           ) : (
-                            <span className="text-[10px] text-slate-300">foto</span>
+                            <span aria-hidden className="text-[10px] text-slate-400">foto</span>
                           )}
                         </span>
                         <div>
@@ -512,20 +515,20 @@ export default function MasterProductsPage() {
                               <span className="text-xs text-slate-400 capitalize">{item.brand_name}</span>
                             )}
                             {item.is_weight_based && (
-                              <span className="text-xs text-amber-600">kiloan</span>
+                              <span className="text-xs text-amber-700">kiloan</span>
                             )}
                             {item.drug_class && (
-                              <span className="text-xs text-rose-600">{drugClassLabel(item.drug_class)}</span>
+                              <span className="text-xs text-rose-700">{drugClassLabel(item.drug_class)}</span>
                             )}
                             {!item.is_active && (
-                              <span className="text-xs text-amber-600">menunggu tinjau</span>
+                              <span className="text-xs text-amber-700">menunggu tinjau</span>
                             )}
                           </div>
                         </div>
                       </div>
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-600">
-                      {item.barcode ?? <span className="text-slate-300">tanpa barcode</span>}
+                      {item.barcode ?? <span className="text-slate-400">tanpa barcode</span>}
                     </td>
                     <td className="px-4 py-3 text-slate-600 capitalize">{item.category_name ?? '—'}</td>
                     <td className="px-4 py-3 text-slate-600">
@@ -552,20 +555,20 @@ export default function MasterProductsPage() {
                       {!item.is_active && (
                         <button
                           onClick={() => publishOne(item)}
-                          className="text-emerald-600 hover:text-emerald-800 text-sm mr-3"
+                          className="text-emerald-700 hover:text-emerald-800 text-sm mr-3"
                         >
                           Terbitkan
                         </button>
                       )}
                       <button
                         onClick={() => openEdit(item)}
-                        className="text-indigo-600 hover:text-indigo-800 text-sm mr-3"
+                        className="text-indigo-700 hover:text-indigo-800 text-sm mr-3"
                       >
                         Ubah
                       </button>
                       <button
                         onClick={() => remove(item)}
-                        className="text-rose-600 hover:text-rose-800 text-sm"
+                        className="text-rose-700 hover:text-rose-800 text-sm"
                       >
                         Hapus
                       </button>
@@ -742,12 +745,14 @@ function Field({
 }: {
   label: string
   hint?: string
-  children: React.ReactNode
+  /** Satu kolom isian; id-nya diisi di sini supaya tersambung ke label. */
+  children: ReactElement<{ id?: string }>
 }) {
+  const id = useId()
   return (
     <div>
-      <label className="block text-xs font-medium text-slate-600 mb-1">{label}</label>
-      {children}
+      <label htmlFor={id} className="block text-xs font-medium text-slate-600 mb-1">{label}</label>
+      {cloneElement(children, { id })}
       {hint && <p className="text-xs text-slate-400 mt-1">{hint}</p>}
     </div>
   )

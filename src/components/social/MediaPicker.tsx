@@ -103,7 +103,7 @@ export default function MediaPicker({ media, onChange, disabled }: {
                   <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label="Geser ke kiri" className="rounded bg-white/90 p-1 text-slate-700 disabled:opacity-30"><ChevronLeft size={14} aria-hidden /></button>
                   <button type="button" onClick={() => move(i, 1)} disabled={i === media.length - 1} aria-label="Geser ke kanan" className="rounded bg-white/90 p-1 text-slate-700 disabled:opacity-30"><ChevronRight size={14} aria-hidden /></button>
                 </div>
-                <button type="button" onClick={() => onChange(media.filter((x) => x.id !== m.id))} aria-label={isVideo(m) ? 'Hapus video' : 'Hapus gambar'} className="rounded bg-white/90 p-1 text-red-600"><X size={14} aria-hidden /></button>
+                <button type="button" onClick={() => onChange(media.filter((x) => x.id !== m.id))} aria-label={isVideo(m) ? 'Hapus video' : 'Hapus gambar'} className="rounded bg-white/90 p-1 text-red-700"><X size={14} aria-hidden /></button>
               </div>
             )}
           </div>
@@ -117,7 +117,7 @@ export default function MediaPicker({ media, onChange, disabled }: {
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="aspect-square rounded-lg border border-dashed border-slate-300 flex flex-col items-center justify-center gap-1 text-xs text-slate-500 hover:border-indigo-400 hover:text-indigo-600"
+            className="aspect-square rounded-lg border border-dashed border-slate-300 flex flex-col items-center justify-center gap-1 text-xs text-slate-500 hover:border-indigo-400 hover:text-indigo-700"
           >
             <ImagePlus size={20} aria-hidden />
             Tambah

@@ -74,7 +74,7 @@ export default function SalesAgentsPage() {
       <DetailModal kind="agent" onChanged={() => setReload(n => n + 1)} />
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-800">Program Referral Sales</h2>
+          <h1 className="text-xl font-bold text-slate-800">Program Referral Sales</h1>
           <p className="text-sm text-slate-500 mt-0.5">
             Pelanggan baru dengan kode sales dapat potongan Rp10.000 (Pro bulanan) atau diskon 10% (Pro tahunan) di tagihan pertama. Sales mendapat 50% nilai bersih selama 12 bulan, lalu 20%.
           </p>
@@ -89,7 +89,7 @@ export default function SalesAgentsPage() {
         <div>
           <p className="text-sm font-semibold text-slate-800">Kuota mitra: {reserved === undefined ? 'Memuat…' : `${reserved}/${SALES_LIMIT} terisi · ${Math.max(0, SALES_LIMIT - reserved)} tempat tersedia`}</p>
           <p className="mt-1 text-xs text-slate-500">Menunggu verifikasi, aktif, dan ditangguhkan memakai kuota. Buka pengajuan berstatus menunggu, periksa datanya, lalu ubah ke aktif untuk mengaktifkan kode referral.</p>
-          <a href={SALES_SIGNUP_URL} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block break-all text-sm text-indigo-600 hover:underline">{SALES_SIGNUP_URL}</a>
+          <a href={SALES_SIGNUP_URL} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block break-all text-sm text-indigo-700 hover:underline">{SALES_SIGNUP_URL}</a>
         </div>
         <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(SALES_SIGNUP_URL); setCopied(true) } catch { setError('Tautan belum dapat disalin. Salin alamat pendaftaran yang ditampilkan.') } }}
           className="shrink-0 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">{copied ? 'Tautan disalin' : 'Salin tautan pendaftaran'}</button>
@@ -140,7 +140,7 @@ export default function SalesAgentsPage() {
                 return (
                   <tr key={a.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/60">
                     <td className="px-4 py-3">
-                      <DetailLink kind="agent" id={a.id} className="font-medium text-indigo-600 hover:underline">{a.name}</DetailLink>
+                      <DetailLink kind="agent" id={a.id} className="font-medium text-indigo-700 hover:underline">{a.name}</DetailLink>
                       <p className="text-xs text-slate-500">{a.email} · {a.phone}</p>
                     </td>
                     <td className="px-4 py-3 font-mono text-slate-700">{a.code}</td>
@@ -153,7 +153,7 @@ export default function SalesAgentsPage() {
                     <td className="px-4 py-3 text-right tabular-nums text-slate-700">
                       {a.active_customers.toLocaleString('id-ID')} <span className="text-slate-400">/ {a.customers.toLocaleString('id-ID')}</span>
                     </td>
-                    <td className={`px-4 py-3 text-right tabular-nums ${a.available < 0 ? 'text-red-600' : 'text-slate-700'}`}>{formatMoney(a.available)}</td>
+                    <td className={`px-4 py-3 text-right tabular-nums ${a.available < 0 ? 'text-red-700' : 'text-slate-700'}`}>{formatMoney(a.available)}</td>
                     <td className="px-4 py-3 text-right tabular-nums text-slate-700">{formatMoney(a.total_paid)}</td>
                     <td className="px-4 py-3 text-slate-500 whitespace-nowrap">{format(new Date(a.created_at), 'dd MMM yyyy', { locale: localeId })}</td>
                   </tr>

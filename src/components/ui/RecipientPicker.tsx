@@ -1,6 +1,6 @@
 import { Mail, X } from 'lucide-react'
 import ButtonIcon from '../../components/ui/ButtonIcon'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useId } from 'react'
 import { getBusinesses } from '../../api/admin'
 import type { AdminBusiness } from '../../types'
 
@@ -11,6 +11,7 @@ interface RecipientPickerProps {
 }
 
 export default function RecipientPicker({ email, businessName, onChange }: RecipientPickerProps) {
+  const fieldId = useId()
   const [query, setQuery] = useState('')
   const [options, setOptions] = useState<AdminBusiness[]>([])
   const [open, setOpen] = useState(false)
@@ -78,11 +79,11 @@ export default function RecipientPicker({ email, businessName, onChange }: Recip
     <div ref={containerRef} className="space-y-3">
       {/* Search box */}
       <div>
-        <label className="block text-xs font-medium text-slate-600 mb-1">
+        <label htmlFor={`${fieldId}-1`} className="block text-xs font-medium text-slate-600 mb-1">
           Cari Bisnis / Pengguna
         </label>
         <div className="relative">
-          <input
+          <input id={`${fieldId}-1`}
             type="text"
             value={query}
             onChange={handleInput}
@@ -113,7 +114,7 @@ export default function RecipientPicker({ email, businessName, onChange }: Recip
                   className="w-full text-left px-4 py-3 hover:bg-indigo-50 flex items-center justify-between gap-3 border-b border-slate-100 last:border-0"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-8 h-8 shrink-0 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600 font-semibold text-xs">
+                    <div className="w-8 h-8 shrink-0 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-700 font-semibold text-xs">
                       {b.business_name.charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0">
@@ -143,7 +144,7 @@ export default function RecipientPicker({ email, businessName, onChange }: Recip
           <p className="text-xs font-semibold text-indigo-700">Penerima dipilih:</p>
           <p className="text-sm text-slate-800 font-medium">{selected.business_name}</p>
           <p className="text-xs text-slate-500">{selected.owner_name}</p>
-          <p className="text-xs font-mono text-indigo-600 break-all">
+          <p className="text-xs font-mono text-indigo-700 break-all">
             <ButtonIcon icon={Mail} size={13} />{selected.owner?.email ?? '—'}
           </p>
         </div>
@@ -151,10 +152,10 @@ export default function RecipientPicker({ email, businessName, onChange }: Recip
 
       {/* Manual email override */}
       <div>
-        <label className="block text-xs font-medium text-slate-600 mb-1">
-          Email Penerima <span className="text-red-500">*</span>
+        <label htmlFor={`${fieldId}-2`} className="block text-xs font-medium text-slate-600 mb-1">
+          Email Penerima <span className="text-red-700">*</span>
         </label>
-        <input
+        <input id={`${fieldId}-2`}
           type="email"
           placeholder="owner@bisnis.com"
           value={email}

@@ -28,7 +28,7 @@ function apiMessage(err: unknown, fallback: string) {
 }
 
 function Counter({ value, max, label }: { value: number; max: number; label: string }) {
-  return <span className={`tabular-nums ${value > max ? 'font-semibold text-red-600' : 'text-slate-400'}`}>{value}/{max} {label}</span>
+  return <span className={`tabular-nums ${value > max ? 'font-semibold text-red-700' : 'text-slate-400'}`}>{value}/{max} {label}</span>
 }
 
 function PlatformStatus({ name, icon, label, variant, at, link, error }: {
@@ -41,7 +41,7 @@ function PlatformStatus({ name, icon, label, variant, at, link, error }: {
         <Badge variant={variant}>{label}</Badge>
       </div>
       {at && <p className="text-xs text-slate-500">Terbit {formatDate(at, true)} WIB</p>}
-      {link && <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline">Buka posting<ExternalLink size={12} aria-hidden /></a>}
+      {link && <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-indigo-700 hover:underline">Buka posting<ExternalLink size={12} aria-hidden /></a>}
       {error && <p className="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs text-red-700">{error}</p>}
     </div>
   )
@@ -55,6 +55,8 @@ function untilText(ms: number) {
 }
 
 export default function SocialPostPage({ recordId, onDismiss, onChanged }: DetailProps) {
+  // Di dalam modal, judul modalnya sudah h2.
+  const Heading = recordId ? 'h3' : 'h1'
   const { id: routeId } = useParams()
   const id = recordId ?? routeId
   const isNew = !recordId && (!id || id === 'new')
@@ -224,7 +226,7 @@ export default function SocialPostPage({ recordId, onDismiss, onChanged }: Detai
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3">
         {!onDismiss && <Link to="/social" aria-label="Kembali" className="text-slate-400 hover:text-slate-600"><ArrowLeft size={20} aria-hidden /></Link>}
-        <h2 className="text-xl font-bold text-slate-900">{isNew ? 'Posting baru' : editable ? 'Ubah posting' : 'Detail posting'}</h2>
+        <Heading className="text-xl font-bold text-slate-900">{isNew ? 'Posting baru' : editable ? 'Ubah posting' : 'Detail posting'}</Heading>
         {st && <Badge variant={st.variant}>{st.label}</Badge>}
       </div>
 
@@ -354,12 +356,12 @@ export default function SocialPostPage({ recordId, onDismiss, onChanged }: Detai
               </button>
             )}
             {actions.includes('cancel') && (
-              <button type="button" disabled={saving} onClick={() => setConfirm('cancel')} className="h-10 w-full rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-50 inline-flex items-center justify-center">
+              <button type="button" disabled={saving} onClick={() => setConfirm('cancel')} className="h-10 w-full rounded-lg text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-50 inline-flex items-center justify-center">
                 <ButtonIcon icon={XCircle} />Batalkan jadwal
               </button>
             )}
             {actions.includes('delete') && (
-              <button type="button" disabled={saving} onClick={() => setConfirm('delete')} className="h-10 w-full rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-50 inline-flex items-center justify-center">
+              <button type="button" disabled={saving} onClick={() => setConfirm('delete')} className="h-10 w-full rounded-lg text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-50 inline-flex items-center justify-center">
                 <ButtonIcon icon={Trash2} />Hapus draf
               </button>
             )}

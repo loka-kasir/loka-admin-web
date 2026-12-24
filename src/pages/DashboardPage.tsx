@@ -49,7 +49,7 @@ function RegionList({ title, rows, total }: { title: string; rows: RegionCount[]
     <Card
       title={title}
       action={rows.length > REGION_PREVIEW && (
-        <button type="button" onClick={() => setExpanded((v) => !v)} className="shrink-0 text-xs font-medium text-indigo-600 hover:underline">
+        <button type="button" onClick={() => setExpanded((v) => !v)} className="shrink-0 text-xs font-medium text-indigo-700 hover:underline">
           {expanded ? 'Ringkas' : `Lihat semua (${rows.length})`}
         </button>
       )}
@@ -242,7 +242,7 @@ export default function DashboardPage() {
           <ul className="divide-y divide-slate-100">
             {growth.pro_not_renewed_businesses.map((business) => (
               <li key={business.business_id} className="py-3 first:pt-0 last:pb-0">
-                <DetailLink kind="business" id={business.business_id} className="font-medium text-sm text-indigo-600 hover:underline">{business.business_name}</DetailLink>
+                <DetailLink kind="business" id={business.business_id} className="font-medium text-sm text-indigo-700 hover:underline">{business.business_name}</DetailLink>
                 <p className="mt-0.5 text-xs text-slate-500">Pemilik: {business.owner_name}</p>
                 {business.email && <p className="text-xs text-slate-500">{business.email}</p>}
                 {business.phone && <p className="text-xs text-slate-500">{business.phone}</p>}

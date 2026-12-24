@@ -32,7 +32,7 @@ function TenantRow({ tenant, showEmployees }: { tenant: ProductTenant; showEmplo
       {showEmployees && <td className="px-4 py-3 text-xs tabular-nums text-slate-600">{formatNumber(tenant.employees)}</td>}
       <td className="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">
         <p>{formatDate(tenant.until)}</p>
-        {hint && <p className={hint.startsWith('lewat') ? 'text-red-600' : 'text-slate-400'}>{hint}</p>}
+        {hint && <p className={hint.startsWith('lewat') ? 'text-red-700' : 'text-slate-400'}>{hint}</p>}
       </td>
       <td className="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">
         <p>{formatDate(tenant.created_at)}</p>

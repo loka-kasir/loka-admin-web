@@ -30,7 +30,7 @@ const inputCls = 'px-3 py-2 border border-slate-200 rounded-lg text-sm bg-transp
 
 const signed = (n: number | null) => (n == null ? '—' : `${n < 0 ? '−' : ''}${formatMoney(Math.abs(n))}`)
 const marginCls = (n: number | null, target: number) =>
-  n == null ? 'text-slate-400' : n < 0 ? 'text-red-600' : n < target ? 'text-amber-600' : 'text-emerald-700'
+  n == null ? 'text-slate-400' : n < 0 ? 'text-red-700' : n < target ? 'text-amber-700' : 'text-emerald-700'
 const fmtTime = (iso: string) => {
   const d = new Date(iso)
   return Number.isNaN(d.getTime()) ? iso : format(d, 'dd MMM yyyy HH:mm', { locale: localeId })
@@ -148,7 +148,7 @@ export default function PpobPricesPage() {
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-800">Harga PPOB vs Kompetitor</h2>
+          <h1 className="text-xl font-bold text-slate-800">Harga PPOB vs Kompetitor</h1>
           <p className="text-sm text-slate-500 mt-0.5">
             Modal Digiflazz Loka dibandingkan harga <strong>agen</strong> kompetitor (harga yang dibayar toko, bukan harga jual ke pembeli).
             Margin maks = harga kompetitor termurah − modal.
@@ -226,7 +226,7 @@ export default function PpobPricesPage() {
       </div>
 
       <div className="card overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Perbandingan harga PPOB">
           <table className="w-full text-sm">
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
@@ -256,13 +256,13 @@ export default function PpobPricesPage() {
         <ul className="space-y-1">
           {snapshot.sources.map((s) => (
             <li key={s.id}>
-              <a href={s.url} target="_blank" rel="noreferrer" className="text-indigo-600 hover:underline inline-flex items-center gap-1">
+              <a href={s.url} target="_blank" rel="noreferrer" className="text-indigo-700 hover:underline inline-flex items-center gap-1">
                 {s.name} <ExternalLink className="w-3 h-3" />
               </a>
               {s.count != null && <span className="text-slate-400"> · {s.count.toLocaleString('id-ID')} produk</span>}
               {s.updated && <span className="text-slate-400"> · update {s.updated}</span>}
               {s.note && <span className="text-slate-400"> · {s.note}</span>}
-              {s.error && <span className="text-red-600"> · gagal: {s.error}</span>}
+              {s.error && <span className="text-red-700"> · gagal: {s.error}</span>}
             </li>
           ))}
         </ul>
@@ -296,7 +296,7 @@ function Row({ row: r, margin }: { row: ComparisonRow; margin: number }) {
       <td className="px-3 py-2.5 text-right tabular-nums">{formatMoney(r.average)}</td>
       <td className={`px-3 py-2.5 text-right tabular-nums font-semibold ${marginCls(r.maxMargin, margin)}`}>{signed(r.maxMargin)}</td>
       <td className={`px-3 py-2.5 text-right tabular-nums ${marginCls(r.avgMargin, margin)}`}>{signed(r.avgMargin)}</td>
-      <td className="px-3 py-2.5 text-right tabular-nums">{r.maxMargin == null ? '—' : suggestion == null ? <span className="text-red-600 text-xs">tidak bisa bersaing</span> : formatMoney(suggestion)}</td>
+      <td className="px-3 py-2.5 text-right tabular-nums">{r.maxMargin == null ? '—' : suggestion == null ? <span className="text-red-700 text-xs">tidak bisa bersaing</span> : formatMoney(suggestion)}</td>
       <td className="px-3 py-2.5 text-right tabular-nums">{r.modal == null ? '—' : formatMoney(r.modal + margin)}</td>
       <td className="px-3 py-2.5 whitespace-nowrap">
         <Badge variant={badge.variant}>{badge.label}</Badge>
@@ -310,7 +310,7 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: 'go
   return (
     <div className="card p-4">
       <p className="text-xs text-slate-500">{label}</p>
-      <p className={`text-xl font-bold tabular-nums mt-1 ${tone === 'good' ? 'text-emerald-700' : tone === 'bad' ? 'text-red-600' : 'text-slate-800'}`}>{value}</p>
+      <p className={`text-xl font-bold tabular-nums mt-1 ${tone === 'good' ? 'text-emerald-700' : tone === 'bad' ? 'text-red-700' : 'text-slate-800'}`}>{value}</p>
     </div>
   )
 }

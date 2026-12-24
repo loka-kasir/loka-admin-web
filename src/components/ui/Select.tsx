@@ -185,6 +185,7 @@ export default function Select({ value, onChange, children, className = '', disa
         name={name}
         disabled={disabled}
         aria-label={ariaLabel}
+        role="combobox"
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
@@ -247,7 +248,7 @@ export default function Select({ value, onChange, children, className = '', disa
                 } ${isSelected ? 'font-medium' : ''}`}
               >
                 <span className="truncate">{o.label}</span>
-                {isSelected && <Check size={15} className="shrink-0 text-indigo-600" aria-hidden />}
+                {isSelected && <Check size={15} className="shrink-0 text-indigo-700" aria-hidden />}
               </li>
             )
           })}
