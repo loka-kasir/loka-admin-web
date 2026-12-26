@@ -12,7 +12,7 @@ import {
 import { AnalyticsHeader, AnalyticsState } from '../components/analytics/AnalyticsUI'
 import { Card, DeltaBadge, SectionLabel, StatCard } from '../components/ui/Card'
 import { useAnalytics } from '../hooks/useAnalytics'
-import { dailySeries, formatHours, formatNumber, percentage } from '../lib/analytics'
+import { dailySeries, formatDeadline, formatHours, formatNumber, percentage } from '../lib/analytics'
 import { delta, formatMoneyShort, monthToDateRanges, monthlySeries, rate } from '../lib/dashboard'
 import { formatMoney } from '../lib/sales'
 import { planBucketLabel } from '../lib/membership'
@@ -246,7 +246,7 @@ export default function DashboardPage() {
                 <p className="mt-0.5 text-xs text-slate-500">Pemilik: {business.owner_name}</p>
                 {business.email && <p className="text-xs text-slate-500">{business.email}</p>}
                 {business.phone && <p className="text-xs text-slate-500">{business.phone}</p>}
-                <p className="mt-1 text-xs text-slate-400">Berakhir {new Date(business.ended_at).toLocaleDateString('id-ID')}</p>
+                <p className="mt-1 text-xs text-slate-400">Berakhir {formatDeadline(business.ended_at)}</p>
               </li>
             ))}
           </ul>

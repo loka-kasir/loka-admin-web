@@ -10,7 +10,7 @@ import type { AdminBusiness } from '../types'
 import Badge from '../components/ui/Badge'
 import Pagination from '../components/ui/Pagination'
 import DeleteConfirmModal from '../components/ui/DeleteConfirmModal'
-import { formatDate } from '../lib/analytics'
+import { formatDate, formatDeadline } from '../lib/analytics'
 import { membershipLabel, membershipVariant } from '../lib/membership'
 import { confirmDialog } from '../lib/confirm'
 
@@ -37,7 +37,7 @@ const STATUS_OPTIONS = [
 ]
 
 // Tidak ada paket Gratis: tanpa membership atau `free` lama berarti usaha
-// terkunci (lihat saja) sampai berlangganan.
+// terkunci (ditutup) sampai berlangganan.
 function membershipBadge(membership: AdminBusiness['membership']) {
   if (!membership) return <Badge variant="danger">Tanpa langganan</Badge>
   const expired = membership.type === 'free' || new Date(membership.end_date) < new Date() || !membership.is_active
@@ -202,8 +202,13 @@ export default function BusinessesPage() {
                       {b.business_type?.name ?? '-'}
                     </td>
                     <td className="px-4 py-3">
-                      <div className="flex flex-col gap-1">
+                      <div className="flex flex-col items-start gap-1">
                         {membershipBadge(b.membership)}
+                        {b.membership && b.membership.type !== 'free' && (
+                          <span className="whitespace-nowrap text-xs text-slate-500">
+                            {new Date(b.membership.end_date) > new Date() ? 's.d. ' : 'sejak '}{formatDeadline(b.membership.end_date)}
+                          </span>
+                        )}
                         {b.membership && b.membership.type !== 'free' && b.membership.is_active && new Date(b.membership.end_date) > new Date() && b.membership.days_remaining > 0 && (
                           <span className="text-xs text-slate-400">
                             {`${b.membership.days_remaining} hari lagi`}

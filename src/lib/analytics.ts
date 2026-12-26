@@ -13,6 +13,11 @@ export function formatDate(value: string | null | undefined, withTime = false): 
   if (!value || !Number.isFinite(Date.parse(value))) return '—'
   return new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', year: 'numeric', ...(withTime ? { hour: '2-digit', minute: '2-digit' } : {}) }).format(new Date(value))
 }
+/** Batas waktu langganan: tanggal dan jam WIB, sama dengan yang dilihat pemilik. */
+export function formatDeadline(value: string | null | undefined): string {
+  const text = formatDate(value, true)
+  return text === '—' ? text : `${text} WIB`
+}
 /** API points are calendar dates; preserve their dates without local timezone shifts.
  * Missing days are zero, but missing optional metrics stay unavailable. */
 export function dailySeries<T extends { date: string }>(points: T[] | null | undefined, days: number, read: (point: T) => number, now = new Date()) {

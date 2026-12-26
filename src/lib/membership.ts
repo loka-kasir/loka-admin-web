@@ -1,4 +1,4 @@
-// Tidak ada paket Gratis: trial habis → usaha terkunci (lihat saja) sampai
+// Tidak ada paket Gratis: trial habis → usaha terkunci (ditutup) sampai
 // berlangganan. Admin hanya bisa memberi Pro atau memperpanjang trial.
 export const quickMembershipPlans = [
   { key: 'pro-30', type: 'pro', days: 30, label: 'Pro Bulanan', cls: 'bg-emerald-600 hover:bg-emerald-700 text-white' },

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { dailySeries, formatDate, formatHours, formatNumber, percentage } from '../src/lib/analytics.ts'
+import { dailySeries, formatDate, formatDeadline, formatHours, formatNumber, percentage } from '../src/lib/analytics.ts'
 
 test('missing metrics differ from measured zero', () => {
   assert.equal(formatNumber(undefined), '—')
@@ -27,4 +27,10 @@ test('rates handle empty populations without masking inconsistent counts', () =>
   assert.equal(percentage(0, 0), 0)
   assert.equal(percentage(1, 3), 33)
   assert.equal(percentage(4, 3), 133)
+})
+
+test('batas langganan menyebut jam WIB', () => {
+  assert.equal(formatDeadline('2027-01-18T06:37:00Z'), '18 Jan 2027, 13.37 WIB')
+  assert.equal(formatDeadline('2026-12-31T17:00:00Z'), '1 Jan 2027, 00.00 WIB')
+  assert.equal(formatDeadline(null), '—')
 })

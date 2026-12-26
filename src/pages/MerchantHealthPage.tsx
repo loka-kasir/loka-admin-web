@@ -1,3 +1,4 @@
+import { formatDeadline } from '../lib/analytics'
 import Select from '../components/ui/Select'
 import { useEffect, useState } from 'react'
 import DetailLink from '../components/ui/DetailLink'
@@ -63,7 +64,7 @@ function Row({ row }: { row: MerchantHealthRow }) {
         <p className="text-xs text-slate-500">
           {STAGE_LABEL[row.stage]}
           {row.plan_ends_at && (row.stage === 'trial' || row.stage === 'paid')
-            ? ` · s.d. ${new Date(row.plan_ends_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}`
+            ? ` · s.d. ${formatDeadline(row.plan_ends_at)}`
             : ''}
         </p>
       </td>

@@ -13,6 +13,7 @@ import { quickMembershipPlans, trialExtensionDays, TRIAL_DEFAULT_DAYS, membershi
 import Modal from '../components/ui/Modal'
 import type { DetailProps } from '../components/ui/DetailModal'
 import DeleteConfirmModal from '../components/ui/DeleteConfirmModal'
+import { formatDeadline } from '../lib/analytics'
 import { format } from 'date-fns'
 import { id as localeId } from 'date-fns/locale'
 import { confirmDialog } from '../lib/confirm'
@@ -511,7 +512,7 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
               <p className="text-slate-400 text-xs">Paket</p>
               <div className="mt-0.5">
                 {/* `free` = data lama dari sebelum paket Gratis dihapus: diperlakukan
-                    sebagai berakhir (usaha terkunci, lihat saja). */}
+                    sebagai berakhir (usaha ditutup). */}
                 {membership.type === 'free' || isExpired ? (
                   <Badge variant="danger">Berakhir</Badge>
                 ) : (
@@ -524,7 +525,7 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
             <div>
               <p className="text-slate-400 text-xs">Sisa Hari</p>
               <p className="text-slate-700 mt-0.5 font-semibold">
-                {membership.type !== 'free' && membership.is_active && membership.days_remaining > 0 ? `${membership.days_remaining} hari` : 'Sudah berakhir — mode lihat saja'}
+                {membership.type !== 'free' && membership.is_active && membership.days_remaining > 0 ? `${membership.days_remaining} hari` : 'Sudah berakhir'}
               </p>
             </div>
             <div>
@@ -536,7 +537,7 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
             <div>
               <p className="text-slate-400 text-xs">Berakhir</p>
               <p className={`mt-0.5 font-medium ${isExpired ? 'text-red-700' : 'text-slate-700'}`}>
-                {membership.type === 'free' ? '—' : format(new Date(membership.end_date), 'dd MMM yyyy', { locale: localeId })}
+                {membership.type === 'free' ? '—' : formatDeadline(membership.end_date)}
               </p>
             </div>
             {membership.scheduled_downgrade_to && (
@@ -761,6 +762,10 @@ export default function BusinessDetailPage({ recordId, onDismiss, onChanged }: D
               onChange={(e) => setEditForm((f) => ({ ...f, end_date: e.target.value, extend_days: 0 }))}
               className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
+            <p className="mt-1 text-xs text-slate-500">
+              {business?.membership && business.membership.type !== 'free' && `Sekarang berakhir ${formatDeadline(business.membership.end_date)}. `}
+              Bila tanggalnya diganti, langganan berakhir pukul 07.00 WIB di tanggal itu.
+            </p>
           </div>
           <div>
             <label htmlFor={`${fieldId}-9`} className="block text-sm font-medium text-slate-700 mb-1">Atau Perpanjang (hari)</label>
